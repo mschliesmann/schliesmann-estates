@@ -1,0 +1,61 @@
+<!--
+  Schliesmann Estates :: Contact Page :: Code Block 1 of 2 (TOP)
+  Paste into a Code Block at the very top of the Contact Us page,
+  above the Squarespace Form Block.
+-->
+
+<section class="se-contact-hero">
+  <h1 class="se-heading">Let's plan your stay.</h1>
+  <p class="se-lead">Message us below or book a quick call with our team.</p>
+  <div class="se-cta-row">
+    <a href="#form" class="se-btn se-btn-ghost">Send a Message</a>
+    <span class="se-schedule-btn">
+      <!--
+        Google Calendar scheduling button.
+        Desktop: loads Google's popup script and shows the modal overlay.
+        Mobile / touch: renders a direct link to the full-page scheduler.
+      -->
+      <span id="se-schedule-target"></span>
+      <script>
+      (function() {
+        /* Ported note: document.currentScript replaced with a marker span --
+           CodeSection re-executes scripts outside their original DOM position. */
+        var target = document.getElementById('se-schedule-target');
+        var SCHEDULE_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1W6y9UFZbLeBwHO32gjt1O5KB-dPwKkHGauZO5qnkNESzUihTq14pY4PJOKpeQPl3ozG_uc-KX?gv=true';
+        var isTouch = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+
+        if (isTouch) {
+          var link = document.createElement('a');
+          link.href = SCHEDULE_URL;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Schedule a Call';
+          target.parentNode.insertBefore(link, target);
+        } else {
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = 'https://calendar.google.com/calendar/scheduling-button-script.css';
+          document.head.appendChild(css);
+
+          var js = document.createElement('script');
+          js.src = 'https://calendar.google.com/calendar/scheduling-button-script.js';
+          js.async = true;
+          js.addEventListener('load', function() {
+            calendar.schedulingButton.load({
+              url: SCHEDULE_URL,
+              color: '#B59A5C',
+              label: 'Schedule a Call',
+              target: target,
+            });
+          });
+          document.head.appendChild(js);
+        }
+      })();
+      </script>
+    </span>
+  </div>
+</section>
+
+<div class="se-section-header" id="form">
+  <h2 class="se-h2">Send a Message</h2>
+</div>

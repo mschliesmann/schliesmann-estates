@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "se-internal",
+  "description": "Schliesmann Estates internal operations plugins",
+  "owner": { "name": "Schliesmann Estates" },
+  "plugins": [
+    {
+      "name": "resend-guest-email",
+      "description": "Manually resend any post-booking guest email (confirmation, finalize reminder, completion reminder, arrival, pre-arrival) via the protected admin endpoint. Never disturbs the automatic sequence.",
+      "category": "productivity",
+      "source": "./resend-guest-email"
+    }
+  ]
+}

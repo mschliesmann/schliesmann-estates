@@ -1,0 +1,48 @@
+/* ======================================
+   CONTAINS ALL GLOBAL STYLING VARIABLES
+   ====================================== */
+:root {
+  /* typography */
+  --se-font-heading: var(--font-heading, 'Poppins', sans-serif);
+  --se-font-body: var(--font-body, 'Inter', sans-serif);
+  --se-booking-heading-font: var(--se-site-booking-heading-font, var(--se-font-heading));
+  --se-booking-body-font: var(--se-site-booking-body-font, var(--se-font-body));
+  --se-booking-heading-color: var(--se-site-booking-heading-color, var(--se-white));
+  --se-booking-body-color: var(--se-site-booking-body-color, var(--se-white));
+  --se-booking-muted-color: var(--se-site-booking-muted-color, var(--se-text-soft));
+  --se-booking-heading-weight: var(--se-site-booking-heading-weight, 500);
+  --se-booking-body-weight: var(--se-site-booking-body-weight, 300);
+  --se-booking-step-title-size: var(--se-site-booking-step-title-size, clamp(1.5rem, 3.5vw, 2.5rem));
+  --se-booking-step-body-size: var(--se-site-booking-step-body-size, 1rem);
+  --se-booking-subtext-size: var(--se-site-booking-subtext-size, 1rem);
+  --se-booking-label-size: var(--se-site-booking-label-size, .78rem);
+  --se-booking-button-size: var(--se-site-booking-button-size, .95rem);
+  --se-booking-card-title-size: var(--se-site-booking-card-title-size, 1.45rem);
+  --se-booking-card-subtitle-size: var(--se-site-booking-card-subtitle-size, .9rem);
+  --se-booking-eyebrow-size: var(--se-site-booking-eyebrow-size, .78rem);
+  --se-booking-month-title-size: var(--se-site-booking-month-title-size, .78rem);
+
+  /* colors */
+  --se-white: #ffffff;
+  --se-muted-gold: #B59A5C;
+  --se-muted-gold-subtle: rgba(181, 154, 92, 0.12);
+  --se-text-soft: rgba(255,255,255,.85);
+  --se-text-muted: rgba(255,255,255,.7);
+
+  /* backgrounds */
+  --se-bg-hover: rgba(255,255,255,.04);
+  --se-bg-active: rgba(255,255,255,.08);
+
+  /* borders */
+  --se-border: rgba(255,255,255,.18);
+  --se-border-hover: rgba(255,255,255,.35);
+
+  /* spacing */
+  --se-space-sm: .5rem;
+  --se-space-md: 1rem;
+  --se-space-lg: 1.5rem;
+
+  /* radius */
+  --se-radius-md: 10px;
+  --se-radius-lg: 12px;
+}

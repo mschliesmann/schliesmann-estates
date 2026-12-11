@@ -1,0 +1,371 @@
+/* Contact page styles, scoped under .se-contact-page.
+   Simplified 2026-12-03 to match the experience pages (white page,
+   Poppins titles, soft bordered card). No eyebrow label, no ornament
+   dividers. Inputs are 16px so iOS does not zoom the page on focus. */
+
+.se-contact-page {
+  --se-gold-dark: #a08846;
+  --se-line: #E8DFCE;
+  padding: 0 0 88px;
+}
+
+/* ---------- Hero ---------- */
+
+.se-contact-page .se-contact-hero {
+  text-align: center;
+  padding: 72px 24px 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.se-contact-page .se-heading {
+  font-family: var(--font-heading) !important;
+  font-weight: 500 !important;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.16;
+  color: var(--se-deep-forest);
+  margin: 0 0 14px;
+}
+
+.se-contact-page .se-lead {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--se-earth);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+
+.se-contact-page .se-cta-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.se-contact-page .se-btn {
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all var(--transition-base);
+  border: 1px solid var(--se-deep-forest);
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.se-contact-page .se-btn-ghost {
+  background: transparent;
+  color: var(--se-deep-forest);
+}
+
+.se-contact-page .se-btn-ghost:hover {
+  background: var(--se-deep-forest);
+  color: var(--se-cream);
+}
+
+/* Google Calendar scheduling button (its script injects its own markup,
+   so these need !important to win). */
+
+.se-contact-page .se-schedule-btn {
+  display: inline-block;
+  line-height: 0;
+}
+
+.se-contact-page .se-schedule-btn > button,
+.se-contact-page .se-schedule-btn > a,
+.se-contact-page .se-schedule-btn button {
+  background-color: var(--se-gold) !important;
+  color: var(--se-deep-forest) !important;
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  padding: 14px 32px !important;
+  border: 1px solid var(--se-gold) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  line-height: 1.2 !important;
+  min-width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  transition: background-color var(--transition-base), border-color var(--transition-base) !important;
+}
+
+.se-contact-page .se-schedule-btn > a:hover,
+.se-contact-page .se-schedule-btn button:hover {
+  background-color: var(--se-gold-dark) !important;
+  border-color: var(--se-gold-dark) !important;
+}
+
+.se-contact-page .se-schedule-btn button * {
+  color: var(--se-deep-forest) !important;
+  font-family: var(--font-body) !important;
+}
+
+.se-contact-page .se-schedule-btn button svg,
+.se-contact-page .se-schedule-btn button img {
+  display: none !important;
+}
+
+/* ---------- Form title ---------- */
+
+.se-contact-page .se-section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 56px auto 22px;
+  padding: 0 24px;
+  scroll-margin-top: 96px;
+}
+
+.se-contact-page .se-h2 {
+  font-family: var(--font-heading) !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.2;
+  color: var(--se-deep-forest);
+  margin: 0;
+}
+
+/* ---------- Form card ---------- */
+
+.se-contact-page .se-form-block {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.se-contact-page .se-form-block .form-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  background: #ffffff;
+  padding: 36px 36px 32px;
+  border: 1px solid var(--se-line);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(30, 39, 29, 0.06);
+  text-align: left;
+}
+
+.se-contact-page .se-field {
+  min-width: 0;
+  margin: 0;
+}
+
+.se-contact-page .se-field--full {
+  grid-column: 1 / -1;
+}
+
+.se-contact-page .se-form-block label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--se-earth);
+  margin: 0 0 6px;
+}
+
+.se-contact-page .se-req {
+  color: var(--se-gold);
+}
+
+.se-contact-page .se-form-block input[type=text],
+.se-contact-page .se-form-block input[type=email],
+.se-contact-page .se-form-block input[type=tel],
+.se-contact-page .se-form-block textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #CFC7B8;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 13px 14px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--se-deep-forest);
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.se-contact-page .se-form-block input:focus,
+.se-contact-page .se-form-block textarea:focus {
+  outline: none;
+  border-color: var(--se-gold);
+  box-shadow: 0 0 0 3px rgba(181, 154, 92, 0.2);
+}
+
+.se-contact-page .se-form-block textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.se-contact-page .se-form-block label.se-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  cursor: pointer;
+}
+
+.se-contact-page .se-consent input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--se-olive);
+}
+
+.se-contact-page .se-form-block .form-button-wrapper {
+  margin-top: 4px;
+}
+
+.se-contact-page .se-form-block .form-button-wrapper button {
+  display: block;
+  width: 100%;
+  background: var(--se-gold);
+  color: var(--se-deep-forest);
+  border: 1px solid var(--se-gold);
+  border-radius: 4px;
+  padding: 17px 24px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.se-contact-page .se-form-block .form-button-wrapper button:hover {
+  background: var(--se-gold-dark);
+  border-color: var(--se-gold-dark);
+}
+
+.se-contact-page .se-form-block .form-button-wrapper button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.se-contact-page .se-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.se-contact-page .se-form-error {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--se-rust);
+  text-align: center;
+  margin: 0;
+}
+
+.se-contact-page .se-form-error a {
+  color: var(--se-deep-forest);
+}
+
+/* ---------- Call / email line ---------- */
+
+.se-contact-page .se-closer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--se-earth);
+}
+
+.se-contact-page .se-closer a {
+  color: var(--se-deep-forest);
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 1px solid var(--se-gold);
+  padding-bottom: 2px;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.se-contact-page .se-closer a:hover {
+  color: var(--se-olive);
+  border-bottom-color: var(--se-deep-forest);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .se-contact-page {
+    padding-bottom: 64px;
+  }
+
+  .se-contact-page .se-contact-hero {
+    padding: 48px 20px 0;
+  }
+
+  .se-contact-page .se-cta-row {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .se-contact-page .se-cta-row .se-btn,
+  .se-contact-page .se-cta-row .se-schedule-btn,
+  .se-contact-page .se-cta-row .se-schedule-btn > a,
+  .se-contact-page .se-cta-row .se-schedule-btn > button,
+  .se-contact-page .se-cta-row .se-schedule-btn button {
+    width: 100% !important;
+    display: block !important;
+    text-align: center;
+  }
+
+  .se-contact-page .se-section-header {
+    margin: 44px auto 18px;
+    padding: 0 20px;
+  }
+
+  .se-contact-page .se-form-block {
+    padding: 0 16px;
+  }
+
+  .se-contact-page .se-form-block .form-wrapper {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 18px 22px;
+  }
+
+  .se-contact-page .se-closer {
+    padding: 28px 20px 0;
+  }
+}

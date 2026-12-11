@@ -1,0 +1,164 @@
+/* Newsletter issue pages (/newsletter/[slug]). The /newsletter landing page
+   and its issue cards are in newsletter-page.css. Brand: Poppins headings, Inter body, cream/gold accents. */
+
+/* ---------- Issue article ---------- */
+
+.se-nl-issue {
+  background: #ffffff;
+  padding: 72px 24px 88px;
+  font-family: var(--font-body);
+}
+
+.se-nl-issue__inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.se-nl-issue__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--se-gold, #B59A5C);
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.se-nl-issue__title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  color: var(--se-deep-forest, #1E271D);
+  line-height: 1.18;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.se-nl-issue__date {
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--se-sage, #707D6C);
+  text-align: center;
+  margin: 0 0 34px;
+}
+
+.se-nl-issue__hero {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 0 36px;
+  display: block;
+}
+
+.se-nl-issue__body {
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(30, 39, 29, 0.82);
+}
+
+.se-nl-issue__body h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--se-olive, #344432);
+  line-height: 1.3;
+  margin: 40px 0 12px;
+}
+
+.se-nl-issue__body h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--se-olive, #344432);
+  margin: 30px 0 10px;
+}
+
+.se-nl-issue__body p {
+  margin: 0 0 18px;
+}
+
+.se-nl-issue__body a {
+  color: var(--se-gold, #B59A5C);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.se-nl-issue__body img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 8px 0 18px;
+  display: block;
+}
+
+.se-nl-issue__body ul,
+.se-nl-issue__body ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.se-nl-issue__body li {
+  margin-bottom: 8px;
+}
+
+.se-nl-issue__body blockquote {
+  border-left: 3px solid var(--se-gold, #B59A5C);
+  margin: 24px 0;
+  padding: 4px 0 4px 18px;
+  color: var(--se-sage, #707D6C);
+  font-style: italic;
+}
+
+.se-nl-issue__body blockquote p {
+  margin: 0;
+}
+
+.se-nl-issue__body hr {
+  border: none;
+  height: 1px;
+  background: #E8DFCE;
+  margin: 36px auto;
+  width: 120px;
+}
+
+.se-nl-issue__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid #E8DFCE;
+}
+
+.se-nl-issue__back {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--se-sage, #707D6C);
+  text-decoration: none;
+}
+
+.se-nl-issue__back:hover {
+  color: var(--se-olive, #344432);
+}
+
+.se-nl-issue__cta {
+  display: inline-block;
+  background: var(--se-gold, #B59A5C);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 6px;
+}
+
+.se-nl-issue__cta:hover {
+  background: #a4894f;
+}

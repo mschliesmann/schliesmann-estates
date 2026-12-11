@@ -1,0 +1,20 @@
+# Netlify configuration for the se-website monorepo.
+# The Next.js app lives in web/; frontend/ (booking runtime source) and
+# apis/ (Cloud Run backends, deployed separately) live alongside it.
+# Netlify clones the full repo, so web/scripts/build-booking.mjs can
+# bundle from ../frontend with no extra settings.
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js embeds runtime env values in its server-side manifest
+  # (.next/required-server-files.json), which trips Netlify's secrets
+  # scanner. The key is only used in server code (app/api/contact) and
+  # never reaches client bundles, so skip scanning for it.
+  SECRETS_SCAN_OMIT_KEYS = "RESEND_API_KEY,HOSTAWAY_PROXY_KEY"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

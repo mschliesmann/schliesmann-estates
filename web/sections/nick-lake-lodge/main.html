@@ -1,0 +1,348 @@
+<style>
+/* ============================================================
+   NICK LAKE LODGE page body. Scope: .nl
+   Photos first, almost no words (rebuilt 2026-12-03): a skinny row of
+   icon facts, then one side-scrolling photo strip per space with arrows,
+   every photo opening a full-screen viewer. Images live in
+   /images/lodge/thumb (grid) and /images/lodge/full (viewer).
+   ============================================================ */
+.nl, .nl *, .nl *::before, .nl *::after { box-sizing: border-box; }
+.nl { font-family: var(--font-body), Inter, sans-serif; font-weight: 300; color: #3A2E24; line-height: 1.6; background: #F3EFE6; }
+.nl h2, .nl h3 { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; margin: 0; line-height: 1.15; letter-spacing: -0.01em; color: #1E271D; }
+/* The site stylesheet colours every <p> and gives it a margin; reset at the
+   lowest specificity so the classes below still win. */
+:where(.nl) p { margin: 0; color: inherit; line-height: inherit; }
+:where(.nl) ul { margin: 0; padding: 0; list-style: none; }
+.nl-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.nl-sec { padding: 64px 0; }
+.nl-sec--white { background: #fff; }
+.nl-sec--forest { background: #1E271D; }
+.nl-sec--forest, .nl-sec--forest p { color: #F3EFE6; }
+.nl-sec--forest h2 { color: #F3EFE6; }
+.nl h2 { font-size: clamp(26px, 3.2vw, 38px); }
+.nl-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.nl-btn { display: inline-block; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; text-align: center; padding: 15px 26px; border-radius: 4px; border: 2px solid transparent; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.nl a.nl-btn--gold, .nl a.nl-btn--gold:hover { background: #B59A5C; border-color: #B59A5C; color: #1E271D; }
+.nl a.nl-btn--gold:hover { background: #C9AC68; border-color: #C9AC68; }
+.nl a.nl-btn--line, .nl a.nl-btn--line:hover { border-color: #1E271D; color: #1E271D; }
+.nl a.nl-btn--line:hover { background: #1E271D; color: #F3EFE6; }
+.nl-sec--forest a.nl-btn--line, .nl-sec--forest a.nl-btn--line:hover { border-color: rgba(243,239,230,.6); color: #F3EFE6; }
+.nl-sec--forest a.nl-btn--line:hover { background: #F3EFE6; color: #1E271D; }
+.nl a.nl-link, .nl a.nl-link:hover { color: #1E271D; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.nl .nl-after { margin-top: 18px; font-size: 16px; }
+.nl-end { text-align: center; }
+.nl-end .nl-cta { justify-content: center; }
+.nl .nl-end p { font-size: 17px; margin-top: 12px; }
+
+.nl-lb { position: fixed; inset: 0; z-index: 1300; background: rgba(14,19,13,.94); display: none; align-items: center; justify-content: center; }
+.nl-lb.is-open { display: flex; }
+.nl-lb img { max-width: 92vw; max-height: 84vh; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.nl-lb button { position: absolute; background: rgba(243,239,230,.12); border: 0; color: #F3EFE6; cursor: pointer; font-size: 28px; line-height: 1; width: 48px; height: 48px; border-radius: 50%; }
+.nl-lb button:hover { background: rgba(243,239,230,.25); }
+.nl-lb-close { top: 16px; right: 16px; }
+.nl-lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.nl-lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.nl-lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(243,239,230,.8); font-size: 14px; }
+@media (max-width: 760px) {
+  .nl-lb-prev, .nl-lb-next { top: auto; bottom: 12px; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .nl-sec { padding: 48px 0; }
+  .nl-wrap { padding: 0 20px; }
+}
+
+/* Section title row. The Coach House carries a "coming" sticker beside it. */
+.nl-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 18px; }
+.nl-sticker { display: inline-block; padding: 6px 12px; border-radius: 6px; background: #B59A5C; color: #1E271D; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; transform: rotate(-2deg); }
+
+/* Quick facts: one skinny row of icons and numbers right under the hero. */
+.nl-quick { padding: 30px 0 28px; text-align: center; }
+.nl .nl-quick h2 { font-size: clamp(22px, 2.6vw, 30px); }
+.nl-stats { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 18px auto 0; }
+.nl-stats li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px; border-left: 1px solid #D9D2C3; }
+.nl-stats li:first-child { border-left: 0; }
+.nl-stats svg { width: 28px; height: 28px; stroke: #B59A5C; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nl-stats b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.1; color: #1E271D; }
+.nl-stats span { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A2E24; }
+.nl .nl-stats-note { margin-top: 14px; font-size: 13px; color: #707D6C; }
+
+/* Photo strip: scrolls sideways on every screen. Three across on desktop,
+   one and a peek of the next on phones. Arrows show there is more; a tap on
+   a photo opens the full-screen viewer. */
+.nl-galwrap { position: relative; }
+.nl-gal { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.nl-gal::-webkit-scrollbar { display: none; }
+.nl-gal.is-short { justify-content: center; }
+.nl-tile { position: relative; display: block; flex: 0 0 calc((100% - 16px) / 3); padding: 0; border: 0; margin: 0; background: #1E271D; cursor: zoom-in; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; scroll-snap-align: start; }
+.nl .nl-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.nl-tile:hover img { transform: scale(1.03); }
+/* A drawing on a white background: show all of it instead of cropping. */
+.nl-tile--fit { background: #fff; }
+.nl .nl-tile--fit img { object-fit: contain; }
+.nl-tile em { position: absolute; left: 8px; bottom: 8px; padding: 4px 9px; border-radius: 4px; background: rgba(30,39,29,.78); color: #F3EFE6; font-style: normal; font-size: 12px; }
+.nl-arrow { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgba(243,239,230,.94); color: #1E271D; box-shadow: 0 2px 10px rgba(0,0,0,.28); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nl-arrow svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nl-arrow--prev { left: 10px; }
+.nl-arrow--next { right: 10px; }
+.nl-arrow[hidden] { display: none; }
+@media (max-width: 760px) {
+  .nl-quick { padding: 24px 0 22px; }
+  .nl-stats b { font-size: 22px; }
+  .nl-stats span { font-size: 10px; letter-spacing: 0.08em; }
+  .nl-gal { margin: 0 -20px; padding: 0 20px; }
+  .nl-tile { flex: 0 0 86%; scroll-snap-align: center; }
+  .nl-arrow--prev { left: -8px; }
+  .nl-arrow--next { right: -8px; }
+}
+/* Closing card: rounded photo card with one gold pill. */
+.nl-endsec { padding: 40px 0 72px; }
+.nl-endcard { position: relative; overflow: hidden; max-width: 920px; margin: 0 auto; border-radius: 22px; background: #1E271D; box-shadow: 0 14px 40px rgba(30,39,29,0.22); text-align: center; padding: 64px 24px; }
+.nl .nl-endcard > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.nl-endcard::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(30,39,29,0.66); }
+.nl-endcard-in { position: relative; z-index: 2; }
+.nl .nl-endcard h2 { color: #F3EFE6; font-size: clamp(2rem, 3.2vw, 3rem); }
+.nl .nl-endcard p { margin: 12px auto 0; max-width: 520px; font-size: 18px; color: rgba(243,239,230,0.94); }
+.nl .nl-endcard p a, .nl .nl-endcard p a:hover { color: #F3EFE6; text-decoration: underline; text-underline-offset: 3px; }
+.nl-pill { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 17px 38px; border-radius: 999px; background: #B59A5C; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: background .16s ease, transform .16s ease; }
+.nl a.nl-pill, .nl a.nl-pill:hover { color: #1E271D; }
+.nl-pill:hover { background: #C9AC68; transform: translateY(-1px); }
+.nl-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) {
+  .nl-endsec { padding: 28px 0 56px; }
+  .nl-endcard { padding: 48px 20px; border-radius: 18px; }
+  .nl .nl-endcard h2 { font-size: 1.75rem; }
+  .nl .nl-endcard p { font-size: 16px; }
+}
+</style>
+
+<div class="nl">
+
+  <!-- Quick facts. "Explore the Lodge" in the hero scrolls to here. -->
+  <section class="nl-sec nl-quick" id="explore" aria-label="Nick Lake Lodge at a glance">
+    <div class="nl-wrap">
+      <h2>Room for the whole family</h2>
+      <ul class="nl-stats">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5"/></svg><b>16+</b><span>Guests</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3.5 21h17"/><circle cx="14.6" cy="12.5" r=".6"/></svg><b>4</b><span>Bedrooms</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5V6"/><path d="M3 15.5h18v3"/><path d="M21 15.5V12a2.5 2.5 0 0 0-2.5-2.5H10v6"/><circle cx="6.5" cy="11.5" r="1.8"/></svg><b>11</b><span>Beds</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5h18v2.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 12.5V6a2.2 2.2 0 0 1 4.3-.7"/><path d="M7 19l-1 2M17 19l1 2"/></svg><b>4</b><span>Baths</span></li>
+      </ul>
+      <p class="nl-stats-note">Plus a loft. Beds include 2 pull-out couches. Blow up mattresses available.</p>
+    </div>
+  </section>
+
+  <section class="nl-sec nl-sec--white" id="outdoors" aria-label="Lake and Outdoors">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Lake &amp; Outdoors</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="outdoors" aria-label="Lake and Outdoors photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/pier-aerial.jpg" aria-label="Open photo: The pier at Nick Lake Lodge from above, with boats, kayaks and chairs on the dock"><img src="/images/lodge/thumb/pier-aerial.jpg" alt="The pier at Nick Lake Lodge from above, with boats, kayaks and chairs on the dock" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/dock-sunrise.jpg" aria-label="Open photo: The dock and boats at sunrise with mist on the lake"><img src="/images/lodge/thumb/dock-sunrise.jpg" alt="The dock and boats at sunrise with mist on the lake" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/aerial-fog.jpg" aria-label="Open photo: Morning fog on Nick Lake above the fall trees"><img src="/images/lodge/thumb/aerial-fog.jpg" alt="Morning fog on Nick Lake above the fall trees" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/aerial-point.jpg" aria-label="Open photo: The point on Nick Lake in peak fall color"><img src="/images/lodge/thumb/aerial-point.jpg" alt="The point on Nick Lake in peak fall color" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/hillside-dock.jpg" aria-label="Open photo: The lodge above the hillside deck and dock"><img src="/images/lodge/thumb/hillside-dock.jpg" alt="The lodge above the hillside deck and dock" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/aerial-summer.jpg" aria-label="Open photo: Nick Lake in summer from above"><img src="/images/lodge/thumb/aerial-summer.jpg" alt="Nick Lake in summer from above" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/aerial-sunset.jpg" aria-label="Open photo: Sunset over Nick Lake and the lodge from above"><img src="/images/lodge/thumb/aerial-sunset.jpg" alt="Sunset over Nick Lake and the lodge from above" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/aerial-lodge-dusk.jpg" aria-label="Open photo: The lodge glowing at dusk from above, string lights around the yard"><img src="/images/lodge/thumb/aerial-lodge-dusk.jpg" alt="The lodge glowing at dusk from above, string lights around the yard" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/firepit-night.jpg" aria-label="Open photo: Fire pit and string lights in front of the lodge at night"><img src="/images/lodge/thumb/firepit-night.jpg" alt="Fire pit and string lights in front of the lodge at night" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/lodge-dusk-lights.jpg" aria-label="Open photo: The lodge and fire pit at dusk"><img src="/images/lodge/thumb/lodge-dusk-lights.jpg" alt="The lodge and fire pit at dusk" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/lodge-autumn.jpg" aria-label="Open photo: Nick Lake Lodge in fall color with the fire pit out front"><img src="/images/lodge/thumb/lodge-autumn.jpg" alt="Nick Lake Lodge in fall color with the fire pit out front" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/lodge-path-autumn.jpg" aria-label="Open photo: Stone path up to Nick Lake Lodge in the fall"><img src="/images/lodge/thumb/lodge-path-autumn.jpg" alt="Stone path up to Nick Lake Lodge in the fall" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/dock-boats.jpg" aria-label="Open photo: Boats tied up at the dock"><img src="/images/lodge/thumb/dock-boats.jpg" alt="Boats tied up at the dock" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/dock-chairs.jpg" aria-label="Open photo: Morning coffee on the dock"><img src="/images/lodge/thumb/dock-chairs.jpg" alt="Morning coffee on the dock" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/deck-wine.jpg" aria-label="Open photo: A toast on the deck over the lake"><img src="/images/lodge/thumb/deck-wine.jpg" alt="A toast on the deck over the lake" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/deck-coffee.jpg" aria-label="Open photo: Coffee on the deck beside the lodge"><img src="/images/lodge/thumb/deck-coffee.jpg" alt="Coffee on the deck beside the lodge" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec" id="great-room" aria-label="Living Room and Kitchen">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Living Room &amp; Kitchen</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="great-room" aria-label="Living Room and Kitchen photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/great-room.jpg" aria-label="Open photo: Great room at Nick Lake Lodge with stone fireplace and lake-facing windows"><img src="/images/lodge/thumb/great-room.jpg" alt="Great room at Nick Lake Lodge with stone fireplace and lake-facing windows" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/great-room-fireplace.jpg" aria-label="Open photo: Living room with the stone fireplace and windows on the lake"><img src="/images/lodge/thumb/great-room-fireplace.jpg" alt="Living room with the stone fireplace and windows on the lake" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/living-loft.jpg" aria-label="Open photo: Living room, dining nook and kitchen under the loft"><img src="/images/lodge/thumb/living-loft.jpg" alt="Living room, dining nook and kitchen under the loft" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/great-room-windows.jpg" aria-label="Open photo: Two-story lake windows and the stairs to the loft"><img src="/images/lodge/thumb/great-room-windows.jpg" alt="Two-story lake windows and the stairs to the loft" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/kitchen.jpg" aria-label="Open photo: Kitchen at Nick Lake Lodge"><img src="/images/lodge/thumb/kitchen.jpg" alt="Kitchen at Nick Lake Lodge" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/kitchen-bar.jpg" aria-label="Open photo: Kitchen bar with stools"><img src="/images/lodge/thumb/kitchen-bar.jpg" alt="Kitchen bar with stools" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/dining-nook.jpg" aria-label="Open photo: Dining nook by the windows"><img src="/images/lodge/thumb/dining-nook.jpg" alt="Dining nook by the windows" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/great-room-fire.jpg" aria-label="Open photo: Great room with the stone fireplace and lake windows"><img src="/images/lodge/thumb/great-room-fire.jpg" alt="Great room with the stone fireplace and lake windows" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec nl-sec--white" id="bedrooms" aria-label="Bedrooms">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Bedrooms</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="bedrooms" aria-label="Bedrooms photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/master-room.jpg" aria-label="Open photo: Master bedroom with log bed"><img src="/images/lodge/thumb/master-room.jpg" alt="Master bedroom with log bed" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/guest-bed-windows.jpg" aria-label="Open photo: Guest bedroom with windows on two sides"><img src="/images/lodge/thumb/guest-bed-windows.jpg" alt="Guest bedroom with windows on two sides" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/loft-room.jpg" aria-label="Open photo: Loft bedroom"><img src="/images/lodge/thumb/loft-room.jpg" alt="Loft bedroom" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/loft-twin.jpg" aria-label="Open photo: Loft sleeping nook with barn door"><img src="/images/lodge/thumb/loft-twin.jpg" alt="Loft sleeping nook with barn door" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/loft-nook.jpg" aria-label="Open photo: Loft bed tucked under the wood ceiling"><img src="/images/lodge/thumb/loft-nook.jpg" alt="Loft bed tucked under the wood ceiling" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/bunks.jpg" aria-label="Open photo: Bunk room in the basement"><img src="/images/lodge/thumb/bunks.jpg" alt="Bunk room in the basement" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec" id="bathrooms" aria-label="Bathrooms">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Bathrooms</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="bathrooms" aria-label="Bathrooms photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/master-bath.jpg" aria-label="Open photo: Master bath"><img src="/images/lodge/thumb/master-bath.jpg" alt="Master bath" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/basement-bath-shower.jpg" aria-label="Open photo: Basement bath with tiled shower"><img src="/images/lodge/thumb/basement-bath-shower.jpg" alt="Basement bath with tiled shower" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/bath-lake-sign.jpg" aria-label="Open photo: Bathroom vanity with a window to the woods"><img src="/images/lodge/thumb/bath-lake-sign.jpg" alt="Bathroom vanity with a window to the woods" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec nl-sec--white" id="downstairs" aria-label="Basement and Game Room">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Basement &amp; Game Room</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="downstairs" aria-label="Basement and Game Room photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/game-room.jpg" aria-label="Open photo: Game room with pool table and lounge"><img src="/images/lodge/thumb/game-room.jpg" alt="Game room with pool table and lounge" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/pool-table.jpg" aria-label="Open photo: Pool table and bar in the game room"><img src="/images/lodge/thumb/pool-table.jpg" alt="Pool table and bar in the game room" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/lounge.jpg" aria-label="Open photo: Lower level lounge with big TV"><img src="/images/lodge/thumb/lounge.jpg" alt="Lower level lounge with big TV" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/bar.jpg" aria-label="Open photo: Bar table in the game room"><img src="/images/lodge/thumb/bar.jpg" alt="Bar table in the game room" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/games.jpg" aria-label="Open photo: Chest of board games"><img src="/images/lodge/thumb/games.jpg" alt="Chest of board games" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec" id="coach-house" aria-label="NLL Coach House and Hot Tub">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>NLL Coach House &amp; Hot Tub</h2><span class="nl-sticker">Coming January 2027</span></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="coach-house" aria-label="NLL Coach House and Hot Tub photos">
+          <button type="button" class="nl-tile" data-full="/images/coach-house/render-interior.jpg" aria-label="Open photo: Design rendering of the Coach House interior with a stone fireplace, long table and the hot tub outside"><img src="/images/coach-house/render-interior.jpg" alt="Design rendering of the Coach House interior with a stone fireplace, long table and the hot tub outside" loading="lazy"><em>Design rendering</em></button>
+          <button type="button" class="nl-tile nl-tile--fit" data-full="/images/coach-house/render-exterior.jpg" aria-label="Open photo: Design rendering of the Coach House exterior with the covered hot tub deck"><img src="/images/coach-house/render-exterior.jpg" alt="Design rendering of the Coach House exterior with the covered hot tub deck" loading="lazy"><em>Design rendering</em></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-sec nl-sec--white" id="trails" aria-label="Out on the Trails">
+    <div class="nl-wrap">
+      <div class="nl-head"><h2>Out on the Trails</h2></div>
+      <div class="nl-galwrap">
+        <div class="nl-gal" data-gal="trails" aria-label="Out on the Trails photos">
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/utv-trail.jpg" aria-label="Open photo: UTV on a leaf-covered trail in the fall woods"><img src="/images/lodge/thumb/utv-trail.jpg" alt="UTV on a leaf-covered trail in the fall woods" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/utv-couple.jpg" aria-label="Open photo: Couple with a UTV on a wooded trail"><img src="/images/lodge/thumb/utv-couple.jpg" alt="Couple with a UTV on a wooded trail" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/utv-lodge.jpg" aria-label="Open photo: UTV parked in front of Nick Lake Lodge"><img src="/images/lodge/thumb/utv-lodge.jpg" alt="UTV parked in front of Nick Lake Lodge" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/utv-aerial.jpg" aria-label="Open photo: UTV on a trail through fall color, from above"><img src="/images/lodge/thumb/utv-aerial.jpg" alt="UTV on a trail through fall color, from above" loading="lazy"></button>
+          <button type="button" class="nl-tile" data-full="/images/lodge/full/utv-dust.jpg" aria-label="Open photo: UTV kicking up dust on the trail"><img src="/images/lodge/thumb/utv-dust.jpg" alt="UTV kicking up dust on the trail" loading="lazy"></button>
+        </div>
+        <button type="button" class="nl-arrow nl-arrow--prev" aria-label="Previous photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+        <button type="button" class="nl-arrow nl-arrow--next" aria-label="More photos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+      </div>
+      <p class="nl-after"><a class="nl-link" href="/utv-adventure">See the UTV adventure</a></p>
+    </div>
+  </section>
+
+  <section class="nl-sec nl-endsec" aria-label="Book your stay">
+    <div class="nl-wrap">
+      <div class="nl-endcard">
+        <img src="/images/lodge/full/firepit-night.jpg" alt="" loading="lazy">
+        <div class="nl-endcard-in">
+          <h2>Come see it for yourself</h2>
+          <p>Pick your dates, or take a look at this winter's <a href="/fish-and-feast">Family Ice Fish &amp; Feast getaway</a>.</p>
+          <a class="nl-pill" href="/select-season">Book Your Stay <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.nl');
+  if (!root) return;
+
+  /* ── Photo viewer: click a tile, then arrows, swipe or Esc ── */
+  (function () {
+    var lb = document.createElement('div');
+    lb.className = 'nl-lb';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML = '<img alt=""><button type="button" class="nl-lb-close" aria-label="Close">&times;</button><button type="button" class="nl-lb-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="nl-lb-next" aria-label="Next photo">&#8250;</button><p class="nl-lb-count"></p>';
+    root.appendChild(lb);
+    var img = lb.querySelector('img'), count = lb.querySelector('.nl-lb-count');
+    var set = [], at = 0, back = null;
+    function show(i) {
+      at = (i + set.length) % set.length;
+      img.src = set[at].getAttribute('data-full');
+      img.alt = set[at].querySelector('img').alt;
+      count.textContent = (at + 1) + ' of ' + set.length;
+    }
+    function close() { lb.classList.remove('is-open'); document.body.style.overflow = ''; img.removeAttribute('src'); if (back && back.focus) back.focus(); }
+    root.querySelectorAll('.nl-gal').forEach(function (gal) {
+      var tiles = Array.prototype.slice.call(gal.querySelectorAll('.nl-tile'));
+      tiles.forEach(function (t, i) {
+        t.addEventListener('click', function () { set = tiles; back = t; lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; show(i); });
+      });
+    });
+    lb.querySelector('.nl-lb-close').addEventListener('click', close);
+    lb.querySelector('.nl-lb-prev').addEventListener('click', function () { show(at - 1); });
+    lb.querySelector('.nl-lb-next').addEventListener('click', function () { show(at + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+  }());
+
+  /* ── Photo strips: arrows show there is more to the side ── */
+  root.querySelectorAll('.nl-galwrap').forEach(function (wrap) {
+    var gal = wrap.querySelector('.nl-gal');
+    var prev = wrap.querySelector('.nl-arrow--prev'), next = wrap.querySelector('.nl-arrow--next');
+    if (!gal || !prev || !next) return;
+    function step() {
+      var t = gal.querySelector('.nl-tile');
+      return t ? t.getBoundingClientRect().width + 8 : gal.clientWidth;
+    }
+    function sync() {
+      var max = gal.scrollWidth - gal.clientWidth;
+      gal.classList.toggle('is-short', max <= 4);
+      prev.hidden = gal.scrollLeft <= 4;
+      next.hidden = gal.scrollLeft >= max - 4;
+    }
+    prev.addEventListener('click', function () { gal.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { gal.scrollBy({ left: step(), behavior: 'smooth' }); });
+    gal.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    sync();
+  });
+
+}());
+</script>

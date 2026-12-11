@@ -1,0 +1,436 @@
+/* Guest review page (/review). The form treatment is the contact form's
+   (app/contact-us/contact.css) re-scoped under .se-review-page, plus the
+   star picker and file input that the contact form does not have. */
+
+.se-review-page {
+  --se-gold-dark: #a08846;
+  padding-bottom: 96px;
+}
+
+.se-review-page .se-review-hero {
+  text-align: center;
+  padding: 96px 24px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.se-review-page .se-review-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--se-gold);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.se-review-page .se-heading {
+  font-family: var(--font-heading) !important;
+  font-weight: 500 !important;
+  font-size: 3.25rem;
+  line-height: 1.1;
+  color: var(--se-deep-forest);
+  margin-bottom: 20px;
+}
+
+.se-review-page .se-lead {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--se-earth);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.se-review-page .se-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 520px;
+  margin: 8px auto 40px;
+  padding: 0 24px;
+}
+
+.se-review-page .se-ornament::before,
+.se-review-page .se-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--se-gold);
+}
+
+.se-review-page .se-ornament span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--se-gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Form frame */
+
+.se-review-page .se-form-block {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.se-review-page .se-form-block .form-wrapper {
+  position: relative;
+  background: transparent;
+  padding: 48px 48px 40px;
+  border: 1px solid var(--se-gold);
+}
+
+.se-review-page .se-form-block .form-wrapper::before,
+.se-review-page .se-form-block .form-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.se-review-page .se-form-block .form-wrapper::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--se-gold);
+  border-left: 2px solid var(--se-gold);
+}
+
+.se-review-page .se-form-block .form-wrapper::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--se-gold);
+  border-right: 2px solid var(--se-gold);
+}
+
+.se-review-page .se-field {
+  margin-bottom: 28px;
+}
+
+.se-review-page fieldset.se-field {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+  min-width: 0;
+}
+
+.se-review-page fieldset.se-field legend {
+  padding: 0;
+}
+
+.se-review-page .se-name-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.se-review-page .se-form-block .title,
+.se-review-page .se-form-block label.title,
+.se-review-page .se-form-block legend {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--se-olive);
+  font-weight: 400;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.se-review-page .se-form-block .caption-text {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--se-sage);
+  font-weight: 300;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.se-review-page .se-form-block .description,
+.se-review-page .se-form-block .description.required {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--se-sage);
+  font-weight: 400;
+  margin-left: 6px;
+  font-style: normal;
+}
+
+.se-review-page .se-form-block input[type=text],
+.se-review-page .se-form-block input[type=email],
+.se-review-page .se-form-block select,
+.se-review-page .se-form-block textarea {
+  width: 100%;
+  border: 1px solid var(--se-sage);
+  background: transparent;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--se-deep-forest);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.se-review-page .se-form-block select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23707D6C' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.se-review-page .se-form-block input:focus,
+.se-review-page .se-form-block select:focus,
+.se-review-page .se-form-block textarea:focus {
+  outline: none;
+  border-color: var(--se-gold);
+  background-color: rgba(181, 154, 92, 0.04);
+  box-shadow: 0 1px 0 0 var(--se-gold);
+}
+
+.se-review-page .se-form-block textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.se-review-page .se-form-block textarea::placeholder {
+  color: var(--se-taupe);
+  opacity: 1;
+}
+
+/* Star picker */
+
+.se-review-page .se-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.se-review-page .se-star {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--se-taupe);
+  cursor: pointer;
+  transition: color 120ms ease, transform 120ms ease;
+}
+
+.se-review-page .se-star.is-on {
+  color: var(--se-gold);
+}
+
+.se-review-page .se-star:hover {
+  transform: scale(1.08);
+}
+
+.se-review-page .se-star:focus-visible {
+  outline: 1px solid var(--se-gold);
+  outline-offset: 2px;
+}
+
+.se-review-page .se-star-label {
+  margin-left: 12px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--se-sage);
+  min-width: 90px;
+}
+
+/* File input, styled as a ghost button with the chosen file name beside it */
+
+.se-review-page .se-file {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.se-review-page .se-file input[type=file] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.se-review-page .se-file-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--se-deep-forest);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--se-deep-forest);
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+.se-review-page .se-file:hover .se-file-btn,
+.se-review-page .se-file input:focus-visible + .se-file-btn {
+  background: var(--se-deep-forest);
+  color: var(--se-cream);
+}
+
+.se-review-page .se-file-name {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--se-sage);
+}
+
+/* Honeypot: off-screen, not display:none, so bots still fill it */
+
+.se-review-page .se-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.se-review-page .se-form-error {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--se-rust);
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.se-review-page .se-form-error a {
+  color: var(--se-rust);
+}
+
+.se-review-page .se-review-note {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--se-taupe);
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.se-review-page .se-form-block .form-button-wrapper {
+  text-align: center;
+}
+
+.se-review-page .se-form-block .form-button-wrapper button {
+  background: var(--se-gold);
+  color: var(--se-deep-forest);
+  border: 1px solid var(--se-gold);
+  border-radius: 0;
+  padding: 18px 56px;
+  min-width: 240px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.se-review-page .se-form-block .form-button-wrapper button:hover {
+  background: var(--se-gold-dark);
+  border-color: var(--se-gold-dark);
+}
+
+.se-review-page .se-form-block .form-button-wrapper button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Thank-you state */
+
+.se-review-page .se-review-thanks {
+  text-align: center;
+}
+
+.se-review-page .se-tag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--se-sage);
+  margin-bottom: 12px;
+}
+
+.se-review-page .se-h2 {
+  font-family: var(--font-heading) !important;
+  font-weight: 500 !important;
+  font-size: 1.75rem;
+  color: var(--se-deep-forest);
+  margin-bottom: 12px;
+}
+
+.se-review-page .se-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--se-earth);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.se-review-page .se-review-closer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--se-taupe);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+.se-review-page .se-review-closer a {
+  color: var(--se-deep-forest);
+  text-decoration: none;
+  border-bottom: 1px solid var(--se-sage);
+  padding-bottom: 2px;
+}
+
+@media (max-width: 640px) {
+  .se-review-page .se-review-hero {
+    padding: 64px 20px 28px;
+  }
+  .se-review-page .se-heading {
+    font-size: 2.25rem;
+  }
+  .se-review-page .se-form-block {
+    padding: 0 16px;
+  }
+  .se-review-page .se-form-block .form-wrapper {
+    padding: 32px 22px 28px;
+  }
+  .se-review-page .se-name-grid {
+    grid-template-columns: 1fr;
+  }
+  .se-review-page .se-form-block .form-button-wrapper button {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 24px;
+  }
+}

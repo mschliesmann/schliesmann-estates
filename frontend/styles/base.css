@@ -1,0 +1,58 @@
+/* ======================================
+   CONTAINS ALL GLOBAL TEXT AND STYLES
+   ====================================== */
+#se-booking{
+  font-family:var(--se-booking-body-font);
+  color:var(--se-booking-body-color);
+}
+
+#se-booking :is(h1, h2, h3, h4, h5, h6){
+  margin-top:0;
+  color:var(--se-booking-heading-color);
+  font-family:var(--se-booking-heading-font);
+  font-weight:var(--se-booking-heading-weight);
+  line-height:1.2;
+  letter-spacing:-0.01em;
+}
+
+#se-booking :is(p, li, label, input, select, textarea, button){
+  font-family:var(--se-booking-body-font);
+  font-weight:var(--se-booking-body-weight);
+}
+
+#se-booking .se-head h2{
+  font-size:var(--se-booking-step-title-size);
+}
+
+#se-booking p{
+  font-size:var(--se-booking-step-body-size);
+}
+
+.se-head{
+  text-align:center;
+  margin-bottom:var(--se-space-md);
+}
+
+.se-sub{
+  color:var(--se-booking-muted-color);
+  font-size:var(--se-booking-subtext-size);
+  opacity:.85;
+  line-height:1.35;
+}
+
+.se-note{
+  font-size:.9rem;
+  color:var(--se-booking-muted-color);
+  opacity:.85;
+}
+
+.se-helper{
+  margin-bottom:var(--se-space-md);
+  text-align:center;
+}
+
+.se-stack{
+  display:flex;
+  flex-direction:column;
+  gap:var(--se-space-md);
+}

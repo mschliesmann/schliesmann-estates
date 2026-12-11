@@ -1,0 +1,775 @@
+<style>
+
+:root {
+  --se-deep:#1E271D;
+  --se-forest:#344432;
+  --se-sage:#707D6C;
+  --se-cream:#F3EFE6;
+  --se-cream-dark:#e8e2d8;
+  --se-gold:#B59A5C;
+  --se-gold-soft:rgba(181,154,92,0.16);
+  --se-white:#ffffff;
+}
+
+.utv-page, .utv-page *, .utv-page *::before, .utv-page *::after { box-sizing: border-box; }
+.utv-page { font-family:'Inter',sans-serif; font-weight:300; color:var(--se-deep); background:var(--se-white); }
+.utv-wrap { max-width:1100px; margin:0 auto; padding:4.5rem 2rem 5.5rem; }
+
+.utv-eyebrow { font-family:'Inter',sans-serif; font-weight:400; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--se-gold); margin:0 0 0.7rem; }
+/* Small gold line under a section title, the same as the rest of the site. */
+.utv-under { font-family:'Poppins',sans-serif; font-weight:600; font-size:0.82rem; line-height:1.5; letter-spacing:0.16em; text-transform:uppercase; color:var(--se-gold); margin:0.6rem 0 0; }
+.utv-title { font-family:'Poppins',sans-serif; font-weight:500; font-size:clamp(1.9rem,3.6vw,2.8rem); color:var(--se-deep); line-height:1.15; margin:0; letter-spacing:-0.005em; }
+@media(max-width:760px) {
+  .utv-hero .utv-title { font-size:clamp(1.3rem, 6.4vw, 1.85rem); white-space:nowrap; letter-spacing:-0.01em; }
+}
+.utv-title.utv-title-md { font-size:clamp(1.5rem,2.6vw,2rem); font-weight:400; }
+.utv-sub { font-family:'Inter',sans-serif; font-weight:300; font-size:0.95rem; color:var(--se-sage); line-height:1.75; margin:0.9rem auto 0; max-width:640px; }
+
+
+.utv-hero { text-align:center; margin-bottom:2.5rem; }
+.utv-shots { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:0 0 4rem; }
+.utv-shots div { position:relative; aspect-ratio:4 / 5; border-radius:8px; overflow:hidden; background:#1E271D; }
+.utv-shots img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+@media(max-width:760px) { .utv-shots { grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:3rem; } }
+
+/* Space between sections (replaces the old line-dot-line dividers) */
+.utv-route, .utv-faq, .utv-cta { margin-top:5.5rem; }
+@media(max-width:760px) { .utv-route, .utv-faq, .utv-cta { margin-top:4rem; } }
+
+.utv-section-head { text-align:center; margin:0 auto 2.2rem; max-width:720px; }
+.utv-section-head .utv-sub { font-size:0.88rem; margin-top:0.55rem; max-width:580px; }
+
+/* Stats (3 tiles) */
+.utv-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; max-width:520px; margin:0 auto 1.5rem; }
+@media(max-width:620px){ .utv-stats{ gap:0.4rem; } }
+.utv-stat { background:var(--se-cream); border:1px solid var(--se-cream-dark); border-radius:10px; padding:0.7rem 0.8rem; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.1rem; }
+@media(max-width:620px){ .utv-stat { padding:0.55rem 0.5rem; } }
+.utv-stat-num { font-family:'Poppins',sans-serif; font-weight:500; font-size:1.2rem; color:var(--se-deep); letter-spacing:-0.01em; }
+.utv-stat-label { font-family:'Inter',sans-serif; font-weight:300; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--se-sage); }
+
+/* Stop detail card + chips */
+.utv-detail-section { margin-top:0; }
+
+.utv-stop-card {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  border-radius:12px; overflow:hidden;
+  background:var(--se-cream); border:1px solid var(--se-cream-dark);
+  box-shadow:0 8px 28px -12px rgba(30,39,29,0.18);
+  min-height:460px;
+}
+@media(max-width:760px) { .utv-stop-card { grid-template-columns:1fr; min-height:0; } }
+
+.utv-stop-panel { display:none; }
+.utv-stop-panel.is-active { display:contents; }
+
+.utv-stop-photo { position:relative; min-height:460px; background:var(--se-forest); overflow:hidden; }
+@media(max-width:760px) { .utv-stop-photo { min-height:240px; height:240px; } }
+.utv-stop-photo img { width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; }
+.utv-stop-photo-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 40%, rgba(30,39,29,0.62) 100%); }
+.utv-stop-photo-badge { position:absolute; bottom:1.1rem; left:1.25rem; display:flex; align-items:center; gap:0.55rem; }
+.utv-stop-badge-num { width:30px; height:30px; border-radius:50%; background:var(--se-gold); color:var(--se-deep); display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:600; font-size:0.8rem; flex-shrink:0; }
+.utv-stop-badge-name { font-family:'Poppins',sans-serif; font-weight:500; font-size:0.95rem; color:var(--se-cream); text-shadow:0 1px 4px rgba(0,0,0,0.55); }
+
+.utv-stop-body { padding:1.9rem 2rem 1.6rem; display:flex; flex-direction:column; min-height:460px; }
+@media(max-width:760px) { .utv-stop-body { padding:1.4rem 1.3rem 1.3rem; min-height:0; } }
+.utv-stop-eyebrow { font-family:'Inter',sans-serif; font-weight:500; font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--se-gold); margin:0 0 0.55rem; }
+.utv-stop-name { font-family:'Poppins',sans-serif; font-weight:500; font-size:1.4rem; color:var(--se-deep); margin:0 0 0.3rem; line-height:1.2; }
+.utv-stop-type { font-family:'Inter',sans-serif; font-weight:300; font-size:0.82rem; color:var(--se-sage); margin:0 0 0.75rem; }
+.utv-stop-leg { margin:0 0 0.95rem; font-family:'Inter',sans-serif; font-weight:300; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--se-sage); display:flex; align-items:center; gap:0.5rem; }
+.utv-stop-leg::before { content:""; display:inline-block; width:14px; height:1px; background:var(--se-gold); }
+.utv-stop-desc { font-family:'Inter',sans-serif; font-weight:300; font-size:0.92rem; color:var(--se-deep); line-height:1.8; margin:0; flex:1; }
+.utv-stop-desc em { font-style:italic; font-weight:400; color:var(--se-deep); }
+.utv-stop-link { color:var(--se-gold); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; transition:color 0.18s ease; }
+.utv-stop-link:hover { color:var(--se-deep); }
+.utv-stop-stars { font-family:'Inter',sans-serif; font-weight:300; font-size:0.78rem; color:var(--se-gold); margin:0.85rem 0 0; letter-spacing:0.04em; }
+
+.utv-stop-footer {
+  display:flex; flex-direction:column; align-items:stretch; gap:1rem;
+  margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--se-cream-dark);
+}
+.utv-stop-tags { display:none; }
+.utv-tag { background:var(--se-white); border:1px solid var(--se-cream-dark); border-radius:999px; padding:0.32rem 0.85rem; font-family:'Inter',sans-serif; font-weight:300; font-size:0.7rem; color:var(--se-sage); letter-spacing:0.02em; white-space:nowrap; }
+.utv-stop-nav { display:flex; gap:0.5rem; width:100%; justify-content:space-between; }
+.utv-stop-nav-btn {
+  appearance:none; flex:1; border-radius:6px; border:1px solid var(--se-cream-dark);
+  background:var(--se-white); color:var(--se-deep); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  padding:0.75rem 0.9rem;
+  transition:background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.utv-stop-nav-btn:hover:not(:disabled) { background:var(--se-deep); color:var(--se-cream); border-color:var(--se-deep); transform:translateY(-1px); }
+.utv-stop-nav-btn:disabled { opacity:0.28; cursor:default; }
+.utv-stop-nav-btn svg { width:10px; height:10px; }
+.utv-stop-nav-label { display:inline; font-family:'Poppins',sans-serif; font-weight:500; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; }
+
+@media(max-width:760px) {
+  .utv-stop-body { text-align:center; align-items:center; }
+  .utv-stop-eyebrow, .utv-stop-name, .utv-stop-type, .utv-stop-desc { text-align:center; width:100%; }
+  .utv-stop-stars { text-align:center; }
+  .utv-stop-leg { justify-content:center; }
+}
+
+/* Chip row (moved to below the stop card) */
+.utv-chips { display:grid; grid-template-columns:repeat(7,1fr); gap:0.5rem; margin-top:1.4rem; }
+@media(max-width:760px) { .utv-chips { display:none; } }
+.utv-chip { appearance:none; border:1px solid var(--se-cream-dark); background:var(--se-white); padding:0.7rem 0.4rem; border-radius:10px; display:flex; flex-direction:column; align-items:center; gap:0.32rem; cursor:pointer; min-width:0; transition:border-color 0.2s, background 0.2s, transform 0.2s; }
+.utv-chip:hover { border-color:var(--se-gold); transform:translateY(-1px); }
+.utv-chip.is-active { background:var(--se-deep); border-color:var(--se-deep); }
+.utv-chip-num { width:24px; height:24px; border-radius:50%; background:var(--se-cream); border:1px solid var(--se-cream-dark); color:var(--se-sage); display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:500; font-size:0.68rem; transition:background 0.2s, color 0.2s, border-color 0.2s; }
+.utv-chip.is-active .utv-chip-num { background:var(--se-gold); color:var(--se-deep); border-color:var(--se-gold); }
+.utv-chip-name { font-family:'Inter',sans-serif; font-weight:400; font-size:0.7rem; color:var(--se-deep); text-align:center; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.utv-chip.is-active .utv-chip-name { color:var(--se-cream); }
+
+/* HOW IT WORKS: one skinny row of icons under the hero description
+   (same idea as the quick facts row on the Nick Lake Lodge page). */
+.utv-how-icons { list-style:none; display:grid; grid-template-columns:repeat(4, 1fr); max-width:680px; margin:1.9rem auto 0; padding:0; }
+.utv-how-icons li { display:flex; flex-direction:column; align-items:center; gap:0.55rem; padding:0 0.5rem; border-left:1px solid var(--se-cream-dark); }
+.utv-how-icons li:first-child { border-left:0; }
+.utv-how-icons svg { width:30px; height:30px; stroke:var(--se-gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.utv-how-icons span { font-family:'Inter',sans-serif; font-weight:400; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; line-height:1.4; color:#3A2E24; }
+@media(max-width:560px){
+  .utv-how-icons { grid-template-columns:repeat(2, 1fr); row-gap:1.4rem; max-width:340px; margin-top:1.5rem; }
+  .utv-how-icons li:nth-child(odd) { border-left:0; }
+  .utv-how-icons span { font-size:0.66rem; letter-spacing:0.1em; }
+}
+
+/* UTV FAQs (closed by default; the answers stay in the page for search and AI) */
+/* Every section runs the full width of the four photos at the top. */
+.utv-faq { max-width:none; margin-left:auto; margin-right:auto; }
+.utv-faq-list { border-top:1px solid var(--se-cream-dark); }
+.utv-faq details { border-bottom:1px solid var(--se-cream-dark); }
+.utv-faq summary { cursor:pointer; list-style:none; padding:1.15rem 2.5rem 1.15rem 0; position:relative; font-family:'Poppins',sans-serif; font-weight:500; font-size:1rem; line-height:1.4; color:var(--se-deep); }
+.utv-faq summary::-webkit-details-marker { display:none; }
+.utv-faq summary::after { content:"+"; position:absolute; right:6px; top:0.85rem; font-size:1.5rem; font-weight:300; line-height:1; color:var(--se-sage); }
+.utv-faq details[open] summary::after { content:"\2212"; }
+.utv-faq details p { margin:0; padding:0 2.5rem 1.3rem 0; font-family:'Inter',sans-serif; font-weight:300; font-size:0.95rem; line-height:1.7; color:#3A2E24; }
+.utv-faq a, .utv-faq a:hover { color:var(--se-deep); text-decoration:underline; text-underline-offset:3px; }
+.utv-faq-more { margin:1.6rem 0 0; text-align:center; font-family:'Inter',sans-serif; font-weight:300; font-size:0.9rem; color:#3A2E24; }
+
+/* CTA */
+.utv-cta-card { background:var(--se-cream); border:1px solid var(--se-cream-dark); border-radius:12px; padding:2rem 2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:0.45rem; }
+.utv-cta-title { font-family:'Poppins',sans-serif; font-weight:500; font-size:1.5rem; color:var(--se-deep); margin:0; }
+.utv-cta-sub { font-family:'Inter',sans-serif; font-weight:300; font-size:0.9rem; color:var(--se-sage); line-height:1.6; margin:0; max-width:460px; }
+.utv-cta-btn { background:var(--se-gold); color:var(--se-deep); font-family:'Poppins',sans-serif; font-weight:500; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; padding:0.9rem 2.1rem; border-radius:4px; text-decoration:none; white-space:nowrap; border:none; cursor:pointer; margin-top:0.85rem; transition:background 0.2s, transform 0.2s; }
+@media(max-width:760px){
+  .utv-cta-card { padding:1.8rem 1.25rem; gap:0.4rem; text-align:center; align-items:center; }
+  .utv-cta-title { font-size:1.25rem; }
+  .utv-cta-sub { font-size:0.82rem; white-space:normal; line-height:1.55; }
+  .utv-cta-btn { margin-top:0.75rem; }
+}
+.utv-cta-btn:hover { background:#c9ad6a; transform:translateY(-1px); }
+.utv-cta-disclaimer { max-width:640px; margin:1.1rem auto 0; font-family:'Inter',sans-serif; font-weight:300; font-size:0.72rem; line-height:1.5; color:var(--se-sage); text-align:center; }
+
+.fade-up { opacity:0; transform:translateY(12px); transition:opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.fade-up.is-in { opacity:1; transform:none; }
+.fade-up.d1 { transition-delay:0.08s; }
+.fade-up.d2 { transition-delay:0.16s; }
+.fade-up.d3 { transition-delay:0.24s; }
+
+/* THE MACHINES — gallery (2-up desktop, 1-up mobile, click to enlarge) */
+.utv-gallery { margin:0 auto 0; }
+/* The Lineup and The Northwoods Loop stack again (2026-12-05); side by side did not read well. */
+.utv-gal-head { text-align:center; margin:0 auto 2.2rem; max-width:720px; }
+.utv-gal-outer { display:flex; align-items:center; gap:0.85rem; max-width:none; margin:0 auto; }
+.utv-gal-wrap { position:relative; overflow:hidden; flex:1; min-width:0; border-radius:6px; }
+.utv-gal-track { display:flex; transition:transform 0.5s cubic-bezier(.2,.7,.2,1); }
+.utv-gal-slide { flex:0 0 100%; padding:0; box-sizing:border-box; }
+.utv-gal-slide img { width:100%; aspect-ratio:3/2; object-fit:contain; display:block; border-radius:4px; background:var(--se-white); cursor:zoom-in; transition:filter 0.3s ease; }
+.utv-gal-slide img:hover { filter:brightness(1.04); }
+.utv-gal-caption { text-align:center; padding:0.9rem 0.4rem 0; }
+.utv-gal-caption strong { display:block; font-family:'Poppins',sans-serif; font-weight:500; font-size:1.05rem; color:var(--se-deep); }
+.utv-gal-caption span { display:block; font-family:'Inter',sans-serif; font-weight:300; font-size:0.92rem; line-height:1.6; color:var(--se-sage); margin:0.35rem auto 0; max-width:520px; }
+.utv-gal-arrow { flex-shrink:0; width:44px; height:44px; border-radius:50%; background:var(--se-deep); border:none; color:var(--se-cream); font-size:1.05rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.22s ease, transform 0.22s ease; }
+.utv-gal-arrow:hover:not(.disabled) { background:var(--se-forest); transform:translateY(-1px); }
+.utv-gal-arrow.disabled { opacity:0.22; pointer-events:none; }
+.utv-gal-dots { display:flex; justify-content:center; gap:0.5rem; margin-top:1.1rem; }
+.utv-gal-dot { width:7px; height:7px; border-radius:50%; background:rgba(112,125,108,0.3); border:none; cursor:pointer; padding:0; transition:background 0.22s ease, transform 0.22s ease; }
+.utv-gal-dot.active { background:var(--se-gold); transform:scale(1.2); }
+.utv-gal-nav-row { display:none; }
+@media (max-width:767px){
+  .utv-gal-outer { display:block; }
+  .utv-gal-slide { flex:0 0 100%; padding:0; }
+  .utv-gal-outer > .utv-gal-arrow { display:none; }
+  .utv-gal-nav-row { display:flex; justify-content:center; gap:1.5rem; margin-top:0.85rem; }
+  .utv-gal-nav-row .utv-gal-arrow { width:38px; height:38px; font-size:0.95rem; }
+}
+/* Lightbox */
+.utv-plb { position:fixed; inset:0; z-index:9999; background:rgba(10,14,10,0.94); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
+.utv-plb.open { opacity:1; pointer-events:auto; }
+.utv-plb img { max-width:92vw; max-height:90vh; object-fit:contain; border-radius:4px; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
+.utv-plb .utv-plb-close { position:absolute; top:20px; right:24px; width:40px; height:40px; border-radius:50%; background:rgba(243,239,230,0.12); border:none; color:var(--se-cream); font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s ease; }
+.utv-plb .utv-plb-close:hover { background:rgba(243,239,230,0.25); }
+.utv-plb .utv-plb-arrow { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:50%; background:rgba(243,239,230,0.12); border:none; color:var(--se-cream); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s ease; }
+.utv-plb .utv-plb-arrow:hover { background:rgba(243,239,230,0.25); }
+.utv-plb .utv-plb-prev { left:18px; }
+.utv-plb .utv-plb-next { right:18px; }
+@media (max-width:767px){ .utv-plb .utv-plb-arrow { display:none; } }
+
+</style>
+
+
+
+<div class="utv-page">
+  <div class="utv-wrap">
+
+    <!-- HERO -->
+    <div class="utv-hero fade-up">
+      <h1 class="utv-title">Family UTV Experience</h1>
+      <p class="utv-sub">2026 Polaris UTVs delivered to Nick Lake Lodge for a three-day weekend of riding. Machines arrive fully fueled, cleaned, and ready to ride. Our pre-mapped route connects you to Wisconsin's famous Tuscobia State Trail with stops at our favorite local bars &amp; restaurants.</p>
+      <!-- How it works, in pictures. The full wording lives in the UTV FAQs at the bottom of the page. -->
+      <ul class="utv-how-icons" aria-label="How it works">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5h11v9.5H2z"/><path d="M13 9.5h4l3.5 3.5v3H13"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span>Delivered to the lodge</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Pre-mapped routes</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5.5A1.5 1.5 0 0 1 5.5 4h6A1.5 1.5 0 0 1 13 5.5V20"/><path d="M3 20h11"/><path d="M6.5 7.5h4V11h-4z"/><path d="M13 11h1.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"/></svg><span>No refueling</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14.2c2.7.2 4.5 2.2 4.5 5"/></svg><span>Family friendly</span></li>
+      </ul>
+    </div>
+
+    <!-- TRAIL PHOTOS (fall 2026 shoot) -->
+    <div class="utv-shots fade-up" aria-label="Photos from the trail">
+      <div><img src="/images/lodge/thumb/utv-trail.jpg" alt="UTV on a leaf-covered trail in the fall woods"></div>
+      <div><img src="/images/lodge/thumb/utv-couple.jpg" alt="Couple with a UTV on a wooded trail" loading="lazy"></div>
+      <div><img src="/images/lodge/thumb/utv-aerial.jpg" alt="UTV on a trail through fall color, from above" loading="lazy"></div>
+      <div><img src="/images/lodge/thumb/utv-dust.jpg" alt="UTV kicking up dust on the trail" loading="lazy"></div>
+    </div>
+
+    <!-- The Lineup, then The Northwoods Loop underneath it, at every width. -->
+    <div class="utv-duo">
+    <!-- THE MACHINES GALLERY -->
+    <section class="utv-gallery fade-up d1" aria-label="The machines">
+      <div class="utv-gal-head">
+        <h2 class="utv-title utv-title-md">The Lineup</h2>
+        <p class="utv-under">The machines</p>
+      </div>
+      <div class="utv-gal-outer">
+        <button class="utv-gal-arrow prev disabled" aria-label="Previous">❮</button>
+        <div class="utv-gal-wrap">
+          <div class="utv-gal-track">
+            <div class="utv-gal-slide">
+              <img src="/images/utv-adventure/utv-machine-3.jpg" alt="The Northstar, 6-seat enclosed climate-controlled UTV" loading="lazy">
+              <div class="utv-gal-caption"><strong>The Northstar - 6 Seater</strong><span>Our flagship. A fully enclosed, climate-controlled cab with heat and air conditioning keeps everyone comfortable in any season. Seats six. Best for larger groups, families with kids, and riding in any weather.</span></div>
+            </div>
+            <div class="utv-gal-slide">
+              <img src="/images/utv-adventure/utv-machine-4.jpg" alt="The Expedition, 5-seat enclosed climate-controlled UTV" loading="lazy">
+              <div class="utv-gal-caption"><strong>The Expedition - 5 Seater</strong><span>Fully enclosed and climate controlled with heat and air conditioning, comfortable in every season. Seats five. A great fit for groups who want all-season comfort on longer touring rides.</span></div>
+            </div>
+            <div class="utv-gal-slide">
+              <img src="/images/utv-adventure/utv-machine-2.jpg" alt="The General, 4-seat open-air UTV" loading="lazy">
+              <div class="utv-gal-caption"><strong>The General - 4 Seater</strong><span>An open-air machine built for warm-weather riding. Seats four. Great for riders who want the open-air feel when the weather is nice.</span></div>
+            </div>
+            <div class="utv-gal-slide">
+              <img src="/images/utv-adventure/utv-machine-1.jpg" alt="The Sportster, 2-seat open-air sport UTV" loading="lazy">
+              <div class="utv-gal-caption"><strong>The Sportster - 2 Seater</strong><span>A sporty, open-air two-seater for warm-weather riding. Best for a couple or two riders who want a nimble, open ride.</span></div>
+            </div>
+          </div>
+        </div>
+        <button class="utv-gal-arrow next" aria-label="Next">❯</button>
+      </div>
+      <div class="utv-gal-dots"></div>
+      <div class="utv-gal-nav-row">
+        <button class="utv-gal-arrow mob-prev disabled" aria-label="Previous">❮</button>
+        <button class="utv-gal-arrow mob-next" aria-label="Next">❯</button>
+      </div>
+    </section>
+
+
+    <!-- THE ROUTE: stop-by-stop photo carousel (the interactive map was removed 2026-12-03) -->
+    <section class="utv-route fade-up d1">
+      <div class="utv-section-head">
+        <h2 class="utv-title utv-title-md">The Northwoods Loop</h2>
+        <p class="utv-under">The routes</p>
+      </div>
+
+      <div class="utv-stats fade-up d1">
+        <div class="utv-stat"><span class="utv-stat-num">40</span><span class="utv-stat-label">Miles</span></div>
+        <div class="utv-stat"><span class="utv-stat-num">5</span><span class="utv-stat-label">Stops</span></div>
+        <div class="utv-stat"><span class="utv-stat-num">4 to 6 hrs</span><span class="utv-stat-label">Typical ride</span></div>
+      </div>
+
+      <div class="utv-detail-section">
+        <!-- STOP DETAIL CARD (carousel) -->
+        <div class="utv-stop-card fade-up d1">
+          <div class="utv-stop-panel is-active" data-panel="0">
+  <div class="utv-stop-photo">
+    <img src="/images/lodge/thumb/utv-lodge.jpg" alt="UTV parked in front of Nick Lake Lodge" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">H</div>
+      <span class="utv-stop-badge-name">Nick Lake Lodge</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Start</p>
+    <h3 class="utv-stop-name">Nick Lake Lodge</h3>
+    <p class="utv-stop-type">Schliesmann Estates · Birchwood, Wisconsin</p>
+    <p class="utv-stop-leg">13 mi to Chit Chat</p>
+    <p class="utv-stop-desc">Your adventure starts at Nick Lake Lodge. Polaris UTVs are delivered to the cabin door, fully fueled and cleaned. Hop on and follow the pre-mapped loop through the Tuscobia State Trail system, hitting five local stops at our favorite bars, restaurants, and scenic Northwoods stretches before rolling back to the lodge.</p>
+    
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Delivered to door</span><span class="utv-tag">Start of adventure</span><span class="utv-tag">Jump in &amp; go</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop" disabled="">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="1">
+  <div class="utv-stop-photo">
+    <img src="/images/utv-adventure/chit-chat.jpg" alt="Chit Chat Bar &amp; Grill" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">1</div>
+      <span class="utv-stop-badge-name">Chit Chat Bar &amp; Grill</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Stop 1</p>
+    <h3 class="utv-stop-name">Chit Chat Bar &amp; Grill</h3>
+    <p class="utv-stop-type">Bar, Grill &amp; Resort · Big Chetac Lake, Edgewater</p>
+    <p class="utv-stop-leg">9.0 mi to Mama Roppe's</p>
+    <p class="utv-stop-desc">Chit Chat is a classic Wisconsin resort bar on the shore of Big Chetac Lake, owned by Scott and Jessica. Accessible by boat, UTV, ATV, or car, and open every day from 10am to 2am. Known for the <em>Awesome Burger</em>, BBQ Brisket, and the Chit Chat Melt. Trail riders pack the place on weekends, and a full menu runs all day with deep-fried bites and pizza after 9pm. A great mid-ride lunch stop.</p>
+    <p class="utv-stop-stars">★ 4.5 · Tripadvisor</p>
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Lakeside lunch</span><span class="utv-tag">Awesome burgers</span><span class="utv-tag">Family-owned</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="2">
+  <div class="utv-stop-photo">
+    <img src="/images/utv-adventure/mama-roppes.jpg" alt="Mama Roppe's Railside" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">2</div>
+      <span class="utv-stop-badge-name">Mama Roppe's Railside</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Stop 2</p>
+    <h3 class="utv-stop-name">Mama Roppe's Railside</h3>
+    <p class="utv-stop-type">Bar &amp; Restaurant · Directly on the Tuscobia Trail</p>
+    <p class="utv-stop-leg">3.5 mi to Mary's Bluegill</p>
+    <p class="utv-stop-desc">Mama Roppe's sits directly on the Tuscobia State Trail. Owners Mark and Jess built the restaurant themselves in memory of the original Mama Roppe, Susie Roppe. Made-to-order pizzas, toasted hoagies, and salads. Outdoor seating, a stage for live music throughout the summer, and a playground for the kids out front. Snowmobile, UTV, and ATV friendly year-round. View the <a href="https://www.mamaroppesrailside.com/live-music-2026" target="_blank" rel="noopener" class="utv-stop-link">2026 live music schedule</a>.</p>
+    <p class="utv-stop-stars">★ 5.0 · 61 reviews</p>
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Trailside pizza</span><span class="utv-tag">Made-to-order</span><span class="utv-tag">Kid friendly</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="3">
+  <div class="utv-stop-photo">
+    <img src="/images/utv-adventure/blue-gill.jpg" alt="Mary's Bluegill Bar &amp; Grill" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">3</div>
+      <span class="utv-stop-badge-name">Mary's Bluegill Bar &amp; Grill</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Stop 3</p>
+    <h3 class="utv-stop-name">Mary's Bluegill Bar &amp; Grill</h3>
+    <p class="utv-stop-type">Bar &amp; Grill · Downtown Birchwood, Est. 1940s</p>
+    <p class="utv-stop-leg">9.9 mi to Spiderlake Trail</p>
+    <p class="utv-stop-desc">A Birchwood original since the 1940s, sitting on Main Street in downtown Birchwood. The town's go-to bar with pool tables, arcade games for the kids, and cold drinks on tap. Most riders hit Mary's between meals for a quick round, a drink, and a break before getting back on the trail. ATV parking out back.</p>
+    <p class="utv-stop-stars">★ 4.8 · Tripadvisor</p>
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Friday fish fry</span><span class="utv-tag">Wisconsin staple</span><span class="utv-tag">Pool &amp; cold drinks</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="4">
+  <div class="utv-stop-photo">
+    <img src="/images/lodge/full/utv-aerial.jpg" alt="UTV on a trail through fall color, from above" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">4</div>
+      <span class="utv-stop-badge-name">Spiderlake Trail</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Stop 4</p>
+    <h3 class="utv-stop-name">Spiderlake Trail</h3>
+    <p class="utv-stop-type">Washburn County Trail System · Scenic Connector</p>
+    <p class="utv-stop-leg">4.4 mi to Spider Lake Saloon</p>
+    <p class="utv-stop-desc">The scenic middle stretch of the loop. Spiderlake Trail winds through the <em>Spider Lake Unit of the Washburn County Forest</em>, with rolling hardwood ridges and lowland swamps. Riders regularly spot deer, eagles, and the occasional bear. One of the most connected trail systems in the area, linking the Tuscobia State Trail and Wild Rivers State Trail and stretching all the way toward Lake Superior. Open year-round to UTVs and ATVs up to 65 inches, and groomed for snowmobiles in the winter.</p>
+    
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Northwoods scenery</span><span class="utv-tag">Quiet wetlands</span><span class="utv-tag">Mid-loop breather</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="5">
+  <div class="utv-stop-photo">
+    <img src="/images/utv-adventure/spider-lake.jpg" alt="Spider Lake Saloon" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">5</div>
+      <span class="utv-stop-badge-name">Spider Lake Saloon</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Stop 5</p>
+    <h3 class="utv-stop-name">Spider Lake Saloon</h3>
+    <p class="utv-stop-type">Trail Bar &amp; Grill · Spider Lake Trail, Birchwood</p>
+    <p class="utv-stop-leg">0.2 mi back to the lodge</p>
+    <p class="utv-stop-desc">The last stop on the loop before heading home. A trailside institution sitting right on the ATV and snowmobile trail with a cozy log interior and fireplace. Best known across the region for their Broasted chicken and <em>Northwoods Best Bloody Marys</em>. Locally sourced beef burgers, house-made pizzas, and a Friday fish fry. The perfect dinner stop before the short ride back to the lodge.</p>
+    <p class="utv-stop-stars">★ 4.6 · 169 reviews</p>
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Famous Bloody Marys</span><span class="utv-tag">Best burgers on trail</span><span class="utv-tag">Last stop home</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Next stop">
+          <span class="utv-stop-nav-label">Next</span>
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 4.5L5 11"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="utv-stop-panel" data-panel="6">
+  <div class="utv-stop-photo">
+    <img src="/images/lodge/thumb/utv-lodge.jpg" alt="UTV parked in front of Nick Lake Lodge" loading="lazy">
+    <div class="utv-stop-photo-overlay"></div>
+    <div class="utv-stop-photo-badge">
+      <div class="utv-stop-badge-num">H</div>
+      <span class="utv-stop-badge-name">Back to the Lodge</span>
+    </div>
+  </div>
+  <div class="utv-stop-body">
+    <p class="utv-stop-eyebrow">Loop Complete</p>
+    <h3 class="utv-stop-name">Back to the Lodge</h3>
+    <p class="utv-stop-type">Nick Lake Lodge · Loop Complete</p>
+    <p class="utv-stop-leg">40 mi loop · 5 stops</p>
+    <p class="utv-stop-desc">You made it. 40 miles of Northwoods trail, five local stops, and one scenic loop back to Nick Lake. Leave the UTV parked at the cabin. We handle cleaning, refueling, and pickup from here. The campfire, cold drinks, and a quiet dock are waiting.</p>
+    
+    <div class="utv-stop-footer">
+      <div class="utv-stop-tags"><span class="utv-tag">Park &amp; relax</span><span class="utv-tag">We handle pickup</span><span class="utv-tag">Cold drinks waiting</span></div>
+      <div class="utv-stop-nav">
+        <button class="utv-stop-nav-btn" data-dir="-1" aria-label="Previous stop">
+          <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L3 6.5l5 4.5"></path></svg>
+          <span class="utv-stop-nav-label">Prev</span>
+        </button>
+        <button class="utv-stop-nav-btn" data-dir="1" aria-label="Restart tour">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7a5 5 0 1 0 1.5-3.5"></path><path d="M2 2v3h3"></path></svg>
+          <span class="utv-stop-nav-label">Restart</span>
+        </button>
+      </div>
+    </div>
+    
+  </div>
+</div>
+        </div>
+
+        <!-- CHIPS moved below the carousel -->
+        <div class="utv-chips fade-up d2">
+          <button class="utv-chip is-active" data-idx="0">
+  <span class="utv-chip-num">H</span>
+  <span class="utv-chip-name">Home</span>
+</button>
+<button class="utv-chip" data-idx="1">
+  <span class="utv-chip-num">1</span>
+  <span class="utv-chip-name">Chit Chat</span>
+</button>
+<button class="utv-chip" data-idx="2">
+  <span class="utv-chip-num">2</span>
+  <span class="utv-chip-name">Mama Roppe's</span>
+</button>
+<button class="utv-chip" data-idx="3">
+  <span class="utv-chip-num">3</span>
+  <span class="utv-chip-name">Mary's Bluegill</span>
+</button>
+<button class="utv-chip" data-idx="4">
+  <span class="utv-chip-num">4</span>
+  <span class="utv-chip-name">Spiderlake Trail</span>
+</button>
+<button class="utv-chip" data-idx="5">
+  <span class="utv-chip-num">5</span>
+  <span class="utv-chip-name">Spider Lake Saloon</span>
+</button>
+<button class="utv-chip" data-idx="6">
+  <span class="utv-chip-num">H</span>
+  <span class="utv-chip-name">Home</span>
+</button>
+        </div>
+      </div>
+    </section>
+    </div><!-- /utv-duo -->
+
+
+    <!-- UTV FAQs. The same questions and answers are listed in
+         web/app/utv-adventure/page.jsx (the form Google reads). Keep the two in step. -->
+    <section class="utv-faq fade-up d1" id="faq">
+      <div class="utv-section-head">
+        <h2 class="utv-title utv-title-md">UTV FAQs</h2>
+      </div>
+      <div class="utv-faq-list">
+        <details>
+          <summary>How do the UTVs get to the lodge?</summary>
+          <p>Your three-day weekend rental is delivered directly to Nick Lake Lodge, cleaned, fully fueled, and ready to ride. We'll confirm delivery timing with you after booking.</p>
+        </details>
+        <details>
+          <summary>Do we need to plan our own route?</summary>
+          <p>No. Follow our pre-mapped seasonal trail routes in the Polaris Ride Command app. Stops include our favorite local bars, restaurants, and scenic trails.</p>
+        </details>
+        <details>
+          <summary>How long is the Northwoods Loop?</summary>
+          <p>About 40 miles with five stops along the way. A typical ride takes 4 to 6 hours.</p>
+        </details>
+        <details>
+          <summary>Do we need to refuel or return the machines?</summary>
+          <p>No. Just park the machines at the lodge when you're done. We handle cleaning, refueling, and pickup from there.</p>
+        </details>
+        <details>
+          <summary>Is it a good fit for kids and bigger groups?</summary>
+          <p>Yes. Machine accommodations are available, and we make sure everyone in your group has a comfortable ride, from kids to grandparents.</p>
+        </details>
+        <details>
+          <summary>How do we add UTVs to our stay?</summary>
+          <p>Select UTV Adventure in the add-on section when you book and add your group details. <a href="/select-season">Book your stay</a>.</p>
+        </details>
+      </div>
+      <p class="utv-faq-more">More questions about the lodge? <a href="/faq">See all FAQs</a>.</p>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="utv-cta fade-up">
+      <div class="utv-cta-card">
+        <h3 class="utv-cta-title">Ready to ride?</h3>
+        <p class="utv-cta-sub">Select UTV Adventure in the add-on section with your group details to add it to your stay.</p>
+        <a href="/select-season" class="utv-cta-btn">Book Your Stay</a>
+      </div>
+      <p class="utv-cta-disclaimer">Machines are current-model Polaris vehicles provided through an authorized local dealer. Polaris and all model names are trademarks of their respective owners. Schliesmann Estates is independent and is not affiliated with, sponsored by, or endorsed by Polaris Inc.</p>
+    </section>
+
+  </div>
+</div>
+
+<!-- THE MACHINES — lightbox -->
+<div class="utv-plb" id="utvPlb" role="dialog" aria-modal="true" aria-label="Machine photo viewer">
+  <button class="utv-plb-close" id="utvPlbClose" aria-label="Close">✕</button>
+  <button class="utv-plb-arrow utv-plb-prev" id="utvPlbPrev" aria-label="Previous">❮</button>
+  <img id="utvPlbImg" src="" alt="">
+  <button class="utv-plb-arrow utv-plb-next" id="utvPlbNext" aria-label="Next">❯</button>
+</div>
+
+<script>
+
+(function() {
+  const page = document.querySelector('.utv-page');
+  if (!page) return;
+
+  const panels = page.querySelectorAll('.utv-stop-panel');
+  const chips  = page.querySelectorAll('.utv-chip');
+  const totalCard = panels.length;
+  let cardCurrent = 0;
+
+  // ---- Route carousel: stop-card panels and chip tabs ----
+  function setCardStop(idx) {
+    if (idx < 0 || idx >= totalCard) return;
+    cardCurrent = idx;
+
+    panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+    chips.forEach((c, i)  => c.classList.toggle('is-active', i === idx));
+
+    const active = panels[idx];
+    const prev = active.querySelector('[data-dir="-1"]');
+    const next = active.querySelector('[data-dir="1"]');
+    if (prev) prev.disabled = idx === 0;
+    // Last panel: keep the next button enabled so it can act as "Restart"
+    if (next) next.disabled = false;
+  }
+
+  chips.forEach((c, i) => c.addEventListener('click', () => setCardStop(i)));
+
+  // Delegated: stop-card prev/next
+  page.addEventListener('click', (e) => {
+    const nav = e.target.closest('.utv-stop-nav-btn');
+    if (nav) {
+      const dir = parseInt(nav.dataset.dir, 10);
+      // Last panel + forward = Restart: jump back to the first panel
+      if (dir === 1 && cardCurrent === totalCard - 1) {
+        setCardStop(0);
+      } else {
+        setCardStop(cardCurrent + dir);
+      }
+    }
+  });
+
+  page.addEventListener('keydown', (e) => {
+    if (e.target.closest('.utv-stop-card')) {
+      if (e.key === 'ArrowRight') setCardStop(cardCurrent + 1);
+      if (e.key === 'ArrowLeft')  setCardStop(cardCurrent - 1);
+    }
+  });
+
+  // Mobile swipe navigation on the carousel
+  const stopCard = page.querySelector('.utv-stop-card');
+  if (stopCard) {
+    let touchStartX = 0, touchStartY = 0;
+    stopCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    stopCard.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      // Only treat as swipe when horizontal motion > 40px and dominant over vertical
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+      if (dx < 0) {
+        // Swipe left: next stop (or restart from last)
+        if (cardCurrent === totalCard - 1) setCardStop(0);
+        else setCardStop(cardCurrent + 1);
+      } else {
+        // Swipe right: previous stop
+        if (cardCurrent > 0) setCardStop(cardCurrent - 1);
+      }
+    }, { passive: true });
+  }
+
+  setCardStop(0);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  page.querySelectorAll('.fade-up').forEach((el) => io.observe(el));
+})();
+
+</script>
+
+<script>
+/* THE MACHINES — gallery carousel + lightbox */
+(function(){
+  var section = document.querySelector('.utv-gallery');
+  if (!section) return;
+  var track   = section.querySelector('.utv-gal-track');
+  var slides  = section.querySelectorAll('.utv-gal-slide');
+  var prevBtn = section.querySelector('.utv-gal-outer > .utv-gal-arrow.prev');
+  var nextBtn = section.querySelector('.utv-gal-outer > .utv-gal-arrow.next');
+  var mobPrev = section.querySelector('.mob-prev');
+  var mobNext = section.querySelector('.mob-next');
+  var dotsWrap= section.querySelector('.utv-gal-dots');
+  var pos = 0;
+  function perView(){ return 1; }
+  function step(){ return perView(); }
+  function maxPos(){ return Math.max(0, slides.length - perView()); }
+  function pageCount(){ return Math.ceil(slides.length / perView()); }
+  function currentPage(){ return Math.min(Math.round(pos / step()), pageCount() - 1); }
+  function posForPage(p){ return Math.min(p * step(), maxPos()); }
+  function buildDots(){
+    dotsWrap.innerHTML = '';
+    var total = pageCount();
+    for (var i = 0; i < total; i++){
+      var d = document.createElement('button');
+      d.className = 'utv-gal-dot' + (i === currentPage() ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to page ' + (i + 1));
+      (function(idx){ d.addEventListener('click', function(){ pos = posForPage(idx); update(); }); })(i);
+      dotsWrap.appendChild(d);
+    }
+  }
+  function update(){
+    var pv = perView();
+    if (pos > maxPos()) pos = maxPos();
+    if (pos < 0) pos = 0;
+    track.style.transform = 'translateX(-' + ((pos / pv) * 100) + '%)';
+    [prevBtn, mobPrev].forEach(function(b){ if (b) b.classList.toggle('disabled', pos === 0); });
+    [nextBtn, mobNext].forEach(function(b){ if (b) b.classList.toggle('disabled', pos >= maxPos()); });
+    dotsWrap.querySelectorAll('.utv-gal-dot').forEach(function(d, i){ d.classList.toggle('active', i === currentPage()); });
+  }
+  [prevBtn, mobPrev].forEach(function(b){ if (b) b.addEventListener('click', function(){ pos -= step(); update(); }); });
+  [nextBtn, mobNext].forEach(function(b){ if (b) b.addEventListener('click', function(){ pos += step(); update(); }); });
+  var sx = 0, dx = 0, dragging = false;
+  track.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; dragging = true; }, { passive:true });
+  track.addEventListener('touchmove',  function(e){ if (dragging) dx = e.touches[0].clientX - sx; }, { passive:true });
+  track.addEventListener('touchend',   function(){ if (Math.abs(dx) > 40){ dx < 0 ? pos++ : pos--; update(); } dx = 0; dragging = false; });
+  buildDots(); update();
+  window.addEventListener('resize', function(){ buildDots(); update(); });
+
+  /* Auto-advance one machine at a time; pause on hover/interaction */
+  var autoTimer = null;
+  function startAuto(){ stopAuto(); autoTimer = setInterval(function(){ pos = pos >= maxPos() ? 0 : pos + step(); update(); }, 5000); }
+  function stopAuto(){ if (autoTimer){ clearInterval(autoTimer); autoTimer = null; } }
+  section.addEventListener('mouseenter', stopAuto);
+  section.addEventListener('mouseleave', startAuto);
+  section.addEventListener('touchstart', stopAuto, { passive:true });
+  [prevBtn, nextBtn, mobPrev, mobNext].forEach(function(b){ if (b) b.addEventListener('click', function(){ stopAuto(); startAuto(); }); });
+  startAuto();
+
+  /* Lightbox */
+  var plb     = document.getElementById('utvPlb');
+  var plbImg  = document.getElementById('utvPlbImg');
+  var plbClose= document.getElementById('utvPlbClose');
+  var plbPrev = document.getElementById('utvPlbPrev');
+  var plbNext = document.getElementById('utvPlbNext');
+  var imgs    = Array.prototype.slice.call(section.querySelectorAll('.utv-gal-slide img'));
+  var idx = 0;
+  function renderLb(){ plbImg.src = imgs[idx].src; plbImg.alt = imgs[idx].alt || ''; plbPrev.style.display = idx <= 0 ? 'none' : 'flex'; plbNext.style.display = idx >= imgs.length - 1 ? 'none' : 'flex'; }
+  function openLb(i){ idx = i; renderLb(); plb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ plb.classList.remove('open'); document.body.style.overflow = ''; }
+  function goLb(d){ idx = Math.max(0, Math.min(imgs.length - 1, idx + d)); renderLb(); }
+  imgs.forEach(function(img, i){ img.addEventListener('click', function(){ openLb(i); }); });
+  plbClose.addEventListener('click', closeLb);
+  plbPrev.addEventListener('click', function(){ goLb(-1); });
+  plbNext.addEventListener('click', function(){ goLb(1); });
+  plb.addEventListener('click', function(e){ if (e.target === plb) closeLb(); });
+  var psx = 0, pdx = 0;
+  plbImg.addEventListener('touchstart', function(e){ psx = e.touches[0].clientX; }, { passive:true });
+  plbImg.addEventListener('touchmove',  function(e){ pdx = e.touches[0].clientX - psx; }, { passive:true });
+  plbImg.addEventListener('touchend',   function(){ if (Math.abs(pdx) > 50){ pdx < 0 ? goLb(1) : goLb(-1); } pdx = 0; });
+  document.addEventListener('keydown', function(e){
+    if (!plb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') goLb(-1);
+    else if (e.key === 'ArrowRight') goLb(1);
+  });
+})();
+</script>

@@ -1,0 +1,624 @@
+<style>
+
+/* ============================================================
+   SE GETTING TO BIRCHWOOD — Scope: .se-birchwood
+   Section padding + inner width match .se-packages
+   ============================================================ */
+
+.se-birchwood *,
+.se-birchwood *::before,
+.se-birchwood *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.se-birchwood {
+  padding: 56px 12px 28px;
+  background: transparent;
+}
+
+.se-birchwood__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ── SECTION HEADER ── */
+
+.se-birchwood__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.se-birchwood__heading {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1.15;
+  color: #1E271D;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  margin: 0 auto 10px;
+}
+
+.se-birchwood__subheading {
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #344432;
+  margin: 0 auto;
+}
+
+/* ── MAIN GRID ── */
+
+.se-birchwood__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* One column: the By Car and Nearest Airports lists were removed 2026-12-03. */
+@media (min-width: 860px) {
+  .se-birchwood__map-clip { min-height: 440px; }
+}
+
+/* ── MAP PANEL ──
+   Map-frame uses flex:1 so it grows/shrinks to match the
+   distances panel height (grid uses align-items: stretch).
+   min-height tuned down to track the shorter By Car list. */
+
+.se-birchwood__map-panel {
+  background: #1E271D;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(30,39,29,0.18);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.se-birchwood__map-clip {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 280px;
+  overflow: hidden;
+}
+.se-birchwood__map-frame {
+  position: absolute;
+  left: 0;
+  top: -150px;
+  width: 100%;
+  height: calc(100% + 150px);
+  border: none;
+  display: block;
+}
+
+.se-birchwood__map-hint {
+  padding: 10px 20px;
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  color: #707D6C;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.se-birchwood__map-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 14px 14px;
+  padding: 14px 0;
+  background: #B59A5C;
+  border-radius: 9px;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1E271D;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.se-birchwood__map-btn:hover { background: #C9AC68; }
+
+/* ── DISTANCES PANEL ── */
+
+.se-birchwood__dist-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.se-birchwood__group-heading {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  color: #1E271D;
+  letter-spacing: 0.005em;
+  margin-bottom: 12px;
+}
+
+.se-birchwood__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.se-birchwood__card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e8e2d8;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease, background-color 0.28s ease;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.se-birchwood__card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease,
+              background-color 0.28s ease, opacity 0.5s ease;
+}
+
+@media (hover: hover) {
+  .se-birchwood__card:hover {
+    border-color: #B59A5C;
+    box-shadow: 0 10px 28px rgba(30,39,29,0.12);
+    transform: translateY(-3px);
+    background-color: #FBF9F4;
+  }
+  .se-birchwood__card:hover .se-birchwood__card-icon {
+    transform: scale(1.08);
+  }
+  .se-birchwood__card:hover .se-birchwood__card-info,
+  .se-birchwood__card:hover .se-birchwood__badge,
+  .se-birchwood__card:hover .se-birchwood__card-icon {
+    opacity: 0;
+  }
+  .se-birchwood__card:hover .se-birchwood__card-cta {
+    opacity: 1;
+  }
+}
+
+/* Touch-device tap-to-preview state (first tap) */
+.se-birchwood__card.is-previewing {
+  border-color: #B59A5C;
+  box-shadow: 0 10px 28px rgba(30,39,29,0.12);
+  transform: translateY(-3px);
+  background-color: #FBF9F4;
+}
+.se-birchwood__card.is-previewing .se-birchwood__card-info,
+.se-birchwood__card.is-previewing .se-birchwood__badge,
+.se-birchwood__card.is-previewing .se-birchwood__card-icon {
+  opacity: 0;
+}
+.se-birchwood__card.is-previewing .se-birchwood__card-cta {
+  opacity: 1;
+}
+
+.se-birchwood__card-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+
+
+.se-birchwood__card-info {
+  flex: 1;
+  min-width: 0;
+  transition: opacity 0.25s ease;
+}
+
+.se-birchwood__card-city {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #1E271D;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.se-birchwood__card-city .se-birchwood__iata {
+  font-family: Inter, sans-serif;
+  color: #707D6C;
+  font-size: 13px;
+  font-weight: 300;
+  margin-left: 4px;
+}
+
+.se-birchwood__badge {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease;
+}
+
+.se-birchwood__badge--close  { color: #2d6a4f; background: rgba(45,106,79,0.1); }
+.se-birchwood__badge--medium { color: #344432; background: rgba(52,68,50,0.09); }
+.se-birchwood__badge--far    { color: #8B6914; background: rgba(181,154,92,0.13); }
+
+/* Hover reveal: centered "View in Maps →" across the whole card */
+.se-birchwood__card-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B59A5C;
+  background: #FBF9F4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+/* ── DIVIDER ── */
+
+.se-birchwood__divider {
+  height: 1px;
+  background: #e8e2d8;
+  margin: 8px 0;
+}
+
+/* ── WEATHER BY SEASON ── */
+
+.se-birchwood__weather-section {
+  margin-top: 88px;
+  text-align: center;
+}
+
+.se-birchwood__weather-heading {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.15;
+  color: #1E271D;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.se-birchwood__weather-subheading {
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #344432;
+  max-width: 620px;
+  margin: 0 auto 26px;
+}
+
+.se-birchwood__weather-wrap {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.se-birchwood__weather {
+  background: #1E271D;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(30,39,29,0.16);
+  overflow: hidden;
+  min-height: 150px;
+}
+
+/* Auto-rolling ticker track: two identical month sets, looped seamlessly */
+.se-birchwood__weather-months {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: seWeatherTicker 48s linear infinite;
+  will-change: transform;
+}
+/* Pause on hover only where there is a real pointer. On a phone a tap counts
+   as a hover that never ends, which froze the strip. */
+@media (hover: hover) {
+  .se-birchwood__weather:hover .se-birchwood__weather-months {
+    animation-play-state: paused;
+  }
+}
+/* Touch screens: no auto-roll. The strip is a normal side-scroller the guest
+   swipes, and the second (looping) copy of the months is hidden. */
+.se-birchwood__weather-swipe { display: none; }
+@media (hover: none) {
+  .se-birchwood__weather {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .se-birchwood__weather::-webkit-scrollbar { display: none; }
+  .se-birchwood__weather-months { animation: none; }
+  .se-birchwood__weather-month { scroll-snap-align: start; }
+  .se-birchwood__weather-month.is-loop-copy { display: none; }
+  .se-birchwood__weather-swipe {
+    display: block;
+    margin-top: 10px;
+    font-family: Inter, sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    color: #707D6C;
+  }
+}
+@keyframes seWeatherTicker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .se-birchwood__weather-months { animation: none; }
+  .se-birchwood__weather { overflow-x: auto; }
+}
+
+.se-birchwood__weather-month {
+  flex: 0 0 110px;
+}
+
+.se-birchwood__weather-month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 8px;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+}
+
+.se-birchwood__weather-monthname {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B59A5C;
+}
+
+.se-birchwood__weather-monthicon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.se-birchwood__weather-high {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  color: #F3EFE6;
+  line-height: 1;
+}
+
+.se-birchwood__weather-low {
+  font-family: Inter, sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: #707D6C;
+  line-height: 1;
+}
+
+/* ── DESKTOP ── */
+
+@media (min-width: 768px) {
+  .se-birchwood {
+    padding: 72px 40px;
+  }
+
+  .se-birchwood__header {
+    margin-bottom: 40px;
+  }
+
+  .se-birchwood__heading {
+    font-size: clamp(36px, 3.4vw, 48px);
+  }
+
+  .se-birchwood__weather-heading {
+    font-size: clamp(26px, 2.4vw, 34px);
+  }
+
+  /* Desktop weather: comfortable fixed-width ticker cells */
+  .se-birchwood__weather-month {
+    flex: 0 0 128px;
+  }
+}
+
+/* ── MOBILE ── */
+
+@media (max-width: 767px) {
+  .se-birchwood__heading {
+    font-size: 34px;
+  }
+
+  .se-birchwood__subheading {
+    font-size: 16px;
+  }
+
+  .se-birchwood__card-city { font-size: 15px; }
+  .se-birchwood__badge { font-size: 14px; }
+  .se-birchwood__group-heading { font-size: 18px; }
+
+  .se-birchwood__card-cta { font-size: 13px; letter-spacing: 0.06em; }
+
+  .se-birchwood__weather-section { margin-top: 64px; }
+  .se-birchwood__weather-heading { font-size: 26px; }
+
+  /* Ensure the deep-forest background shows on mobile */
+  .se-birchwood__weather { background: #1E271D; }
+
+  .se-birchwood__weather-month {
+    flex: 0 0 92px;
+  }
+
+  /* Mobile: map gets a comfortable fixed-ish display height
+     since the grid stacks vertically and stretch alignment no
+     longer matches map to dist-panel. */
+  .se-birchwood__map-clip {
+    min-height: 320px;
+  }
+}
+
+/* Every homepage title is one size (matches the bridge headline). */
+.se-birchwood .se-birchwood__heading,
+.se-birchwood .se-birchwood__weather-heading { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.18; letter-spacing: -0.01em; }
+@media (max-width: 640px) {
+  .se-birchwood .se-birchwood__heading,
+  .se-birchwood .se-birchwood__weather-heading { font-size: 1.75rem; }
+}
+
+/* Homepage subtitles all share one look: small gold caps (set 2026-12-03). */
+.se-birchwood .se-birchwood__subheading,
+.se-birchwood .se-birchwood__weather-subheading { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; line-height: 1.5; letter-spacing: 0.16em; text-transform: uppercase; color: #B59A5C; }
+@media (max-width: 640px) {
+  .se-birchwood .se-birchwood__subheading,
+  .se-birchwood .se-birchwood__weather-subheading { font-size: 11px; letter-spacing: 0.14em; }
+}
+
+</style>
+
+<section class="se-birchwood" aria-label="Getting to Birchwood">
+  <div class="se-birchwood__inner">
+
+    <!-- HEADER -->
+    <header class="se-birchwood__header">
+      <h2 class="se-birchwood__heading">Getting to Birchwood</h2>
+      <p class="se-birchwood__subheading">An easy roadtrip from several major cities</p>
+    </header>
+
+    <!-- MAIN GRID -->
+    <div class="se-birchwood__grid">
+
+      <!-- MAP -->
+      <div class="se-birchwood__map-panel">
+        <!-- The frame is taller than its window and pulled up, so Google's
+             white place card (top left of every embed) is cropped off. The
+             map is centered north of Wisconsin's middle to make up for it,
+             and zoomed out to show the whole state. -->
+        <div class="se-birchwood__map-clip">
+        <iframe class="se-birchwood__map-frame" src="https://maps.google.com/maps?q=Birchwood%2C+WI+54817&amp;ll=45.9,-89.8&amp;z=6&amp;t=&amp;ie=UTF8&amp;iwloc=&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Schliesmann Estates, Birchwood WI">
+        </iframe>
+        </div>
+        <div class="se-birchwood__map-hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#707D6C" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Scroll or pinch to zoom · Click &amp; drag to explore
+        </div>
+        <a class="se-birchwood__map-btn" id="se-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Birchwood%2C+WI+54817" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          Get Directions
+        </a>
+      </div>
+
+    </div><!-- /grid -->
+
+    <!-- WEATHER BY SEASON -->
+    <div class="se-birchwood__weather-section">
+      <h2 class="se-birchwood__weather-heading">Weather by Season</h2>
+      <p class="se-birchwood__weather-subheading">Historical monthly average highs and lows in Birchwood, WI</p>
+
+      <div class="se-birchwood__weather-wrap">
+        <div class="se-birchwood__weather" id="se-weather"></div>
+        <p class="se-birchwood__weather-swipe">Swipe to see every month</p>
+      </div>
+    </div>
+
+  </div><!-- /inner -->
+</section>
+
+<script>
+(function () {
+  /* ── MONTHLY CLIMATE NORMALS FOR BIRCHWOOD, WI ──
+     Historical averages (°F). NW Wisconsin climatology.
+     Only the months Schliesmann Estates is open: May through March.
+     (Closed in April.)
+  */
+  var MONTHS = [
+    { name: 'MAY', high: 67, low: 42, icon: '🌤️' },
+    { name: 'JUN', high: 75, low: 52, icon: '☀️' },
+    { name: 'JUL', high: 80, low: 57, icon: '☀️' },
+    { name: 'AUG', high: 77, low: 55, icon: '☀️' },
+    { name: 'SEP', high: 68, low: 46, icon: '🌤️' },
+    { name: 'OCT', high: 55, low: 34, icon: '🍂' },
+    { name: 'NOV', high: 38, low: 20, icon: '🍂' },
+    { name: 'DEC', high: 26, low:  6, icon: '❄️' },
+    { name: 'JAN', high: 22, low:  0, icon: '❄️' },
+    { name: 'FEB', high: 27, low:  4, icon: '❄️' },
+    { name: 'MAR', high: 38, low: 16, icon: '❄️' }
+  ];
+
+  function renderSeasonal() {
+    var el = document.getElementById('se-weather');
+    if (!el) return;
+
+    /* Rotate MONTHS so the current calendar month is first.
+       If the current month isn't in the list (April = closed),
+       start from the first open month (May). */
+    var monthAbbrev = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][new Date().getMonth()];
+    var startIdx = 0;
+    for (var j = 0; j < MONTHS.length; j++) {
+      if (MONTHS[j].name === monthAbbrev) { startIdx = j; break; }
+    }
+    var ordered = MONTHS.slice(startIdx).concat(MONTHS.slice(0, startIdx));
+
+    /* Build one month cell */
+    function cell(m, copy) {
+      return '<div class="se-birchwood__weather-month' + (copy ? ' is-loop-copy' : '') + '">'
+        +   '<span class="se-birchwood__weather-monthname">' + m.name + '</span>'
+        +   '<span class="se-birchwood__weather-monthicon">' + m.icon + '</span>'
+        +   '<span class="se-birchwood__weather-high">' + m.high + '&deg;</span>'
+        +   '<span class="se-birchwood__weather-low">Low ' + m.low + '&deg;</span>'
+        + '</div>';
+    }
+
+    /* Ticker: render the months twice so the track can loop seamlessly.
+       The track animates from 0 to -50% (one full set) on an infinite linear loop. */
+    var set = '', set2 = '';
+    for (var i = 0; i < ordered.length; i++) { set += cell(ordered[i]); set2 += cell(ordered[i], true); }
+    el.innerHTML = '<div class="se-birchwood__weather-months" aria-hidden="false">'
+      + set + set2 + '</div>';
+  }
+  renderSeasonal();
+
+  /* ── GET DIRECTIONS ──
+     The link in the page opens Google Maps directions (the app on Android,
+     the Google Maps app or the browser elsewhere). On an iPhone or iPad it
+     is pointed at Apple Maps instead, which opens the Maps app with the
+     route ready. Either way it is a plain link, so it works with scripts
+     or pop-ups blocked. */
+  var dir = document.getElementById('se-directions');
+  var ua = navigator.userAgent || '';
+  var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (dir && isApple) {
+    dir.href = 'https://maps.apple.com/?daddr=Birchwood%2C+WI+54817&dirflg=d';
+  }
+}());
+</script>

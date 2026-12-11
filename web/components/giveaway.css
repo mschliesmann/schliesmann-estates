@@ -1,0 +1,851 @@
+/* Fall Colors Giveaway landing + rules pages. Mobile-first: nearly all traffic
+   arrives from the Instagram link in bio. Brand: Poppins 500 headings,
+   Inter 300 body, Deep Forest #1E271D, Olive #344432, Sage #707D6C,
+   Cream #F3EFE6, Gold #B59A5C. */
+
+.se-giveaway {
+  background: #ffffff;
+  font-family: var(--font-body, "Inter", sans-serif);
+  color: #3a2e24;
+}
+
+/* Hero */
+
+.se-giveaway__hero {
+  position: relative;
+  min-height: 380px;
+  max-height: 62vh;
+  overflow: hidden;
+  background: #1e271d;
+}
+
+.se-giveaway__hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.82;
+}
+
+.se-giveaway__hero-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 380px;
+  padding: 48px 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 39, 29, 0.3) 0%,
+    rgba(30, 39, 29, 0.5) 55%,
+    rgba(30, 39, 29, 0.62) 100%
+  );
+}
+
+.se-giveaway__eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b59a5c;
+  margin: 0 0 10px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+.se-giveaway__title {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8.5vw, 4.1rem);
+  color: #f3efe6;
+  line-height: 1.08;
+  margin: 0 0 12px;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.5);
+}
+
+.se-giveaway__hero-sub {
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+  font-weight: 300;
+  color: #f3efe6;
+  max-width: 560px;
+  margin: 0;
+  line-height: 1.55;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Body sections */
+
+.se-giveaway__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 24px 64px;
+}
+
+.se-giveaway__section {
+  padding: 34px 0 6px;
+}
+
+.se-giveaway__section h2 {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: #1e271d;
+  margin: 0 0 14px;
+}
+
+/* Fall accent: rust bar spanning the title width (The Prize only) */
+.se-giveaway__section--center h2 {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.se-giveaway__section--center h2::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #a35d3c;
+  margin: 10px 0 0;
+}
+
+.se-giveaway__section p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+.se-giveaway__section a {
+  color: #344432;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.se-giveaway__list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.se-giveaway__list li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.se-giveaway__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a35d3c;
+}
+
+.se-giveaway__sublist {
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+}
+
+.se-giveaway__sublist li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: #9c8e7a;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.se-giveaway__sublist li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #9c8e7a;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Centered section (prize block): center the copy, keep bulleted lists
+   left-aligned as a centered block so the dots line up. */
+.se-giveaway__section--center {
+  text-align: center;
+}
+
+.se-giveaway__section--center .se-giveaway__list {
+  display: inline-block;
+  text-align: left;
+}
+
+/* Bigger prize copy */
+.se-giveaway__section--center p,
+.se-giveaway__section--center .se-giveaway__list li {
+  font-size: 1.08rem;
+}
+
+.se-giveaway__prize-lead strong {
+  font-weight: 500;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  color: #1e271d;
+}
+
+/* Winner info box */
+.se-giveaway__winner-box {
+  border: 1.5px solid #a35d3c;
+  border-radius: 10px;
+  background: #fff;
+  padding: 20px 22px 16px;
+  margin: 0 0 18px;
+}
+
+.se-giveaway__winner-box .se-giveaway__draw {
+  margin-bottom: 10px;
+}
+
+.se-giveaway__winner-list {
+  display: inline-block;
+  text-align: left;
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.se-giveaway__winner-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.se-giveaway__winner-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a35d3c;
+}
+
+/* Inline "See open dates" trigger. Styled as a link so it reads as one, but
+   it's a button because it opens a dialog rather than navigating away. */
+.se-giveaway__avail-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  color: #a35d3c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.se-giveaway__avail-link:hover {
+  color: #1e271d;
+}
+
+/* Availability modal */
+
+.se-giveaway__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  /* Above the site nav, which goes to 1000 when fixed on mobile. */
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 39, 29, 0.55);
+  overflow-y: auto;
+}
+
+.se-giveaway__modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 22px 22px;
+  text-align: left;
+  box-shadow: 0 18px 48px rgba(30, 39, 29, 0.28);
+}
+
+.se-giveaway__modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.se-giveaway__modal-head h3 {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: #1e271d;
+  margin: 0;
+}
+
+.se-giveaway__modal-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3efe6;
+  color: #3a2e24;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.se-giveaway__modal-close:hover {
+  background: #e8dfce;
+}
+
+.se-giveaway__modal-sub {
+  font-size: 0.9rem !important;
+  font-weight: 300;
+  color: #9c8e7a;
+  margin: 0 0 16px !important;
+  line-height: 1.5;
+}
+
+.se-giveaway__modal-note {
+  font-size: 0.84rem !important;
+  font-weight: 300;
+  color: #9c8e7a;
+  line-height: 1.55;
+  margin: 14px 0 0 !important;
+}
+
+.se-giveaway__months {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.se-giveaway__month-name {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.95rem !important;
+  font-weight: 500;
+  color: #1e271d;
+  margin: 0 0 8px !important;
+}
+
+.se-giveaway__weekdays,
+.se-giveaway__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.se-giveaway__weekdays span {
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9c8e7a;
+  padding-bottom: 4px;
+}
+
+.se-giveaway__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #cfc6b6;
+}
+
+.se-giveaway__day.is-empty {
+  visibility: hidden;
+}
+
+/* Three states. "free" must read as genuinely available, not as a near-miss of
+   "booked" — that ambiguity is what made the old two-state calendar look like
+   the whole lodge was full. */
+.se-giveaway__day.is-checkin {
+  background: #a35d3c;
+  color: #f3efe6;
+  font-weight: 400;
+}
+
+.se-giveaway__day.is-free {
+  background: #f3efe6;
+  color: #3a2e24;
+  border: 1px solid #e8dfce;
+}
+
+.se-giveaway__day.is-booked {
+  background: transparent;
+  color: #cfc6b6;
+  text-decoration: line-through;
+}
+
+.se-giveaway__day.is-out {
+  color: #cfc6b6;
+}
+
+.se-giveaway__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #9c8e7a;
+}
+
+.se-giveaway__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.se-giveaway__swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #f3efe6;
+  border: 1px solid #e8dfce;
+}
+
+.se-giveaway__swatch.is-checkin {
+  background: #a35d3c;
+  border-color: #a35d3c;
+}
+
+.se-giveaway__swatch.is-free {
+  background: #f3efe6;
+  border-color: #e8dfce;
+}
+
+.se-giveaway__swatch.is-booked {
+  background: transparent;
+  border-color: #cfc6b6;
+  position: relative;
+}
+
+.se-giveaway__swatch.is-booked::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  border-top: 1px solid #cfc6b6;
+}
+
+.se-giveaway__weekend-note {
+  font-size: 0.9rem !important;
+  color: #9c8e7a;
+  margin: 0 0 4px !important;
+}
+
+.se-giveaway__draw strong {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  color: #1e271d;
+}
+
+.se-giveaway__urgency {
+  font-weight: 400;
+  color: #1e271d;
+  background: #f3efe6;
+  border-left: 3px solid #a35d3c;
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+  text-align: left;
+}
+
+/* Steps */
+
+.se-giveaway__steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  counter-reset: none;
+}
+
+.se-giveaway__steps li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.se-giveaway__step-num {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #a35d3c;
+  color: #f3efe6;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.se-giveaway__steps h3 {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #1e271d;
+  margin: 0 0 4px;
+}
+
+.se-giveaway__steps p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.se-giveaway__bonus {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #f3efe6;
+  border: 1.5px solid #a35d3c;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 6px;
+}
+
+.se-giveaway__bonus-badge {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #a35d3c;
+  color: #f3efe6;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.se-giveaway__bonus strong {
+  display: block;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1rem;
+  color: #1e271d;
+  margin-bottom: 3px;
+}
+
+.se-giveaway__bonus p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+/* Form */
+
+.se-giveaway__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9c8e7a;
+  margin-bottom: 18px;
+}
+
+.se-giveaway__form input[type="text"],
+.se-giveaway__form input[type="email"],
+.se-giveaway__form input[type="tel"],
+.se-giveaway__form input:not([type]),
+.se-giveaway__form select {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 300;
+  color: #1e271d;
+  background: #fff;
+  border: 1px solid #e8dfce;
+  border-radius: 6px;
+  padding: 13px 14px;
+  outline: none;
+  transition: border-color 0.16s ease;
+  width: 100%;
+}
+
+.se-giveaway__form input:focus,
+.se-giveaway__form select:focus {
+  border-color: #a35d3c;
+}
+
+/* Helper text under an input. Sits inside the uppercase <label>, so it has to
+   reset the label's letter-spacing and casing. */
+.se-giveaway__hint {
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #9c8e7a;
+  line-height: 1.5;
+  margin-top: -1px;
+}
+
+.se-giveaway__check {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: 0.95rem !important;
+  color: #3a2e24 !important;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+.se-giveaway__check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #a35d3c;
+  flex: 0 0 auto;
+}
+
+.se-giveaway__check strong {
+  font-weight: 500;
+  color: #a35d3c;
+}
+
+.se-giveaway__hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.se-giveaway__turnstile {
+  margin: 4px 0 14px;
+  min-height: 65px;
+}
+
+.se-giveaway__error {
+  color: #a35d3c;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.se-giveaway__consent {
+  font-size: 0.88rem;
+  color: #3a2e24;
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.se-giveaway__submit {
+  display: block;
+  width: 100%;
+  padding: 16px 44px;
+  background: #a35d3c;
+  color: #f3efe6;
+  border: 1.5px solid #a35d3c;
+  border-radius: 4px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.se-giveaway__submit:hover {
+  background: #1e271d;
+  color: #f3efe6;
+  border-color: #1e271d;
+}
+
+.se-giveaway__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.se-giveaway__success {
+  background: #f3efe6;
+  border-radius: 8px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.se-giveaway__success .se-giveaway__bonus {
+  background: #fff;
+  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Booking CTA inside the closed-entries card. Same treatment as the entry
+   button so the page still has one clear next step after the campaign. */
+.se-giveaway__book {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 15px 34px;
+  background: #a35d3c;
+  color: #f3efe6;
+  border: 1.5px solid #a35d3c;
+  border-radius: 4px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.se-giveaway__book:hover {
+  background: #1e271d;
+  color: #f3efe6;
+  border-color: #1e271d;
+}
+
+.se-giveaway__success h2 {
+  margin-top: 0;
+}
+
+/* Secondary CTA */
+
+.se-giveaway__cta {
+  text-align: center;
+  border-top: 1px solid #e8dfce;
+  margin-top: 26px;
+}
+
+.se-giveaway__cta p {
+  margin-bottom: 6px;
+  color: #9c8e7a;
+}
+
+.se-giveaway__cta-link {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  color: #344432;
+  font-size: 1.05rem;
+}
+
+/* Fine print */
+
+.se-giveaway__fine {
+  border-top: 1px solid #e8dfce;
+  margin-top: 34px;
+  padding-top: 20px;
+}
+
+.se-giveaway__fine p {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #9c8e7a;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.se-giveaway__fine a {
+  color: #344432;
+}
+
+/* Rules page */
+
+.se-giveaway-rules {
+  background: #ffffff;
+  font-family: var(--font-body, "Inter", sans-serif);
+  color: #3a2e24;
+  padding: 64px 24px 72px;
+}
+
+.se-giveaway-rules__inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.se-giveaway-rules h1 {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+  color: #1e271d;
+  margin: 0 0 8px;
+}
+
+.se-giveaway-rules h2 {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: #1e271d;
+  margin: 28px 0 8px;
+}
+
+.se-giveaway-rules p,
+.se-giveaway-rules li {
+  font-size: 0.97rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.se-giveaway-rules ul,
+.se-giveaway-rules ol {
+  padding-left: 22px;
+  margin: 0 0 12px;
+}
+
+.se-giveaway-rules a {
+  color: #344432;
+}
+
+@media (min-width: 700px) {
+  .se-giveaway__hero {
+    min-height: 440px;
+  }
+  .se-giveaway__hero-overlay {
+    min-height: 440px;
+  }
+  .se-giveaway__submit {
+    width: fit-content;
+    margin: 0 auto;
+  }
+  /* Two months side by side once there's room. */
+  .se-giveaway__modal {
+    max-width: 760px;
+  }
+  .se-giveaway__months {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .se-giveaway__month {
+    min-width: 0;
+  }
+}

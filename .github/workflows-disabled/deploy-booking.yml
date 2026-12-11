@@ -1,0 +1,291 @@
+name: Deploy Booking Service (MAIN)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "apis/booking/**"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GCP_PROJECT_ID: your-gcp-project-id
+      GCP_REGION: us-central1
+      BOOKING_SERVICE_NAME: se-booking-api
+      RESERVATION_FINALIZATION_SCHEDULER_JOB: se-booking-send-reservation-finalization-emails
+      RESERVATION_FINALIZATION_SCHEDULE: "*/5 * * * *"
+      RESERVATION_FINALIZATION_TIME_ZONE: America/Chicago
+      CHECK_IN_COMPLETION_REMINDER_SCHEDULER_JOB: se-booking-send-incomplete-checkin-reminder-emails
+      CHECK_IN_COMPLETION_REMINDER_SCHEDULE: "0 * * * *"
+      CHECK_IN_COMPLETION_REMINDER_TIME_ZONE: America/Chicago
+      REMAINING_BALANCE_SCHEDULER_JOB: se-booking-charge-remaining-balances
+      REMAINING_BALANCE_SCHEDULE: "0 * * * *"
+      REMAINING_BALANCE_TIME_ZONE: America/Chicago
+      ARRIVAL_INSTRUCTIONS_SCHEDULER_JOB: se-booking-send-arrival-instructions-emails
+      ARRIVAL_INSTRUCTIONS_SCHEDULE: "*/5 * * * *"
+      ARRIVAL_INSTRUCTIONS_TIME_ZONE: America/Chicago
+      PRE_ARRIVAL_FOLLOW_UP_SCHEDULER_JOB: se-booking-send-pre-arrival-follow-up-emails
+      PRE_ARRIVAL_FOLLOW_UP_SCHEDULE: "0 * * * *"
+      PRE_ARRIVAL_FOLLOW_UP_TIME_ZONE: America/Chicago
+      TRIP_EMAILS_SCHEDULER_JOB: se-booking-send-trip-emails
+      TRIP_EMAILS_SCHEDULE: "10 * * * *"
+      TRIP_EMAILS_TIME_ZONE: America/Chicago
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/000000000000/locations/global/workloadIdentityPools/github-pool/providers/github
+          service_account: github-deployer@your-gcp-project-id.iam.gserviceaccount.com
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v2
+      
+      # Memory, CPU and concurrency are set explicitly because this service
+      # launches headless Chromium to render receipt PDFs. Cloud Run defaults
+      # (512Mi, 80 concurrent requests per instance) let two simultaneous
+      # bookings OOM the instance, which surfaced as "Target closed".
+      - name: Deploy booking service to Cloud Run (MAIN)
+        run: |
+          gcloud run deploy "$BOOKING_SERVICE_NAME" \
+            --source apis/booking \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --clear-base-image \
+            --memory 2Gi \
+            --cpu 2 \
+            --concurrency 4 \
+            --allow-unauthenticated
+
+      - name: Create or update reservation finalization scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/send-reservation-finalization-emails?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$RESERVATION_FINALIZATION_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$RESERVATION_FINALIZATION_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$RESERVATION_FINALIZATION_SCHEDULE" \
+              --time-zone "$RESERVATION_FINALIZATION_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST
+          else
+            gcloud scheduler jobs create http "$RESERVATION_FINALIZATION_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$RESERVATION_FINALIZATION_SCHEDULE" \
+              --time-zone "$RESERVATION_FINALIZATION_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST
+          fi
+
+      - name: Create or update check-in completion reminder scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/send-incomplete-checkin-reminder-emails?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$CHECK_IN_COMPLETION_REMINDER_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$CHECK_IN_COMPLETION_REMINDER_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$CHECK_IN_COMPLETION_REMINDER_SCHEDULE" \
+              --time-zone "$CHECK_IN_COMPLETION_REMINDER_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST
+          else
+            gcloud scheduler jobs create http "$CHECK_IN_COMPLETION_REMINDER_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$CHECK_IN_COMPLETION_REMINDER_SCHEDULE" \
+              --time-zone "$CHECK_IN_COMPLETION_REMINDER_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST
+          fi
+
+      - name: Create or update remaining balance charge scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/charge-remaining-balances?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$REMAINING_BALANCE_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$REMAINING_BALANCE_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$REMAINING_BALANCE_SCHEDULE" \
+              --time-zone "$REMAINING_BALANCE_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Charge guest's remaining 50% balance 24 hours prior to check-in via Stripe"
+          else
+            gcloud scheduler jobs create http "$REMAINING_BALANCE_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$REMAINING_BALANCE_SCHEDULE" \
+              --time-zone "$REMAINING_BALANCE_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Charge guest's remaining 50% balance 24 hours prior to check-in via Stripe"
+          fi
+
+      - name: Create or update arrival instructions email scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/send-arrival-instructions-emails?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$ARRIVAL_INSTRUCTIONS_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$ARRIVAL_INSTRUCTIONS_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$ARRIVAL_INSTRUCTIONS_SCHEDULE" \
+              --time-zone "$ARRIVAL_INSTRUCTIONS_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send the arrival instructions email (email 2) once the guest's ID is verified and the rental agreement is signed"
+          else
+            gcloud scheduler jobs create http "$ARRIVAL_INSTRUCTIONS_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$ARRIVAL_INSTRUCTIONS_SCHEDULE" \
+              --time-zone "$ARRIVAL_INSTRUCTIONS_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send the arrival instructions email (email 2) once the guest's ID is verified and the rental agreement is signed"
+          fi
+
+      - name: Create or update pre-arrival follow-up scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/send-pre-arrival-follow-up-emails?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$PRE_ARRIVAL_FOLLOW_UP_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$PRE_ARRIVAL_FOLLOW_UP_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$PRE_ARRIVAL_FOLLOW_UP_SCHEDULE" \
+              --time-zone "$PRE_ARRIVAL_FOLLOW_UP_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send the pre-arrival follow-up email (email 2b) 24 hours before check-in to finalized guests, with address, door code, and Wi-Fi in the body"
+          else
+            gcloud scheduler jobs create http "$PRE_ARRIVAL_FOLLOW_UP_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$PRE_ARRIVAL_FOLLOW_UP_SCHEDULE" \
+              --time-zone "$PRE_ARRIVAL_FOLLOW_UP_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send the pre-arrival follow-up email (email 2b) 24 hours before check-in to finalized guests, with address, door code, and Wi-Fi in the body"
+          fi
+
+      - name: Create or update trip emails scheduler job (MAIN)
+        env:
+          BOOKING_ADMIN_API_KEY: ${{ secrets.BOOKING_ADMIN_API_KEY }}
+        run: |
+          if [ -z "$BOOKING_ADMIN_API_KEY" ]; then
+            echo "Missing required GitHub secret: BOOKING_ADMIN_API_KEY" >&2
+            exit 1
+          fi
+
+          SERVICE_URL="$(gcloud run services describe "$BOOKING_SERVICE_NAME" \
+            --region "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" \
+            --format='value(status.url)')"
+
+          TARGET_URI="${SERVICE_URL}/admin/send-trip-emails?key=${BOOKING_ADMIN_API_KEY}"
+
+          if gcloud scheduler jobs describe "$TRIP_EMAILS_SCHEDULER_JOB" \
+            --location "$GCP_REGION" \
+            --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud scheduler jobs update http "$TRIP_EMAILS_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$TRIP_EMAILS_SCHEDULE" \
+              --time-zone "$TRIP_EMAILS_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send trip checklist reminders (dinner proteins, grocery window) and the post-stay thank-you and review email"
+          else
+            gcloud scheduler jobs create http "$TRIP_EMAILS_SCHEDULER_JOB" \
+              --location "$GCP_REGION" \
+              --project "$GCP_PROJECT_ID" \
+              --schedule "$TRIP_EMAILS_SCHEDULE" \
+              --time-zone "$TRIP_EMAILS_TIME_ZONE" \
+              --uri "$TARGET_URI" \
+              --http-method POST \
+              --description "Send trip checklist reminders (dinner proteins, grocery window) and the post-stay thank-you and review email"
+          fi

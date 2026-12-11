@@ -1,0 +1,297 @@
+/* ============================================================
+   SE FOOTER — cream background, deep-forest text, gold accents,
+   green subscribe button. Newsletter band + brand/links/contact row.
+   ============================================================ */
+
+.se-footer {
+  background-color: var(--se-cream);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  color: var(--se-deep-forest);
+  font-family: var(--font-body);
+}
+
+/* ---------- Newsletter band ---------- */
+.se-footer__newsletter {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+  text-align: center;
+  border-bottom: 1px solid rgba(30, 39, 29, 0.12);
+}
+.se-footer__nl-title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--se-deep-forest);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+.se-footer__nl-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(30, 39, 29, 0.7);
+  max-width: 540px;
+  margin: 0 auto 28px;
+}
+/* Two rows: first and last name, then email and the button */
+.se-footer__nl-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.se-footer__nl-form .se-footer__nl-name {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+/* First and last name share the top row */
+.se-footer__nl-form input.se-footer__nl-name.se-footer__nl-half {
+  flex: 1 1 calc(50% - 6px);
+}
+.se-footer__nl-form input {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.se-footer__nl-form input[type="email"],
+.se-footer__nl-form input[type="text"] {
+  flex: 1;
+  border: 1px solid #c4bca8;
+  background: #ffffff;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--se-deep-forest);
+  border-radius: 0;
+}
+.se-footer__nl-form input[type="email"]::placeholder,
+.se-footer__nl-form input[type="text"]::placeholder {
+  color: rgba(30, 39, 29, 0.45);
+}
+.se-footer__nl-form input[type="email"]:focus,
+.se-footer__nl-form input[type="text"]:focus {
+  outline: none;
+  border-color: #344432;
+  background-color: #ffffff;
+}
+.se-footer__nl-form button {
+  background: #344432;
+  color: var(--se-cream);
+  border: 1px solid #344432;
+  border-radius: 0;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+.se-footer__nl-form button:hover {
+  background: #1E271D;
+  border-color: #1E271D;
+}
+.se-footer__nl-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.se-footer__nl-fine {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(30, 39, 29, 0.5);
+  margin: 16px 0 0;
+}
+.se-footer__nl-success {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  color: #344432;
+  margin: 8px 0 0;
+}
+.se-footer__nl-error {
+  font-size: 0.85rem;
+  color: var(--se-rust);
+  margin: 12px 0 0;
+}
+
+/* ---------- Brand / links / contact row ---------- */
+.se-footer__main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px 28px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.se-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.se-footer__reviews {
+  margin-top: 6px;
+  max-width: 340px;
+  display: flex;
+  justify-content: flex-start;
+}
+/* Reviews widget card honors its own (white) styling from Elfsight */
+.se-footer__reviews .elfsight-app-be566b85-229f-47b5-9e7b-76c1d8597878 {
+  min-height: 150px;
+  width: 100%;
+  text-align: left;
+}
+/* Elfsight centers its card by default; pull it left on desktop to line up
+   with the logo and location text above it. */
+@media (min-width: 761px) {
+  .se-footer__reviews { justify-content: flex-start; }
+  .se-footer__reviews .elfsight-app-be566b85-229f-47b5-9e7b-76c1d8597878 > div,
+  .se-footer__reviews .elfsight-app-be566b85-229f-47b5-9e7b-76c1d8597878 [class*="eapps"] {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    justify-content: flex-start !important;
+  }
+}
+.se-footer__brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.se-footer__icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+.se-footer__name {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--se-deep-forest);
+  line-height: 1.2;
+}
+.se-footer__tag {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--se-gold);
+  margin-top: 4px;
+}
+.se-footer__meta {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: rgba(30, 39, 29, 0.6);
+  line-height: 1.7;
+}
+
+.se-footer__col-title {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--se-gold);
+  margin: 0 0 16px;
+}
+.se-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.se-footer__links a,
+.se-footer__contact a {
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(30, 39, 29, 0.72);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+.se-footer__links a:hover,
+.se-footer__contact a:hover {
+  color: var(--se-gold);
+}
+.se-footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.se-footer__social {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+.se-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(30, 39, 29, 0.72);
+  transition: color var(--transition-base), transform var(--transition-base);
+}
+.se-footer__social a:hover {
+  color: var(--se-gold);
+  transform: translateY(-1px);
+}
+.se-footer__social svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* ---------- Bottom bar ---------- */
+.se-footer__bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  border-top: 1px solid rgba(30, 39, 29, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: rgba(30, 39, 29, 0.5);
+}
+
+@media (max-width: 760px) {
+  .se-footer__main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  .se-footer__brand {
+    align-items: center;
+  }
+  .se-footer__reviews {
+    justify-content: center;
+  }
+  .se-footer__brand-row {
+    justify-content: center;
+  }
+  .se-footer__links,
+  .se-footer__contact {
+    align-items: center;
+  }
+  .se-footer__social {
+    justify-content: center;
+  }
+  .se-footer__nl-form {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .se-footer__nl-form .se-footer__nl-name,
+  .se-footer__nl-form input.se-footer__nl-name.se-footer__nl-half {
+    flex: none;
+  }
+  .se-footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

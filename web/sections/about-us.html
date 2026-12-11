@@ -1,0 +1,307 @@
+<!-- About Us page (/about-us). Rebuilt 2026-12-03.
+     Order: "Our Story" title + gold subtitle, the family photo strip, then
+     the "A Century in the Making" timeline. No bottom booking box.
+     Titles and subtitles copy the homepage look (see sections/home/):
+     Poppins 500 title, small gold all-caps subtitle with no period.
+     The photo strip drifts on its own and can be swiped or scrolled by hand;
+     the script at the bottom of this file runs it. To add a photo, add one
+     <figure class="se-about__cphoto"> to the track. Do not add copies by
+     hand, the script makes the looped copies itself. -->
+<style>
+  .se-about {
+    --se-deep:#1E271D;
+    --se-forest:#344432;
+    --se-sage:#707D6C;
+    --se-cream:#F3EFE6;
+    --se-cream-dark:#E8E2D8;
+    --se-gold:#B59A5C;
+    --se-white:#FFFFFF;
+
+    font-family:'Inter', sans-serif;
+    font-weight:300;
+    color:var(--se-deep);
+    background:var(--se-white);
+    max-width:1100px;
+    margin:0 auto;
+    padding:72px 32px 88px;
+    line-height:1.6;
+  }
+  .se-about *, .se-about *::before, .se-about *::after { box-sizing:border-box; }
+
+  /* Section heads: same title size and gold subtitle as the homepage */
+  .se-about__head { text-align:center; max-width:820px; margin:0 auto 36px; }
+  .se-about .se-about__title {
+    font-family:'Poppins', sans-serif; font-weight:500;
+    font-size:clamp(2rem, 3.2vw, 3rem);
+    line-height:1.18; letter-spacing:-0.01em;
+    color:var(--se-deep); margin:0 0 14px;
+  }
+  .se-about .se-about__sub {
+    font-family:'Poppins', sans-serif; font-weight:500;
+    font-size:14px; line-height:1.5;
+    letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--se-gold); margin:0;
+  }
+
+  /* Family photo strip: drifts on its own, swipe or scroll to move it by hand */
+  .se-about__carousel {
+    margin:0 auto 72px;
+    max-width:1100px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    border-radius:6px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    cursor:grab;
+  }
+  .se-about__carousel::-webkit-scrollbar { display:none; }
+  .se-about__carousel-track { display:flex; width:max-content; }
+  /* Every photo shows whole: the strip has one height and each photo keeps
+     its own shape, so nobody is cropped out. The photos load up front (not
+     lazily) so the looping copy never shows an empty frame. */
+  .se-about__cphoto {
+    flex:0 0 auto;
+    height:340px;
+    margin:0 16px 0 0;
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--se-cream);
+  }
+  .se-about__cphoto img {
+    height:100%; width:auto; max-width:none;
+    display:block;
+    -webkit-user-drag:none;
+    user-select:none;
+  }
+  .se-about__cphoto--vintage img { filter:sepia(0.06) saturate(0.92); }
+
+  /* Story timeline (card style, ghost-outlined year) */
+  .se-about__story {
+    display:flex; flex-direction:column; gap:24px;
+    max-width:780px;
+    margin:0 auto;
+  }
+  .se-about__block {
+    background:var(--se-white);
+    border:1px solid var(--se-cream-dark);
+    border-radius:14px;
+    padding:28px 32px 28px 28px;
+    position:relative;
+    overflow:hidden;
+    transition:box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .se-about__block:hover {
+    border-color:rgba(181,154,92,0.4);
+    box-shadow:0 6px 28px rgba(181,154,92,0.10);
+  }
+  .se-about__block-year {
+    font-family:'Poppins', sans-serif; font-weight:700;
+    font-size:clamp(64px, 9vw, 96px);
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(181,154,92,0.18);
+    position:absolute; top:8px; right:20px;
+    line-height:1;
+    pointer-events:none; user-select:none;
+    letter-spacing:-0.02em;
+  }
+  .se-about__block-label {
+    display:block;
+    font-family:'Inter', sans-serif; font-weight:400;
+    font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--se-gold);
+    margin-bottom:10px;
+  }
+  .se-about__block p {
+    font-family:'Inter', sans-serif; font-weight:300;
+    font-size:15px; line-height:1.85;
+    color:var(--se-deep);
+    max-width:580px;
+    margin:0 0 14px;
+  }
+  .se-about__block p:last-child { margin-bottom:0; }
+  .se-about__block strong { font-weight:500; color:var(--se-forest); }
+  .se-about__block a {
+    color:var(--se-forest);
+    font-weight:400;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:rgba(181,154,92,0.5);
+  }
+  .se-about__block a:hover { color:var(--se-gold); }
+  /* "See our experiences" link in the Now card */
+  .se-about__block a.se-about__more {
+    font-family:'Poppins', sans-serif; font-weight:500;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--se-gold);
+    text-decoration:none;
+    border-bottom:1px solid rgba(181,154,92,0.5);
+    padding-bottom:2px;
+  }
+  .se-about__block a.se-about__more:hover { color:var(--se-forest); border-bottom-color:var(--se-forest); }
+
+  @media (max-width:768px) {
+    .se-about { padding:48px 20px 64px; }
+    .se-about__head { margin-bottom:22px; }
+    .se-about .se-about__title { margin-bottom:8px; }
+    .se-about .se-about__sub { font-size:11px; letter-spacing:0.14em; }
+    .se-about__cphoto { height:250px; margin-right:12px; }
+    .se-about__carousel { margin-bottom:52px; }
+
+    /* Timeline: year above each card on a crisp connecting line (mimics the UTV route) */
+    .se-about__story { position:relative; gap:36px; margin-top:34px; }
+    .se-about__story::before {
+      content:""; position:absolute;
+      left:50%; top:20px; bottom:20px; width:2px; margin-left:-1px;
+      background:rgba(181,154,92,0.45); z-index:0;
+    }
+    .se-about__block {
+      position:relative; z-index:1; overflow:visible;
+      text-align:center;
+      padding:34px 22px 24px; margin:0;
+    }
+    .se-about__block-year {
+      position:absolute; top:0; left:50%; right:auto;
+      transform:translate(-50%, -50%);
+      font-size:40px; line-height:1;
+      background:var(--se-white); padding:0 12px;
+    }
+    .se-about__block-label { display:block; text-align:center; }
+    .se-about__block p { text-align:center; margin-left:auto; margin-right:auto; }
+  }
+  @media (max-width:640px) { .se-about .se-about__title { font-size:1.75rem; } }
+</style>
+
+<section class="se-about">
+
+  <header class="se-about__head">
+    <h1 class="se-about__title">Our Story</h1>
+    <p class="se-about__sub">Built by family, kept by family</p>
+  </header>
+
+  <div class="se-about__carousel" id="se-about-carousel" aria-label="Family photos" tabindex="0">
+    <div class="se-about__carousel-track">
+      <figure class="se-about__cphoto"><img src="/images/about-us/img-9228.jpg" width="1388" height="1538" alt="Schliesmann family member at Birchwood" decoding="async" draggable="false" /></figure>
+      <figure class="se-about__cphoto se-about__cphoto--vintage"><img src="/images/about-us/dorothycummings-schliesmannbirchwood1970-s-1-1-1.jpg" width="1092" height="1788" alt="Schliesmann family at the Birchwood property, 1970s" decoding="async" draggable="false" /></figure>
+      <figure class="se-about__cphoto"><img src="/images/about-us/premium-clay-icons-for-schliesmann-estates-41.jpg" width="1587" height="2245" alt="The Schliesmann family" decoding="async" draggable="false" /></figure>
+      <figure class="se-about__cphoto se-about__cphoto--vintage"><img src="/images/about-us/premium-clay-icons-for-schliesmann-estates-44.jpg" width="1920" height="1080" alt="Schliesmann family at the Birchwood property" decoding="async" draggable="false" /></figure>
+    </div>
+  </div>
+
+  <div class="se-about__head">
+    <h2 class="se-about__title">A Century in the Making</h2>
+    <p class="se-about__sub">How we got here</p>
+  </div>
+
+  <div class="se-about__story">
+
+    <article class="se-about__block">
+      <span class="se-about__block-year">1927</span>
+      <span class="se-about__block-label">Where It All Began</span>
+      <p>The Schliesmann family first put down roots in Birchwood, Wisconsin in 1927. For generations, the property was our home. Summers on the lake, evenings around the fire, and decades of memories built by the people you see in these photos.</p>
+    </article>
+
+    <article class="se-about__block">
+      <span class="se-about__block-year">2021</span>
+      <span class="se-about__block-label">The Vision</span>
+      <p>Two years before we hosted our first group, we undertook extensive property improvements. The vision was simple: create a luxury Northwoods family vacation destination, done right. We strive to deliver the perfect blend of local experiences and high-end amenities for families.</p>
+    </article>
+
+    <article class="se-about__block">
+      <span class="se-about__block-year">2023</span>
+      <span class="se-about__block-label">Opening Our Doors</span>
+      <p>We officially opened to guests in 2023. Since then, we've welcomed families for reunions, birthday parties, and holiday celebrations. Thanks to our guests and their <a href="/reviews"><strong>reviews</strong></a>, we are recognized as a Superhost and Premier Host on popular booking sites.</p>
+    </article>
+
+    <article class="se-about__block">
+      <span class="se-about__block-year">NOW</span>
+      <span class="se-about__block-label">Our Goal</span>
+      <p>Our goal is to build the best vacation the Northwoods has to offer. Ice fishing, UTV trails, golf, private chef 5-course dinners and more, all set up before you get here.</p>
+      <p>You show up and enjoy the best of the Northwoods. We handle everything for you.</p>
+      <p><a class="se-about__more" href="/#experiences">See our experiences</a></p>
+    </article>
+
+  </div>
+
+</section>
+
+<script>
+/* Family photo strip. Drifts slowly on its own and loops forever. Swiping,
+   scrolling or dragging it moves it by hand, and the drift picks back up a
+   few seconds after you let go. Reduced-motion visitors get no drift, just
+   a strip they can scroll. */
+(function(){
+  var box = document.getElementById('se-about-carousel');
+  if (!box || box.dataset.seReady === '1') return;
+  box.dataset.seReady = '1';
+  var track = box.querySelector('.se-about__carousel-track');
+  if (!track) return;
+
+  /* One hidden-from-screen-readers copy of the photos makes the loop seamless */
+  var originals = Array.prototype.slice.call(track.children);
+  originals.forEach(function(fig){
+    var copy = fig.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    var img = copy.querySelector('img');
+    if (img) img.alt = '';
+    track.appendChild(copy);
+  });
+
+  var SPEED = 30;      /* pixels per second */
+  var RESUME = 2500;   /* ms of quiet before the drift picks back up */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos = 0, last = 0, pausedUntil = 0, holding = false, hovering = false;
+
+  function half(){ return track.scrollWidth / 2; }
+  function wrap(){
+    var h = half();
+    if (h <= 0) return;
+    if (box.scrollLeft >= h) box.scrollLeft -= h;
+    else if (box.scrollLeft <= 0) box.scrollLeft += h;
+  }
+  function pause(){ pausedUntil = Date.now() + RESUME; }
+
+  box.addEventListener('touchstart', function(){ holding = true; pause(); }, { passive:true });
+  box.addEventListener('touchend', function(){ holding = false; pause(); }, { passive:true });
+  box.addEventListener('touchcancel', function(){ holding = false; pause(); }, { passive:true });
+  box.addEventListener('wheel', pause, { passive:true });
+  box.addEventListener('keydown', pause);
+  box.addEventListener('mouseenter', function(){ hovering = true; });
+  box.addEventListener('mouseleave', function(){ hovering = false; });
+
+  /* Click and drag with a mouse */
+  var dragX = null, dragStart = 0;
+  box.addEventListener('mousedown', function(e){
+    dragX = e.clientX; dragStart = box.scrollLeft; holding = true; pause();
+    box.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e){
+    if (dragX === null) return;
+    var h = half(), next = dragStart - (e.clientX - dragX);
+    if (h > 0) next = ((next % h) + h) % h;
+    box.scrollLeft = next;
+  });
+  window.addEventListener('mouseup', function(){
+    if (dragX === null) return;
+    dragX = null; holding = false; pause();
+    box.style.cursor = '';
+  });
+
+  function tick(now){
+    var dt = last ? Math.min(now - last, 100) : 0;
+    last = now;
+    if (!holding) wrap();
+    if (!reduce && !holding && !hovering && Date.now() >= pausedUntil) {
+      /* pos carries the fraction so slow speeds still move on every screen */
+      if (Math.abs(pos - box.scrollLeft) > 2) pos = box.scrollLeft;
+      pos += SPEED * dt / 1000;
+      var h = half();
+      if (h > 0 && pos >= h) pos -= h;
+      box.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>

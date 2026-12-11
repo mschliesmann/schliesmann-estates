@@ -1,0 +1,348 @@
+<style>
+  /* The top half of one homepage section. The guest reviews
+     (guest-reviews.html) follow straight on, so there is no bottom
+     padding here. */
+  .se-bridge {
+    background: transparent;
+    padding: 72px 48px 0;
+    text-align: center;
+  }
+
+  .se-bridge__inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Trust badges */
+  .se-bridge__badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 4px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .se-bridge__badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #707D6C;
+  }
+
+  .se-bridge__badge-line {
+    display: inline;
+  }
+
+  .se-bridge__badge-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #B59A5C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .se-bridge__badge-icon svg {
+    width: 13px;
+    height: 13px;
+    fill: #F3EFE6;
+  }
+
+  .se-bridge__badge-icon img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .se-bridge__divider {
+    width: 1px;
+    height: 24px;
+    background: #c8c4bb;
+  }
+
+  .se-bridge__stars {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .se-bridge__star {
+    color: #B59A5C;
+    font-size: 0.85rem;
+  }
+
+  /* Eyebrow */
+  .se-bridge__eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #707D6C;
+    margin-bottom: 18px;
+  }
+
+  /* Headline */
+  .se-bridge__headline {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    color: #1E271D;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    max-width: 680px;
+    margin: 0 auto 28px;
+  }
+
+  .se-bridge__mobile-break {
+    display: none;
+  }
+
+  /* Where and what, in plain words, right under the headline */
+  /* Homepage subtitles all share one look: small gold caps (set 2026-12-03). */
+  .se-bridge .se-bridge__where { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; line-height: 1.5; letter-spacing: 0.16em; text-transform: uppercase; color: #B59A5C; margin: -12px auto 26px; }
+  @media (max-width: 640px) { .se-bridge .se-bridge__where { font-size: 11px; letter-spacing: 0.14em; } }
+
+  /* Body copy */
+  .se-bridge__body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    color: #3A2E24;
+    line-height: 1.75;
+    margin: 0 auto 20px;
+  }
+  .se-bridge__body:last-of-type {
+    margin-bottom: 0;
+  }
+
+  /* Inclusions grid */
+  .se-bridge__grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px auto 24px;
+    max-width: 760px;
+  }
+
+  .se-bridge__card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 28px;
+    background: #F3EFE6;
+    border: 1px solid #B59A5C;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+  }
+
+  .se-bridge__card:hover {
+    background: #1E271D;
+    border-color: #1E271D;
+    transform: translateY(-1px);
+  }
+
+  .se-bridge__card-text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: #1E271D;
+    transition: color 220ms ease;
+  }
+
+  .se-bridge__card:hover .se-bridge__card-text {
+    color: #B59A5C;
+  }
+
+  /* View all link */
+  .se-bridge__viewall {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #707D6C;
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(181, 154, 92, 0.5);
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+
+  .se-bridge__viewall:hover {
+    color: #B59A5C;
+    border-color: #B59A5C;
+  }
+
+  .se-bridge__viewall svg {
+    width: 11px;
+    height: 11px;
+    transition: transform 200ms ease;
+  }
+
+  .se-bridge__viewall:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Pulled tagline */
+  .se-bridge__tagline {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    color: #344432;
+    line-height: 1.5;
+    margin: 32px auto 0;
+    padding: 22px 0;
+    border-top: 1px solid rgba(112, 125, 108, 0.3);
+    border-bottom: 1px solid rgba(112, 125, 108, 0.3);
+    max-width: 560px;
+  }
+
+  /* CTA */
+  .se-bridge__cta {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1.5px solid #B59A5C;
+    color: #1E271D;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 220ms ease, color 220ms ease;
+  }
+
+  .se-bridge__cta:hover {
+    background: #B59A5C;
+    color: #F3EFE6;
+  }
+
+  @media (max-width: 640px) {
+    .se-bridge {
+      padding: 56px 24px 0;
+    }
+    .se-bridge__headline {
+      font-size: 1.75rem;
+    }
+    .se-bridge__mobile-break {
+      display: inline;
+    }
+    .se-bridge__eyebrow-part {
+      display: block;
+    }
+    .se-bridge__eyebrow-sep {
+      display: none;
+    }
+    .se-bridge__badges {
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin: 20px auto 0;
+    }
+    .se-bridge__badge {
+      flex: 1;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+    .se-bridge__badge-icon {
+      width: 22px;
+      height: 22px;
+    }
+    .se-bridge__badge-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+    .se-bridge__badge-icon img {
+      width: 11px;
+      height: 11px;
+    }
+    .se-bridge__badge-line {
+      display: block;
+      line-height: 1.4;
+    }
+    .se-bridge__divider {
+      height: 44px;
+      background: #c8c4bb;
+      flex-shrink: 0;
+    }
+    .se-bridge__stars {
+      font-size: 0.75rem;
+    }
+    .se-bridge__star--extra {
+      display: none;
+    }
+    .se-bridge__body {
+      font-size: 1rem;
+    }
+    .se-bridge__grid {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .se-bridge__card {
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 18px;
+    }
+    .se-bridge__tagline {
+      font-size: 1.05rem;
+      padding: 18px 0;
+      margin: 28px auto;
+    }
+  }
+</style>
+
+<section class="se-bridge">
+  <div class="se-bridge__inner">
+
+    <h1 class="se-bridge__headline">Where your next family<br class="se-bridge__mobile-break"> tradition begins.</h1>
+    <p class="se-bridge__where">A 4-seasons family lakefront retreat</p>
+
+    <div class="se-bridge__badges">
+      <div class="se-bridge__badge">
+        <div class="se-bridge__badge-icon">
+          <img src="https://cdn.simpleicons.org/airbnb" alt="Airbnb">
+        </div>
+        <span class="se-bridge__badge-text"><span class="se-bridge__badge-line">Airbnb</span> <span class="se-bridge__badge-line">Superhost</span></span>
+      </div>
+      <div class="se-bridge__divider"></div>
+      <div class="se-bridge__badge">
+        <div class="se-bridge__badge-icon">
+          <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg" aria-label="VRBO Premier Host">
+            <path d="M12 2l2.6 7.2H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.3 2.4-7.4L2 9.2h7.4z"></path>
+          </svg>
+        </div>
+        <span class="se-bridge__badge-text"><span class="se-bridge__badge-line">VRBO</span> <span class="se-bridge__badge-line">Premier Host</span></span>
+      </div>
+      <div class="se-bridge__divider"></div>
+      <div class="se-bridge__badge">
+        <div class="se-bridge__badge-icon">
+          <img src="/images/brand/schliesmann-estates-icon-gold.png" alt="Schliesmann Estates">
+        </div>
+        <span class="se-bridge__badge-text"><span class="se-bridge__badge-line">4.96/5</span> <span class="se-bridge__badge-line">Guest Rating</span></span>
+      </div>
+    </div>
+
+  </div>
+</section>

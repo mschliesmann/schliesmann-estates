@@ -1,0 +1,62 @@
+<style>
+  .scroll-nudge-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-align: center;
+  }
+  /* Sit above the middle of the photo so the words and the arrow are both
+     over the lake, not the trees. */
+  .scroll-nudge-1 { transform: translateY(-4vh); }
+  @media (max-width: 760px) { .scroll-nudge-1 { transform: translateY(-6vh); gap: 12px; } }
+  .nudge-label-1 {
+    font-family: var(--font-heading), 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F3EFE6;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+  .chevron-bounce {
+    animation: bounceDown 1.8s ease-in-out infinite;
+    opacity: 1;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+</style>
+
+<div class="scroll-nudge-1" id="explore-nudge" role="button" tabindex="0">
+  <span class="nudge-label-1">Explore the Lodge</span>
+  <svg class="chevron-bounce" width="48" height="27" viewBox="0 0 32 18" fill="none">
+    <polyline points="1,1 16,16 31,1" stroke="#B59A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  </svg>
+</div>
+
+<script>
+  (function () {
+    var nudge = document.getElementById('explore-nudge');
+    if (!nudge) return;
+    /* Scroll to the quick facts right under the hero, clear of the site
+       header where it stays pinned to the top (phones). */
+    function go() {
+      var target = document.getElementById('explore') || nudge.closest('section').nextElementSibling;
+      if (!target) return;
+      var top = target.getBoundingClientRect().top + window.pageYOffset;
+      var header = document.querySelector('.se-nav');
+      if (header) {
+        var pos = getComputedStyle(header).position;
+        if (pos === 'fixed' || pos === 'sticky') top -= header.getBoundingClientRect().height;
+      }
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    nudge.addEventListener('click', go);
+    nudge.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }());
+</script>

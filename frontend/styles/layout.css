@@ -1,0 +1,21 @@
+/* =====================
+   CONTAINS PAGE LAYOUT
+   ===================== */
+#se-booking{
+  max-width:100%;
+  width:100%;
+}
+
+.se-back{
+  margin-bottom:var(--se-space-md);
+}
+
+.se-back a{
+  text-decoration:none;
+  color:inherit;
+  opacity:.85;
+}
+
+.se-back a:hover{
+  opacity:1;
+}

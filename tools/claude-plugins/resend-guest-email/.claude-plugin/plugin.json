@@ -1,0 +1,6 @@
+{
+  "name": "resend-guest-email",
+  "description": "Manually resend any Schliesmann Estates post-booking email to a specific guest via the protected admin endpoint. Never disturbs the automatic email sequence.",
+  "version": "1.0.0",
+  "author": { "name": "Schliesmann Estates" }
+}

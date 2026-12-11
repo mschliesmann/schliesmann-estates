@@ -1,0 +1,355 @@
+<!-- HTML for Step 1: Select Season -->
+<div id="se-season-step">
+
+  <div class="se-season-brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 497.88 945.78" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <rect x="214.16" y="320.17" width="68.84" height="129.21"/>
+      <polygon points="119.65 449.39 197.15 449.34 197.11 320.38 119.65 449.39"/>
+      <polygon points="205.1 284.21 292.06 284.18 248.6 187.45 205.1 284.21"/>
+      <polygon points="300.04 449.38 377.55 449.38 300.12 320.51 300.04 449.38"/>
+      <path d="M424.77,73.11C377.63,25.96,315.18,0,248.94,0S120.26,25.96,73.11,73.11C25.96,120.26,0,182.7,0,248.94v447.89c0,66.24,25.96,128.68,73.11,175.83,47.15,47.15,109.59,73.11,175.83,73.11s128.68-25.96,175.83-73.11c47.15-47.15,73.11-109.59,73.11-175.83V248.94c0-66.24-25.97-128.68-73.11-175.83ZM242.67,740.3c-6.44,10.62-15.82,19.15-28.14,25.59-12.32,6.44-26.84,9.66-43.57,9.66-15.82,0-30.06-2.77-42.71-8.31-12.66-5.54-22.6-13.39-29.84-23.56-7.24-10.17-10.84-22.03-10.84-35.6h41.36c.9,10.17,4.92,18.54,12.03,25.09,7.12,6.56,17.12,9.83,30,9.83s23.73-3.22,31.19-9.66c7.46-6.44,11.19-14.75,11.19-24.92,0-7.91-2.32-14.35-6.95-19.32-4.63-4.97-10.4-8.82-17.29-11.53-6.9-2.71-16.44-5.65-28.65-8.82-15.37-4.07-27.86-8.19-37.46-12.37-9.61-4.18-17.8-10.68-24.58-19.49-6.78-8.82-10.17-20.56-10.17-35.26,0-13.56,3.39-25.43,10.17-35.59,6.78-10.17,16.27-17.97,28.48-23.39,12.2-5.42,26.33-8.14,42.38-8.14,22.82,0,41.53,5.71,56.11,17.12,14.58,11.42,22.66,27.07,24.24,46.95h-42.71c-.68-8.59-4.75-15.93-12.2-22.03-7.46-6.1-17.29-9.15-29.5-9.15-11.08,0-20.12,2.83-27.12,8.48-7.01,5.65-10.51,13.79-10.51,24.41,0,7.24,2.2,13.17,6.61,17.8,4.41,4.64,10,8.31,16.78,11.02,6.78,2.71,16.05,5.65,27.8,8.81,15.6,4.3,28.31,8.59,38.14,12.89,9.83,4.3,18.19,10.9,25.09,19.83,6.89,8.93,10.34,20.85,10.34,35.77,0,11.98-3.22,23.28-9.66,33.9ZM407.94,568.76h-91.53v69.16h81.36v31.53h-81.36v72.21h91.53v31.53h-130.18v-235.96h130.18v31.53ZM76.68,470.3c-.49-.26-.59-.34-.59-.66L248.61,123.55l51.27,102.83.07-107.37h23.32s0,154.4,0,154.4l98.52,196.89H76.68Z"/>
+    </svg>
+  </div>
+
+  <div class="se-head">
+    <h2>Select Your Season</h2>
+    <p class="se-sub">Tell us when you'd like to visit Nick Lake Lodge.</p>
+  </div>
+
+  <div id="se-season-cards" class="se-season-grid">
+
+    <button class="se-season-card se-season-card--open se-season-card--offer" data-season="winter" type="button">
+      <span class="se-season-photo" style="background-image:url('/images/season-selection/winter.jpg')"></span>
+      <span class="se-season-top">
+        <span class="se-season-status se-season-status--offer">Now Booking</span>
+      </span>
+      <span class="se-season-bottom">
+        <span class="se-season-name">Winter 2027</span>
+        <span class="se-season-year">January 1st, 2027 &ndash; March 15th, 2027</span>
+        <span class="se-season-cta se-season-cta--offer">See the Ice Fish &amp; Feast Offer</span>
+      </span>
+    </button>
+
+    <!-- Summer wears the same offer shape as Winter, in slate instead of red. Its button says Select
+         Dates and opens the summer calendar until the summer offer page
+         (/summer-getaway) launches; then change the label here and flip
+         SUMMER_OFFER_PAGE in select-season.js. -->
+    <button class="se-season-card se-season-card--open se-season-card--offer" data-season="summer" type="button">
+      <span class="se-season-photo" style="background-image:url('/images/lodge/full/pier-aerial.jpg')"></span>
+      <span class="se-season-top">
+        <span class="se-season-status se-season-status--offer">Now Booking</span>
+      </span>
+      <span class="se-season-bottom">
+        <span class="se-season-name">Summer 2027</span>
+        <span class="se-season-year">April 27th, 2027 &ndash; September 13th, 2027</span>
+        <span class="se-season-cta se-season-cta--offer">See the Fish &amp; Feast Offer</span>
+      </span>
+    </button>
+
+    <button class="se-season-card" data-season="fall" type="button">
+      <span class="se-season-photo" style="background-image:url('/images/lodge/full/aerial-lodge-dusk.jpg')"></span>
+      <span class="se-season-top">
+        <span class="se-season-status">Waitlist</span>
+      </span>
+      <span class="se-season-bottom">
+        <span class="se-season-name">Fall 2027</span>
+        <span class="se-season-year">Dates coming soon</span>
+        <span class="se-season-cta">Join the Waitlist</span>
+      </span>
+    </button>
+
+  </div>
+
+  <!-- Lodging only, any season: the one way into the regular booking flow from
+       this page. The button opens the two season choices underneath it. -->
+  <div class="se-season-waitlist-row">
+    <span class="se-season-waitlist-copy">Interested in lodging only?</span>
+    <button class="se-season-waitlist-btn" type="button" id="se-lodging-only-btn" aria-expanded="false" aria-controls="se-lodging-only-choices">Explore Lodging Only</button>
+    <div class="se-lodging-choices" id="se-lodging-only-choices" hidden>
+      <span class="se-season-waitlist-copy">Which season?</span>
+      <span class="se-lodging-choice-row">
+        <button class="se-season-waitlist-btn se-lodging-choice" type="button" data-lodging="winter">Winter 2027</button>
+        <button class="se-season-waitlist-btn se-lodging-choice" type="button" data-lodging="summer">Summer 2027</button>
+      </span>
+    </div>
+  </div>
+
+  <style>
+    #se-season-step{
+      max-width:980px;
+      margin:0 auto;
+    }
+    #se-season-step .se-head{
+      margin-bottom:2.1rem;
+    }
+    #se-season-step .se-sub{
+      margin:1.25rem 0 0;
+    }
+    .se-season-brand-mark{
+      display:flex;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+    .se-season-brand-mark svg{
+      height:38px;
+      width:auto;
+      opacity:.28;
+      display:block;
+    }
+    .se-season-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px;
+      align-items:stretch;
+      width:100%;
+      max-width:980px;
+      margin:0 auto;
+    }
+    @media (max-width:760px){
+      .se-season-grid{
+        grid-template-columns:1fr;
+      }
+    }
+    .se-season-card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:flex-start;
+      text-align:left;
+      min-height:360px;
+      padding:22px;
+      border:1.5px solid #E8DFCE;
+      border-radius:8px;
+      overflow:hidden;
+      background:#1E271D;
+      box-shadow:0 4px 24px rgba(0,0,0,.28);
+      cursor:pointer;
+      font-family:var(--se-booking-body-font);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .se-season-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 34px rgba(0,0,0,.4);
+    }
+    .se-season-card--open{
+      border:2px solid #C9AC6A;
+      box-shadow:0 0 0 1px rgba(201,172,106,.5), 0 8px 30px rgba(0,0,0,.35);
+    }
+    .se-season-card--open:hover{
+      box-shadow:0 0 0 1px rgba(201,172,106,.6), 0 12px 36px rgba(0,0,0,.42);
+    }
+    .se-season-photo{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      z-index:0;
+    }
+    .se-season-photo::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      /* No film over the photo: the shade starts only where the words do. */
+      background:linear-gradient(to bottom, rgba(30,39,29,0) 0%, rgba(30,39,29,0) 50%, rgba(30,39,29,.72) 76%, rgba(30,39,29,.95) 100%);
+    }
+    .se-season-top,
+    .se-season-bottom{
+      position:relative;
+      z-index:1;
+      width:100%;
+    }
+    .se-season-bottom{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:8px;
+    }
+    .se-season-status{
+      display:inline-block;
+      font-family:var(--se-booking-heading-font);
+      font-size:10px;
+      font-weight:500;
+      letter-spacing:1.7px;
+      text-transform:uppercase;
+      padding:4px 13px;
+      border-radius:20px;
+      background:rgba(14,19,13,.55);
+      color:#F3EFE6;
+      line-height:1.4;
+      backdrop-filter:blur(2px);
+    }
+    .se-season-status--open{
+      background:var(--se-muted-gold, #B59A5C);
+      color:#1E271D;
+    }
+    .se-season-name{
+      font-family:var(--se-booking-heading-font);
+      font-weight:500;
+      font-size:30px;
+      line-height:1.1;
+      color:#F3EFE6;
+    }
+    .se-season-year{
+      font-family:var(--se-booking-body-font);
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.4px;
+      color:#F3EFE6;
+      margin-bottom:4px;
+    }
+    .se-season-cta{
+      margin-top:2px;
+      padding:9px 20px;
+      border:1.5px solid #E8DFCE;
+      border-radius:4px;
+      background:transparent;
+      color:#F3EFE6;
+      font-family:var(--se-booking-heading-font);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      transition:background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .se-season-card:hover .se-season-cta{
+      background:#E8DFCE;
+      color:#1E271D;
+    }
+    .se-season-cta--open{
+      background:var(--se-muted-gold, #B59A5C);
+      border-color:var(--se-muted-gold, #B59A5C);
+      color:#1E271D;
+    }
+    .se-season-card--open:hover .se-season-cta--open{
+      background:#C9AC6A;
+      border-color:#C9AC6A;
+      color:#1E271D;
+    }
+    /* Offer cards (Winter, Summer): the Ice Fish & Feast banner red on the
+       status pill, the border and the button. */
+    .se-season-card--offer{
+      border:2px solid #B3272B;
+      box-shadow:0 0 0 1px rgba(155,27,30,.55), 0 8px 30px rgba(0,0,0,.35);
+    }
+    .se-season-card--offer:hover{
+      box-shadow:0 0 0 1px rgba(179,39,43,.75), 0 12px 36px rgba(0,0,0,.42);
+    }
+    .se-season-status--offer{
+      background:#9B1B1E;
+      color:#F3EFE6;
+    }
+    .se-season-cta--offer{
+      background:#9B1B1E;
+      border-color:#9B1B1E;
+      color:#F3EFE6;
+    }
+    .se-season-card--offer:hover .se-season-cta--offer{
+      background:#B3272B;
+      border-color:#B3272B;
+      color:#F3EFE6;
+    }
+    /* Summer keeps the offer shape but in lake slate, so red means Winter only. */
+    .se-season-card--offer[data-season="summer"]{
+      border-color:#6F8FA3;
+      box-shadow:0 0 0 1px rgba(111,143,163,.55), 0 8px 30px rgba(0,0,0,.35);
+    }
+    .se-season-card--offer[data-season="summer"]:hover{
+      box-shadow:0 0 0 1px rgba(111,143,163,.8), 0 12px 36px rgba(0,0,0,.42);
+    }
+    .se-season-card--offer[data-season="summer"] .se-season-status--offer,
+    .se-season-card--offer[data-season="summer"] .se-season-cta--offer{
+      background:#6F8FA3;
+      border-color:#6F8FA3;
+      color:#10160F;
+    }
+    .se-season-card--offer[data-season="summer"]:hover .se-season-cta--offer{
+      background:#86A3B5;
+      border-color:#86A3B5;
+      color:#10160F;
+    }
+    /* 2026-12-05: Winter, Summer and Fall all wear the same gold. Gold border,
+       and a see-through button outlined in gold that fills on hover. */
+    #se-season-step .se-season-card,
+    #se-season-step .se-season-card--offer,
+    #se-season-step .se-season-card--offer[data-season="summer"]{
+      border:2px solid #B59A5C;
+      box-shadow:0 0 0 1px rgba(181,154,92,.5), 0 8px 30px rgba(0,0,0,.35);
+    }
+    #se-season-step .se-season-card:hover,
+    #se-season-step .se-season-card--offer:hover,
+    #se-season-step .se-season-card--offer[data-season="summer"]:hover{
+      box-shadow:0 0 0 1px rgba(181,154,92,.75), 0 12px 36px rgba(0,0,0,.42);
+    }
+    #se-season-step .se-season-card .se-season-status,
+    #se-season-step .se-season-card--offer[data-season="summer"] .se-season-status--offer{
+      background:rgba(14,19,13,.55);
+      color:#F3EFE6;
+    }
+    #se-season-step .se-season-card .se-season-cta,
+    #se-season-step .se-season-card--offer[data-season="summer"] .se-season-cta--offer{
+      background:transparent;
+      border-color:#B59A5C;
+      color:#B59A5C;
+    }
+    #se-season-step .se-season-card:hover .se-season-cta,
+    #se-season-step .se-season-card--offer[data-season="summer"]:hover .se-season-cta--offer{
+      background:#B59A5C;
+      border-color:#B59A5C;
+      color:#1E271D;
+    }
+    .se-lodging-choices{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+    }
+    .se-lodging-choices[hidden]{
+      display:none;
+    }
+    .se-lodging-choice-row{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+    }
+    button.se-season-waitlist-btn{
+      cursor:pointer;
+    }
+    .se-season-waitlist-row{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      margin-top:34px;
+      text-align:center;
+    }
+    .se-season-waitlist-copy{
+      font-family:var(--se-booking-body-font);
+      font-size:14px;
+      font-weight:300;
+      letter-spacing:.4px;
+      color:rgba(243,239,230,.78);
+    }
+    .se-season-waitlist-btn{
+      display:inline-block;
+      padding:11px 26px;
+      border:1.5px solid #E8DFCE;
+      border-radius:4px;
+      background:transparent;
+      color:#F3EFE6;
+      font-family:var(--se-booking-heading-font);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      text-decoration:none;
+      transition:background .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .se-season-waitlist-btn:hover{
+      background:#E8DFCE;
+      color:#1E271D;
+    }
+  </style>
+
+</div>

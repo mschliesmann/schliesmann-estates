@@ -1,0 +1,69 @@
+<!-- Homepage Ice Fish & Feast section, right under the hero video. Rendered only while FISH_FEAST_HOMEPAGE is true (web/lib/fish-feast.js). Remove after March 15.
+     The number in "10 of 11 weekends left" is kept current by the site-wide banner (web/components/FishFeastBanner.jsx), which counts open weekends from the live calendar and fills every [data-ff-weekends-left] on the page. The 10 typed here is only the fallback.
+     Same look as the /fish-and-feast hero: forest card, falling snow, snowflake label (the one place a pill label is allowed). -->
+<style>
+.se-ffh { padding: 20px; background: #F3EFE6; }
+.se-ffh__card { position: relative; overflow: hidden; max-width: 1280px; margin: 0 auto; background: #1E271D; color: #F3EFE6; border-radius: 16px; padding: 52px 48px; }
+.se-ffh__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.se-ffh__copy { text-align: center; }
+.se-ffh__snow { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.se-ffh__snow i { position: absolute; top: 0; bottom: 0; width: 0; animation: se-ffh-fall linear infinite; }
+.se-ffh__snow i::before { content: ""; position: absolute; top: 0; left: 0; width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%; background: #F3EFE6; opacity: var(--o, .5); }
+@keyframes se-ffh-fall { from { transform: translate3d(0, -4%, 0); } to { transform: translate3d(var(--d, 12px), 104%, 0); } }
+.se-ffh .se-ffh__pill { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; padding: 7px 18px; border: 1px solid rgba(243,239,230,.3); border-radius: 999px; background: rgba(243,239,230,.07); font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #F3EFE6; line-height: 1.2; }
+.se-ffh__pill svg { width: 13px; height: 13px; flex: none; }
+.se-ffh h2 { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.18; letter-spacing: -0.01em; margin: 0; color: #F3EFE6; }
+.se-ffh h2 i { font-style: normal; color: #B59A5C; }
+.se-ffh .se-ffh__sum { font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.6; margin: 16px auto 0; max-width: 440px; color: rgba(243,239,230,.92); }
+.se-ffh__offer { display: inline-block; margin-top: 24px; padding: 14px 24px; border: 1px solid rgba(181,154,92,.6); border-radius: 8px; }
+.se-ffh__offer b { display: block; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #B59A5C; }
+.se-ffh__offer span { display: block; margin-top: 6px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 22px; color: #F3EFE6; }
+.se-ffh__offer s { margin-left: 8px; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 15px; color: rgba(243,239,230,.7); text-decoration-color: rgba(243,239,230,.6); }
+.se-ffh__offer small { display: block; margin-top: 3px; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 14px; color: rgba(243,239,230,.88); }
+.se-ffh__cta { margin-top: 24px; }
+.se-ffh__btn { display: inline-block; border-radius: 999px; padding: 18px 44px; text-decoration: none; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; background: linear-gradient(100deg, #A88C4C 0%, #B59A5C 38%, #EBDCB0 50%, #B59A5C 62%, #A88C4C 100%); background-size: 240% 100%; animation: se-ffh-shine 3.6s ease-in-out infinite; }
+a.se-ffh__btn, a.se-ffh__btn:hover { color: #1E271D; }
+@keyframes se-ffh-shine { 0%, 15% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+/* Weekends left: the banner's red (#9B1B1E), centered. The red sits behind cream text because red letters on the forest card are too dark to read. */
+.se-ffh .se-ffh__meta { margin: 14px 0 0; text-align: center; line-height: 1; }
+.se-ffh__meta > span { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #9B1B1E; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 10px; line-height: 1.3; letter-spacing: 0.04em; color: #F3EFE6; }
+.se-ffh__photos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: 400px; }
+.se-ffh__photos > div { border-radius: 10px; overflow: hidden; border: 1px solid rgba(181,154,92,.4); }
+.se-ffh__photos > div:first-child { grid-row: 1 / 3; }
+.se-ffh__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce) { .se-ffh__snow { display: none; } .se-ffh__btn { animation: none; } }
+/* Desktop: forest edge to edge. Phones keep the rounded card on cream. */
+@media (min-width: 861px) {
+  .se-ffh { padding: 0; background: #1E271D; }
+  .se-ffh__card { border-radius: 0; padding: 64px 48px; }
+}
+@media (max-width: 860px) {
+  .se-ffh { padding: 12px; }
+  .se-ffh__card { padding: 36px 18px 18px; border-radius: 14px; }
+  .se-ffh__grid { grid-template-columns: 1fr; gap: 30px; }
+  .se-ffh__photos { height: 250px; gap: 8px; }
+  .se-ffh__btn { padding: 17px 34px; }
+}
+/* Every homepage title is one size (matches the bridge headline). */
+@media (max-width: 640px) { .se-ffh h2 { font-size: 1.75rem; } }
+</style>
+<section class="se-ffh" aria-label="Family Ice Fish and Feast Winter Getaway">
+  <div class="se-ffh__card">
+    <div class="se-ffh__snow" aria-hidden="true"><i style="left:45.4%;--s:4px;--o:.8;--d:-10px;animation-duration:13.5s;animation-delay:-15.4s"></i><i style="left:19.7%;--s:4px;--o:.8;--d:-18px;animation-duration:15.3s;animation-delay:-14.3s"></i><i style="left:44.9%;--s:2px;--o:.35;--d:-18px;animation-duration:14.4s;animation-delay:-16.0s"></i><i style="left:59.2%;--s:3px;--o:.8;--d:-10px;animation-duration:15.5s;animation-delay:-11.1s"></i><i style="left:61.8%;--s:4px;--o:.35;--d:-10px;animation-duration:9.6s;animation-delay:-3.4s"></i><i style="left:59.6%;--s:3px;--o:.65;--d:22px;animation-duration:13.4s;animation-delay:-15.2s"></i><i style="left:24.4%;--s:3px;--o:.8;--d:8px;animation-duration:9.0s;animation-delay:-1.5s"></i><i style="left:41.1%;--s:4px;--o:.35;--d:-10px;animation-duration:16.1s;animation-delay:-5.7s"></i><i style="left:51.2%;--s:2px;--o:.35;--d:-18px;animation-duration:14.6s;animation-delay:-1.9s"></i><i style="left:83.3%;--s:3px;--o:.35;--d:-18px;animation-duration:18.6s;animation-delay:-15.3s"></i><i style="left:22.5%;--s:2px;--o:.8;--d:14px;animation-duration:12.8s;animation-delay:-12.8s"></i><i style="left:9.0%;--s:2px;--o:.65;--d:-18px;animation-duration:12.4s;animation-delay:-5.6s"></i><i style="left:94.6%;--s:2px;--o:.5;--d:-18px;animation-duration:11.5s;animation-delay:-1.8s"></i><i style="left:46.6%;--s:3px;--o:.5;--d:22px;animation-duration:15.8s;animation-delay:-3.4s"></i><i style="left:20.3%;--s:2px;--o:.8;--d:14px;animation-duration:15.4s;animation-delay:-2.1s"></i><i style="left:97.0%;--s:2px;--o:.65;--d:22px;animation-duration:17.6s;animation-delay:-17.5s"></i><i style="left:31.2%;--s:2px;--o:.5;--d:22px;animation-duration:10.9s;animation-delay:-17.9s"></i><i style="left:63.6%;--s:2px;--o:.35;--d:8px;animation-duration:18.9s;animation-delay:-3.8s"></i><i style="left:2.9%;--s:4px;--o:.65;--d:-18px;animation-duration:17.3s;animation-delay:-7.0s"></i><i style="left:10.7%;--s:4px;--o:.5;--d:22px;animation-duration:9.2s;animation-delay:-6.6s"></i><i style="left:45.5%;--s:4px;--o:.8;--d:14px;animation-duration:17.3s;animation-delay:-2.4s"></i><i style="left:19.6%;--s:2px;--o:.65;--d:-10px;animation-duration:18.1s;animation-delay:-14.7s"></i><i style="left:71.6%;--s:2px;--o:.5;--d:14px;animation-duration:15.9s;animation-delay:-7.0s"></i><i style="left:59.9%;--s:3px;--o:.35;--d:8px;animation-duration:10.0s;animation-delay:-0.7s"></i></div>
+    <div class="se-ffh__grid">
+      <div class="se-ffh__copy">
+        <p class="se-ffh__pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg>Winter Getaway</p>
+        <h2>Family Ice Fish <i>&amp;</i> Feast</h2>
+        <p class="se-ffh__sum">Turnkey ice fishing, a private chef 5-course dinner, grocery stocking, and lodging for 16+ guests at Nick Lake Lodge.</p>
+        <div class="se-ffh__offer"><b>Book 3 nights, 4th night free</b><span>$1,124 a night <s>$1,512 value</s></span><small>$4,495 for 4 nights</small></div>
+        <div class="se-ffh__cta"><a class="se-ffh__btn" href="/fish-and-feast">See the Offer</a></div>
+        <p class="se-ffh__meta"><span><span data-ff-weekends-left>10</span> of 11 weekends left</span></p>
+      </div>
+      <div class="se-ffh__photos">
+        <div><img src="/images/lodge/thumb/firepit-night.jpg" alt="Fire pit and string lights in front of Nick Lake Lodge at night" loading="lazy"></div>
+        <div><img src="/images/fish-and-feast/ice-tent-wide.jpg" alt="Inside the heated ice fishing tent, with the door open to the snow" loading="lazy"></div>
+        <div><img src="/images/fish-and-feast/chef-dinner.jpg" alt="Braised short rib plated by The Wild Garnish" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>

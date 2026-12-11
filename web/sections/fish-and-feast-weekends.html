@@ -1,0 +1,2198 @@
+<style>
+/* ============================================================
+   FAMILY FISH & FEAST WINTER GETAWAY landing page. Scope: .ff
+   Deep Forest #1E271D, Olive #344432, Cream #F3EFE6, Gold #B59A5C,
+   Earth #3A2E24 (body text on cream), Rust #A35D3C, Slate #6F8FA3.
+   Gold text only on dark backgrounds. No pills or badge labels,
+   with one exception Adam asked for: the snowflake label in the hero.
+   Light sections are white or cream; green is always the dark greens.
+   ============================================================ */
+.ff, .ff *, .ff *::before, .ff *::after { box-sizing: border-box; }
+.ff { font-family: var(--font-body), Inter, sans-serif; font-weight: 300; color: #3A2E24; line-height: 1.6; background: #fff; }
+.ff h1, .ff h2, .ff h3 { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+/* The site's global stylesheet paints every <p> Deep Forest, gives it a
+   bottom margin, and turns every link gold on hover. Inside .ff a paragraph
+   takes its section's colour instead. :where() keeps this reset at the
+   lowest specificity so any class below can still set its own margin and
+   colour. */
+:where(.ff) p { margin: 0; color: inherit; line-height: inherit; }
+.ff [hidden] { display: none !important; }
+.ff a.ff-btn--gold, .ff a.ff-btn--gold:hover { color: #1E271D; }
+.ff-sec--forest, .ff-sec--forest p, .ff-sec--olive, .ff-sec--olive p { color: #F3EFE6; }
+:where(.ff) ul, :where(.ff) ol { margin: 0; padding: 0; list-style: none; }
+.ff img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ff .ff-lb img { width: auto; height: auto; object-fit: contain; }
+.ff-wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.ff-sec { padding: 72px 0; }
+.ff-sec--forest { background: #1E271D; color: #F3EFE6; }
+.ff-sec--olive { background: #344432; color: #F3EFE6; }
+/* Cream band between the white sections */
+.ff-sec--white { background: #F3EFE6; }
+.ff h2 { font-size: clamp(28px, 3.4vw, 42px); color: #1E271D; }
+.ff-sec--forest h2, .ff-sec--olive h2 { color: #F3EFE6; }
+.ff-lede { font-size: 17px; max-width: 680px; margin-top: 14px; }
+.ff-center { text-align: center; }
+.ff-center .ff-lede { margin-left: auto; margin-right: auto; }
+
+.ff-btn { display: inline-block; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; text-align: center; padding: 15px 28px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.ff-btn--gold { background: #B59A5C; border-color: #B59A5C; color: #1E271D; }
+.ff-btn--gold:hover { background: #C9AC68; border-color: #C9AC68; }
+.ff-btn--outline { background: transparent; border-color: rgba(243,239,230,.55); color: #F3EFE6; }
+.ff-btn--outline:hover { background: #F3EFE6; color: #1E271D; border-color: #F3EFE6; }
+.ff-btn--lg { font-size: 13px; padding: 18px 34px; }
+.ff-btn[disabled] { opacity: .6; cursor: default; }
+.ff a.ff-link, .ff a.ff-link:hover { color: #1E271D; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 1. HERO: forest with falling snow. Full width on desktop; on phones it is a rounded card inset on cream. */
+.ff-hero { padding: 20px 20px 28px; background: #F3EFE6; }
+.ff-hero-card { position: relative; overflow: hidden; background: #1E271D; color: #F3EFE6; border-radius: 16px; padding: 44px; display: flex; align-items: center; }
+.ff-hero-grid { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: .88fr 1.12fr; gap: 48px; align-items: center; }
+.ff-hero-copy { text-align: center; }
+.ff-snow { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ff-snow i { position: absolute; top: 0; bottom: 0; width: 0; animation: ff-fall linear infinite; }
+.ff-snow i::before { content: ""; position: absolute; top: 0; left: 0; width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%; background: #F3EFE6; opacity: var(--o, .5); }
+@keyframes ff-fall { from { transform: translate3d(0, -4%, 0); } to { transform: translate3d(var(--d, 12px), 104%, 0); } }
+.ff .ff-pill { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; padding: 7px 18px; border: 1px solid rgba(243,239,230,.3); border-radius: 999px; background: rgba(243,239,230,.07); font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #F3EFE6; line-height: 1.2; }
+.ff-pill svg { width: 13px; height: 13px; flex: none; }
+.ff h1 { font-size: clamp(34px, 3.7vw, 52px); color: #F3EFE6; }
+.ff h1 i { font-style: normal; color: #B59A5C; }
+.ff-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ff .ff-hero-sum { font-size: 17px; color: rgba(243,239,230,.92); margin: 16px auto 0; max-width: 430px; }
+.ff-offer { display: inline-block; margin-top: 24px; padding: 14px 24px; border: 1px solid rgba(181,154,92,.6); border-radius: 8px; }
+.ff-offer b { display: block; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #B59A5C; }
+.ff-offer span { display: block; margin-top: 6px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 22px; color: #F3EFE6; }
+.ff-offer s { margin-left: 8px; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 15px; color: rgba(243,239,230,.7); text-decoration-color: rgba(243,239,230,.6); }
+.ff-offer small { display: block; margin-top: 3px; font-size: 14px; color: rgba(243,239,230,.88); }
+.ff-hero-cta { margin-top: 24px; }
+/* The gold button with a slow shine passing over it */
+.ff .ff-btn--shine, .ff a.ff-btn--shine:hover { color: #1E271D; }
+.ff-btn--shine { border: 0; border-radius: 999px; padding: 18px 44px; font-size: 13px; letter-spacing: 0.2em; background: linear-gradient(100deg, #A88C4C 0%, #B59A5C 38%, #EBDCB0 50%, #B59A5C 62%, #A88C4C 100%); background-size: 240% 100%; animation: ff-shine 3.6s ease-in-out infinite; }
+@keyframes ff-shine { 0%, 15% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+.ff .ff-hero-meta { margin-top: 14px; font-size: 13px; color: rgba(243,239,230,.8); }
+@media (prefers-reduced-motion: reduce) { .ff-snow, .ff-glow { display: none; } .ff-btn--shine { animation: none; } }
+/* Summer landing page (2026-12-05): the same bones on a cream card, with
+   slow gold light drifting up instead of snow. */
+.ff-ct-row[hidden] { display: none; }
+.ff-glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ff-glow i { position: absolute; width: var(--s, 10px); height: var(--s, 10px); border-radius: 50%; background: radial-gradient(circle, rgba(201,160,70,.85) 0%, rgba(201,160,70,.35) 45%, rgba(201,160,70,0) 70%); opacity: 0; animation: ff-drift var(--t, 12s) ease-in-out infinite; }
+@keyframes ff-drift { 0% { transform: translate3d(0, 20px, 0); opacity: 0; } 25% { opacity: .9; } 60% { opacity: .5; } 100% { transform: translate3d(18px, -70px, 0); opacity: 0; } }
+/* 2026-12-06: the summer card. Same layout as the winter one, on cream, with
+   a small sun in the corner whose rays turn slowly. */
+.ff .ff-hero.ff-hero--cream { background: #F3EFE6; }
+.ff .ff-hero-card.ff-hero-card--cream { background: linear-gradient(180deg, #FBF7EC 0%, #F3EFE6 100%); color: #1E271D; }
+/* The sun sits just above the Summer Getaway pill. */
+.ff-hero-card--cream .ff-hero-copy { position: relative; }
+.ff-sun { width: 68px; height: 68px; margin: 0 auto 12px; pointer-events: none; }
+.ff-sun svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ff-sun-rays { transform-origin: 0 0; animation: ff-sun-turn 70s linear infinite; }
+@keyframes ff-sun-turn { to { transform: rotate(360deg); } }
+.ff .ff-hero-card--cream h1 { color: #1E271D; }
+.ff .ff-hero-card--cream .ff-pill { color: #55768C; border-color: #6F8FA3; background: transparent; }
+.ff .ff-hero-card--cream .ff-pill svg { color: #B59A5C; stroke-width: 2.2; }
+.ff .ff-hero-card--cream h1, .ff .ff-hero-card--cream .ff-sub { position: relative; z-index: 1; }
+.ff .ff-hero-card--cream .ff-sub { color: #9B1B1E; font-weight: 600; }
+.ff-hero-card--cream .ff-ct-row { border-bottom-color: rgba(30,39,29,.14); }
+.ff-hero-card--cream .ff-ct-head > span + span, .ff-hero-card--cream .ff-ct-head > span:last-child { color: #344432; }
+.ff-hero-card--cream .ff-ct small, .ff-hero-card--cream .ff-ct .ff-ct-list, .ff-hero-card--cream .ff-ct .ff-ct-add { color: #3A2E24; }
+.ff-hero-card--cream .ff-ct-more { color: #7A6430; }
+.ff-hero-card--cream .ff-ck { stroke: #A88C4C; }
+.ff-hero-card--cream .ff-ct-price b, .ff-hero-card--cream .ff-ct-price > span:last-child b, .ff-hero-card--cream .ff-ct-price > span:nth-child(2) b { color: #1E271D; }
+.ff .ff-hero-card--cream .ff-ct-soon, .ff .ff-hero-card--cream .ff-stack-notes p { color: #3A2E24; }
+.ff-hero-card--cream .ff-ct-item summary img { border-color: rgba(30,39,29,.18); }
+@media (max-width: 760px) { .ff-sun { width: 56px; height: 56px; margin-bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ff-sun-rays { animation: none; } }
+/* Four included items, two by two, under their own title */
+.ff h2.ff-inc-h { font-size: 22px; color: #F3EFE6; margin: 0 0 16px; }
+.ff-inc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ff-inc-item { background: #2A3528; border: 1px solid rgba(181,154,92,.4); border-radius: 10px; overflow: hidden; }
+.ff-inc-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.ff-inc-photo > *, .ff-who-photo > * { position: absolute; inset: 0; }
+/* Two photos in one box, cut corner to corner: the lodge top left, the Coach House bottom right */
+.ff-inc-photo--split > img + img { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.ff-inc-photo--split::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1.5px), #F3EFE6 calc(50% - 1.5px), #F3EFE6 calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.ff .ff-inc-title { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 16px; line-height: 1.25; color: #F3EFE6; padding: 12px 14px 0; }
+.ff .ff-inc-text { font-size: 14px; line-height: 1.4; color: rgba(243,239,230,.86); padding: 4px 14px 14px; }
+/* Desktop: the hero fills the screen under the 72px header */
+@media (min-width: 861px) {
+  .ff-hero { padding: 0; background: #1E271D; }
+  .ff-hero-card { min-height: calc(100vh - 72px); border-radius: 0; padding: 48px 44px; }
+}
+
+/* 2. REVIEWS (Elfsight, same widget as the homepage) */
+.ff-revs { padding: 72px 0 56px; background: #F3EFE6; }
+/* Same look as the homepage "Guest Reviews" title */
+.ff h2.ff-revs-title { font-size: 42px; line-height: 1.2; color: #1E271D; margin: 0 0 2rem; }
+@media (min-width: 1024px) { .ff h2.ff-revs-title { font-size: clamp(36px, 3.4vw, 48px); } }
+@media (max-width: 767px) { .ff h2.ff-revs-title { font-size: 34px; } }
+
+/* LODGE GALLERY */
+.ff-look-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.ff-look .ff-lede { margin-top: 10px; }
+
+/* Photo grid: one big photo and four small on desktop, a swipe strip on
+   phones. Every tile opens the full-screen viewer. */
+.ff-gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ff-tile { position: relative; display: block; padding: 0; border: 0; margin: 0; background: #1E271D; cursor: zoom-in; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; }
+.ff-tile:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.ff-tile:nth-child(n+6) { display: none; }
+.ff .ff-tile img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.ff-tile:hover img { transform: scale(1.03); }
+.ff-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(30,39,29,.6); color: #F3EFE6; font-style: normal; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 17px; }
+.ff-lb { position: fixed; inset: 0; z-index: 1300; background: rgba(14,19,13,.94); display: none; align-items: center; justify-content: center; }
+.ff-lb.is-open { display: flex; }
+.ff-lb img { max-width: 92vw; max-height: 84vh; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.ff-lb button { position: absolute; background: rgba(243,239,230,.12); border: 0; color: #F3EFE6; cursor: pointer; font-size: 28px; line-height: 1; width: 48px; height: 48px; border-radius: 50%; }
+.ff-lb button:hover { background: rgba(243,239,230,.25); }
+.ff-lb-close { top: 16px; right: 16px; }
+.ff-lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.ff-lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.ff-lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(243,239,230,.8); font-size: 14px; }
+@media (max-width: 760px) {
+  .ff-gal { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .ff-gal::-webkit-scrollbar { display: none; }
+  .ff-tile, .ff-tile:first-child, .ff-tile:nth-child(n+6) { display: block; flex: 0 0 84%; aspect-ratio: 4 / 3; scroll-snap-align: center; }
+  .ff-more { display: none; }
+  .ff-lb-prev, .ff-lb-next { top: auto; bottom: 12px; transform: none; }
+}
+
+/* 3. THE MATH */
+.ff-ct { max-width: 900px; margin: 36px auto 0; }
+.ff-ct-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px 200px; gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(243,239,230,.16); font-size: 16px; }
+.ff-ct-row > span + span { text-align: right; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+.ff-ct-head { padding: 0 0 10px; align-items: end; }
+.ff-ct-head > span + span { font-size: 17px; color: #B59A5C; line-height: 1.25; }
+.ff-ct i { font-style: normal; }
+.ff-ct-m { display: none; }
+.ff-ct-head > span:last-child { color: #B59A5C; }
+.ff-ct small { display: block; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 13px; color: rgba(243,239,230,.85); margin-top: 3px; }
+.ff-ct-total { border-bottom: none; padding-top: 22px; font-size: 17px; align-items: start; }
+.ff-ct-total small s { text-decoration-thickness: 1px; }
+.ff-ct-total > span + span { font-size: 22px; color: #F3EFE6; }
+.ff-ct-row > span + span { font-size: 15px; }
+.ff-ct-total > span + span, .ff-ct-price > span + span { font-size: 22px; }
+.ff-ct s { text-decoration-color: rgba(181,154,92,.6); text-decoration-thickness: 1.5px; }
+/* Your price sits in a thin gold box. The side padding is cancelled by the
+   same negative margin, so its columns stay in line with the rows above. */
+.ff-ct-row.ff-ct-price { border: 1px solid #B59A5C; border-radius: 8px; padding: 16px 18px; margin: 14px -18px 0; align-items: center; }
+.ff-ct-price > span:first-child { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 20px; }
+.ff-ct-price b { font-weight: 500; font-size: 30px; line-height: 1.1; color: #F3EFE6; }
+.ff-ct .ff-ct-price small.ff-from { margin: 0 0 2px; }
+.ff-ct-cta { border-bottom: none; padding-top: 14px; }
+.ff-ct-cta .ff-btn { width: 100%; padding: 14px 10px; white-space: nowrap; }
+.ff-stack-notes { max-width: 900px; margin: 26px auto 0; display: grid; gap: 6px; }
+.ff .ff-stack-notes p { font-size: 15px; color: rgba(243,239,230,.88); }
+.ff .ff-stack-notes .ff-stack-cmp { font-weight: 400; color: #F3EFE6; padding-left: 12px; border-left: 2px solid #B59A5C; margin-bottom: 6px; }
+.ff-ai { padding: 34px 0; }
+.ff-ai-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.ff-ai h3 { font-size: 22px; color: #F3EFE6; }
+.ff .ff-ai p { font-size: 16px; margin-top: 8px; max-width: 760px; color: rgba(243,239,230,.88); }
+.ff-ai .ff-btn { flex: none; }
+
+/* 4. WHO'S BEHIND IT */
+.ff-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 40px auto 0; max-width: 1000px; }
+.ff-who { background: #1E271D; color: #F3EFE6; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.ff-who-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.ff-who-body { padding: 26px 28px 30px; display: flex; flex-direction: column; flex: 1; }
+.ff-who h3 { font-size: 23px; color: #F3EFE6; }
+.ff-who p { font-size: 16px; margin-top: 12px; color: #F3EFE6; }
+.ff .ff-who a, .ff .ff-who a:hover { color: #B59A5C; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+.ff .ff-who-note { font-size: 13px; color: #707D6C; }
+.ff-who .ff-who-link { margin-top: auto; padding-top: 18px; }
+.ff-promise { margin: 28px auto 0; max-width: 1000px; border: 2px solid #B59A5C; border-radius: 10px; padding: 34px 36px; background: #344432; text-align: center; }
+.ff-promise h3 { font-size: 23px; color: #F3EFE6; }
+.ff .ff-promise p { font-size: 17px; margin: 10px auto 0; max-width: 680px; color: #F3EFE6; }
+
+/* 5. WEEKENDS: one row per weekend. Holiday rows carry a brand colour. */
+.ff-wk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+.ff-wk-left { font-size: 19px; }
+.ff-wk-left b { color: #A35D3C; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 600; font-size: 34px; line-height: 1; margin-right: 2px; }
+.ff-wk-list { margin-top: 32px; display: grid; gap: 12px; }
+.ff-wk { --tone: #707D6C; --tint: #ffffff; --ink: #5C6A58; display: grid; grid-template-columns: minmax(0, 1fr) 336px 150px 140px; gap: 20px; align-items: center; padding: 18px 24px 18px 22px; background: var(--tint); border: 1px solid #E4DDCF; border-left: 8px solid var(--tone); border-radius: 10px; }
+.ff-wk--gold  { --tone: #B59A5C; --tint: #FBF5E6; --ink: #7A6430; --hot: #1E271D; }
+/* Themed weekends (2026-12-04, second pass). No round stickers: each themed
+   row has background artwork instead. Every other open weekend stays plain. */
+.ff-wk { position: relative; }
+.ff-wk > *:not(.ff-wk-art):not(.ff-wk-heart) { position: relative; z-index: 1; }
+.ff-wk-art { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 9px; pointer-events: none; }
+.ff-wk-art svg { position: absolute; }
+/* MLK: a red, white and blue stripe down the left edge, and a small flag by the title. */
+.ff-wk--mlk  { --tone: #2B4A7A; --tint: #F5F7FB; --ink: #2B4A7A; border-left-color: transparent; }
+.ff-wk--mlk::before { content: ""; position: absolute; z-index: 2; left: -8px; top: -1px; bottom: -1px; width: 8px; border-radius: 10px 0 0 10px; background: linear-gradient(#B3272B 0 33.4%, #ffffff 33.4% 66.6%, #2B4A7A 66.6%); }
+.ff-flag { display: inline-block; width: 30px; height: 20px; margin-left: 9px; vertical-align: -4px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(30,39,29,.18); }
+/* Super Bowl and Valentine's: light pink, a heart on the corner, a football behind the text. */
+.ff-wk--game { --tone: #D9628A; --tint: #FDECF2; --ink: #B5446E; }
+.ff-wk-heart { position: absolute; z-index: 2; top: -15px; left: -17px; width: 40px; height: 40px; fill: #E8638C; transform: rotate(-16deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+.ff-art-ball { width: 170px; left: 250px; top: 50%; opacity: .3; transform: translateY(-50%) rotate(-14deg); }
+/* Winter break: icy blue with big white snowflakes. */
+.ff-wk--snow { --tone: #5E8FB0; --tint: #DCEBF4; --ink: #33607E; }
+.ff-art-flake { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; opacity: .95; }
+.ff-art-flake.f1 { width: 130px; left: 250px; top: -22px; }
+.ff-art-flake.f2 { width: 74px; left: 170px; bottom: -22px; }
+.ff-art-flake.f3 { display: none; }
+.ff-art-flake.f4 { width: 150px; right: 250px; top: -40px; opacity: .75; }
+.ff-art-flake.f5 { width: 84px; right: 30px; bottom: -26px; }
+/* Birkie: crossed skis and a pole behind the text. */
+.ff-wk--birk { --tone: #A35D3C; --tint: #F9ECE5; --ink: #8A4A2C; }
+/* Summer themed weeks (2026-12-05): same idea, background artwork and no stickers. */
+.ff-wk--mem, .ff-wk--july { --tone: #2B4A7A; --tint: #F5F7FB; --ink: #2B4A7A; border-left-color: transparent; }
+.ff-wk--mem::before, .ff-wk--july::before { content: ""; position: absolute; z-index: 2; left: -8px; top: -1px; bottom: -1px; width: 8px; border-radius: 10px 0 0 10px; background: linear-gradient(#B3272B 0 33.4%, #ffffff 33.4% 66.6%, #2B4A7A 66.6%); }
+.ff-wk--opener { --tone: #6F8FA3; --tint: #EDF3F6; --ink: #46677B; }
+.ff-wk--mom { --tone: #D9628A; --tint: #FDECF2; --ink: #B5446E; }
+.ff-wk--dad { --tone: #344432; --tint: #EEF1EA; --ink: #344432; }
+.ff-wk--gill { --tone: #4E8F86; --tint: #E6F2EF; --ink: #2F6B63; }
+.ff-wk--labor { --tone: #A35D3C; --tint: #F9ECE5; --ink: #8A4A2C; }
+.ff-art-bobber { width: 58px; left: 300px; top: -4px; opacity: .55; }
+.ff-art-tulips { width: 130px; left: 270px; bottom: -8px; opacity: .4; }
+.ff-art-hooked { width: 128px; left: 262px; top: -2px; opacity: .3; }
+.ff-art-gill { width: 122px; left: 272px; top: 50%; opacity: .32; transform: translateY(-50%) rotate(-6deg); }
+.ff-art-fire { width: 84px; left: 300px; bottom: -6px; opacity: .4; }
+.ff-art-burst { opacity: .4; }
+.ff-art-burst.b1 { width: 96px; left: 250px; top: -16px; }
+.ff-art-burst.b2 { width: 64px; left: 350px; bottom: -10px; }
+.ff-art-burst.b3 { width: 54px; left: 196px; bottom: -14px; }
+@media (max-width: 760px) {
+  .ff-art-bobber { left: auto; right: 14px; top: auto; bottom: 58px; width: 30px; opacity: .4; }
+  .ff-art-tulips { left: auto; right: 0; bottom: auto; top: 54px; width: 104px; }
+  .ff-art-hooked { left: auto; right: -10px; top: 40px; width: 130px; }
+  .ff-art-gill { left: auto; right: -6px; top: 96px; width: 124px; transform: rotate(-6deg); }
+  .ff-art-fire { left: auto; right: 8px; bottom: auto; top: 50px; width: 64px; }
+  .ff-art-burst.b1 { left: auto; right: 70px; top: 34px; width: 80px; }
+  .ff-art-burst.b2 { left: auto; right: 4px; bottom: auto; top: 96px; width: 56px; }
+  .ff-art-burst.b3 { left: auto; right: 150px; bottom: auto; top: 108px; width: 44px; }
+}
+.ff-wk--mem .ff-wk-label, .ff-wk--july .ff-wk-label, .ff-wk--opener .ff-wk-label, .ff-wk--mom .ff-wk-label, .ff-wk--dad .ff-wk-label, .ff-wk--gill .ff-wk-label, .ff-wk--labor .ff-wk-label { font-size: 16px; }
+.ff-pkg-opts--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .ff-pkg-opts--3 { grid-template-columns: 1fr; } }
+.ff .ff-extra[hidden], .ff .ff-pkg-opt[hidden], .ff-pkg-opts[hidden] { display: none; }
+.ff-wk-price small.ff-fr { display: block; font-weight: 400; color: #5C6A58; }
+.ff-art-skis { width: 150px; left: 280px; top: 50%; color: #A35D3C; opacity: .3; transform: translateY(-50%) rotate(6deg); }
+@media (max-width: 760px) {
+  .ff-art-ball { width: 150px; left: auto; right: -18px; top: 96px; transform: rotate(-14deg); }
+  .ff-art-skis { width: 120px; left: auto; right: 4px; top: -6px; transform: rotate(6deg); }
+  .ff-art-flake.f1 { width: 96px; left: auto; right: 96px; top: 40px; }
+  .ff-art-flake.f2 { width: 60px; left: 10px; bottom: 70px; }
+  .ff-art-flake.f3 { display: none; }
+  .ff-art-flake.f4 { width: 110px; right: -24px; top: 70px; }
+  .ff-art-flake.f5 { width: 70px; right: 20px; bottom: 60px; }
+  .ff-wk-heart { top: -13px; left: -13px; width: 34px; height: 34px; }
+}
+.ff-wk-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ff-wk-label { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 14px; color: var(--ink); }
+.ff-wk--gold .ff-wk-label, .ff-wk--mlk .ff-wk-label, .ff-wk--game .ff-wk-label, .ff-wk--snow .ff-wk-label, .ff-wk--birk .ff-wk-label { font-size: 16px; }
+.ff-wk-dates { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 21px; white-space: nowrap; color: #1E271D; line-height: 1.2; }
+.ff-wk-events { font-size: 14px; line-height: 1.5; color: #3A2E24; }
+.ff-d-short { display: none; }
+@media (max-width: 760px) { .ff-d-long { display: none; } .ff-d-short { display: inline; } .ff-wk-dates { white-space: nowrap; } .ff-wk-money { align-self: start; } .ff-wk-events { display: block; white-space: nowrap; font-size: 13.5px; } }
+.ff-wk-info { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+.ff-cal { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+.ff-day { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 62px; padding: 6px 0 5px; border-radius: 6px; background: #fff; border: 1px solid #DCD4C3; line-height: 1.15; }
+.ff-day i { font-style: normal; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6A58; }
+.ff-day b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 17px; color: #1E271D; }
+.ff-day em { font-style: normal; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 10px; min-height: 12px; color: var(--ink); }
+/* The holiday or event day: a thick outline, never filled, so it can't be
+   mistaken for a picked date */
+.ff .ff-day.is-hot { border: 3px solid var(--tone); }
+.ff button.ff-day { font: inherit; margin: 0; cursor: pointer; -webkit-appearance: none; appearance: none; border-color: var(--tone); transition: background .14s ease, border-color .14s ease; }
+.ff button.ff-day:hover { box-shadow: 0 0 0 1px var(--tone); }
+.ff .ff-day.is-pick { background: #1E271D; border-color: #1E271D; box-shadow: none; }
+.ff-day.is-pick i, .ff-day.is-pick b, .ff-day.is-pick em { color: #F3EFE6; }
+.ff-day.is-stay { box-shadow: inset 0 -4px 0 var(--tone); }
+.ff button.ff-day.is-off, .ff button.ff-day.is-taken { cursor: default; box-shadow: none; }
+.ff-day.is-off { opacity: .35; }
+.ff-wk.is-booked button.ff-day { cursor: default; }
+.ff-day.is-taken { opacity: .35; }
+.ff-day.is-taken b { text-decoration: line-through; }
+.ff-wk-money { text-align: right; display: flex; flex-direction: column; }
+.ff-wk-price { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 24px; color: #1E271D; line-height: 1.15; }
+.ff-wk-price small { font-size: 13px; font-weight: 500; }
+.ff-wk-per { font-size: 13px; color: #5C6A58; }
+.ff-wk-act { display: flex; justify-content: flex-end; }
+.ff-wk-btn { width: 100%; padding: 12px 10px; }
+.ff-wk.is-booked { --tone: #CFC7B8; --tint: #FAF8F3; }
+.ff-wk.is-booked .ff-wk-main, .ff-wk.is-booked .ff-wk-info, .ff-wk.is-booked .ff-wk-money { opacity: .5; }
+.ff-wk-booked { display: block; width: 100%; text-align: center; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; color: #A35D3C; }
+.ff-wk.is-booked .ff-wk-arrive { color: #A35D3C; font-weight: 400; }
+.ff-wk-arrive.is-nudge { color: #A35D3C; font-weight: 400; }
+.ff-help { margin-top: 36px; font-size: 15px; text-align: center; }
+.ff-help a, .ff-help a:hover { color: #1E271D; font-weight: 400; text-decoration: underline; }
+.ff .ff-help--lodging { margin-top: 10px; }
+
+/* 6. QUESTIONS, then the email capture and the lodging-only link */
+.ff-faq { max-width: 820px; margin: 32px auto 0; }
+.ff-faq details { border-bottom: 1px solid #D5DED0; }
+.ff-faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 17px; color: #1E271D; }
+.ff-faq summary::-webkit-details-marker { display: none; }
+.ff-faq summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font-size: 24px; font-weight: 300; color: #707D6C; }
+.ff-faq details[open] summary::after { content: "\2212"; }
+.ff-faq details p { padding: 0 40px 22px 0; font-size: 16px; }
+.ff-faq a, .ff-faq a:hover { color: #1E271D; text-decoration: underline; }
+.ff-capture { max-width: 620px; margin: 0 auto; text-align: center; }
+.ff .ff-msg { color: #F3EFE6; }
+.ff-capture form { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+.ff-capture input[type=email] { flex: 1 1 240px; }
+.ff-capture input[type=text] { flex: 1 1 180px; }
+.ff-capture .ff-consent { flex: 1 1 100%; justify-content: center; color: #F3EFE6; }
+/* Add-ons a guest can ask about on the reserve form. They are not priced or charged here. */
+.ff-addons { border: 1px solid #E4DDCF; border-radius: 8px; padding: 10px 16px 14px; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.ff-addons legend { padding: 0 6px; font-size: 14px; color: #3A2E24; }
+/* The offers opt-in on every form. Never pre-checked. */
+.ff .ff-consent { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 14px; line-height: 1.45; cursor: pointer; text-align: left; }
+.ff-consent input { width: 18px; height: 18px; flex: none; margin: 2px 0 0; accent-color: #B59A5C; }
+.ff-msg { margin-top: 14px; font-size: 15px; min-height: 22px; }
+.ff-lodging { text-align: center; padding: 36px 24px 80px; font-size: 15px; }
+.ff-lodging a, .ff-lodging a:hover { color: #1E271D; font-weight: 400; text-decoration: underline; }
+
+/* Forms */
+.ff input[type=text], .ff input[type=email], .ff input[type=tel], .ff input[type=date], .ff select, .ff textarea {
+  width: 100%; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 16px; color: #1E271D; background: #fff; border: 1px solid #CFC7B8; border-radius: 4px; padding: 13px 14px; }
+.ff textarea { min-height: 84px; resize: vertical; }
+.ff label { display: block; font-size: 13px; margin-bottom: 5px; color: #3A2E24; }
+.ff-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* MODALS */
+.ff-modal { position: fixed; inset: 0; z-index: 1200; background: rgba(14,19,13,.72); display: none; align-items: flex-start; justify-content: center; padding: 28px 16px; overflow-y: auto; }
+.ff-modal.is-open { display: flex; }
+.ff-modal-box { background: #fff; color: #3A2E24; border-radius: 12px; width: 100%; max-width: 620px; padding: 34px; position: relative; margin: auto; }
+.ff-modal-box h3 { font-size: 26px; color: #1E271D; }
+.ff .ff-modal-kicker { font-size: 14px; color: #5C6A58; margin-bottom: 6px; }
+.ff-modal-close { position: absolute; right: 14px; top: 12px; background: none; border: none; font-size: 30px; line-height: 1; color: #3A2E24; cursor: pointer; padding: 6px 10px; }
+.ff-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.ff-form .ff-full { grid-column: 1 / -1; }
+.ff-stay { background: #F3EFE6; border: 1px solid #E4DDCF; border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.ff-stay span { grid-column: 1 / -1; font-size: 13px; color: #5C6A58; }
+.ff-stay b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 19px; color: #1E271D; }
+.ff-stay small { grid-column: 1; font-size: 14px; color: #3A2E24; }
+.ff-stay-change { grid-column: 2; grid-row: 2 / 4; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; color: #1E271D; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ff-radio { display: grid; gap: 10px; }
+.ff-radio label { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid #CFC7B8; border-radius: 6px; padding: 13px 14px; margin: 0; font-size: 15px; cursor: pointer; }
+.ff-radio small { display: block; font-size: 13px; color: #5C6A58; }
+.ff-total { background: #1E271D; color: #F3EFE6; border-radius: 8px; padding: 16px 18px; }
+.ff-total-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ff-total b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 26px; }
+.ff .ff-total-detail { font-size: 13px; color: rgba(243,239,230,.82); margin-top: 6px; }
+.ff .ff-fine { font-size: 13px; color: #5C6A58; }
+.ff .ff-err { color: #B3272B; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 14.5px; min-height: 20px; }
+.ff .ff-form .is-bad { border-color: #B3272B !important; background: #FDF1F1; box-shadow: 0 0 0 1px #B3272B; }
+.ff .ff-consent.is-bad { background: none; box-shadow: none; color: #B3272B; }
+.ff .ff-consent.is-bad input { outline: 2px solid #B3272B; outline-offset: 1px; }
+.ff-utv-pics { display: flex; flex-wrap: wrap; gap: 10px; }
+.ff-utv-pics { align-items: flex-start; }
+.ff .ff-utv-pics figure { margin: 0; padding: 0; width: 132px; height: auto; display: flex; flex-direction: column; gap: 4px; }
+.ff .ff-utv-pics img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; mix-blend-mode: multiply; }
+.ff .ff-utv-pics figcaption { position: static; margin: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 13px; color: #1E271D; text-align: center; }
+.ff-done { text-align: center; padding: 10px 0 4px; }
+.ff-done p { font-size: 17px; margin-top: 14px; }
+
+/* STICKY BAR (phones) */
+.ff-sticky { display: none; }
+
+@media (max-width: 1000px) {
+  .ff-wk { grid-template-columns: minmax(0, 1fr) 288px 118px 110px; gap: 14px; }
+}
+@media (max-width: 860px) {
+  .ff-hero-grid, .ff-duo { grid-template-columns: 1fr; }
+  .ff-hero-grid { gap: 30px; }
+  .ff h2.ff-inc-h { text-align: center; }
+  .ff-hero-card { padding: 40px 28px; }
+  .ff-duo, .ff-promise { max-width: 560px; }
+  .ff-promise { padding: 26px 22px; }
+  .ff-ai-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width: 760px) {
+  .ff-sec { padding: 52px 0; }
+  .ff-hero { padding: 12px 12px 20px; }
+  .ff-hero-card { padding: 34px 16px 18px; border-radius: 14px; }
+  .ff-btn--shine { padding: 17px 34px; }
+  .ff-wrap { padding: 0 20px; }
+  /* Phones: each included item is a row, photo on the left */
+  .ff-inc { grid-template-columns: 1fr; gap: 10px; }
+  .ff-inc-item { display: grid; grid-template-columns: 36% 1fr; grid-template-rows: auto 1fr; }
+  .ff-inc-photo { grid-row: 1 / 3; aspect-ratio: auto; min-height: 112px; }
+  .ff .ff-inc-title { font-size: 15px; padding: 12px 12px 0; }
+  .ff .ff-inc-text { font-size: 13px; padding: 3px 12px 12px; }
+  .ff-revs { padding: 56px 0 48px; }
+  .ff-ct-row { font-size: 14px; grid-template-columns: minmax(0, 1fr) 90px 90px; gap: 10px; }
+  .ff-ct-head > span + span { font-size: 13px; }
+  .ff-ct-d { display: none; }
+  .ff-ct-m { display: inline; }
+  .ff-ct-row.ff-ct-price { padding: 14px 10px; margin: 12px -10px 0; }
+  .ff-ct-row > span + span { font-size: 13px; }
+  .ff-ct-total > span + span { font-size: 18px; }
+  .ff-ct-price > span:first-child { font-size: 16px; }
+  .ff-ct-price b { font-size: 20px; }
+  .ff-ct small { font-size: 12px; }
+  .ff-ct-cta { grid-template-columns: 1fr 1fr; }
+  .ff-ct-cta > span:first-child { display: none; }
+  .ff-ct-cta > span + span { text-align: center; }
+  .ff-ct-cta .ff-btn { width: 100%; padding: 13px 8px; font-size: 11px; }
+  .ff-who-body { padding: 22px 20px 24px; }
+  .ff-wk { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 16px 16px 16px 14px; }
+  .ff-wk-main { grid-column: 1; grid-row: 1; }
+  .ff-wk-money { grid-column: 2; grid-row: 1; }
+  .ff-wk-info { grid-column: 1 / -1; grid-row: 2; }
+  .ff-wk-act { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+  .ff-wk-dates { font-size: 17px; }
+  .ff-wk-price { font-size: 21px; }
+  .ff-form { grid-template-columns: 1fr; }
+  .ff-modal-box { padding: 26px 20px; }
+  .ff-lodging { padding-bottom: 120px; }
+  .ff-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: #1E271D; color: #F3EFE6; padding: 12px 16px; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 -6px 24px rgba(0,0,0,.35); }
+  .ff-sticky b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 18px; display: block; line-height: 1.1; }
+  .ff-sticky span { font-size: 11px; color: rgba(243,239,230,.8); }
+  .ff-sticky .ff-btn { padding: 12px 16px; font-size: 11px; white-space: nowrap; }
+}
+/* ===== 2026-12-03: cleaner, more visual page ===== */
+/* Hero is one centered column now. */
+.ff-hero-grid { grid-template-columns: 1fr; max-width: 860px; gap: 0; }
+@media (min-width: 861px) { .ff-hero-card { min-height: 0; padding: 72px 44px; } }
+@media (max-width: 760px) { .ff-hero-card { padding: 36px 12px 28px; } }
+/* Small gold caps subtitle, same as the homepage subtitles. */
+.ff .ff-sub { margin: 12px 0 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.5; letter-spacing: 0.16em; text-transform: uppercase; color: #B59A5C; }
+/* Rounded photo card with one gold pill (Explore the lodge). */
+.ff-explore { padding: 56px 20px; background: #F3EFE6; }
+.ff-card { position: relative; overflow: hidden; max-width: 920px; margin: 0 auto; border-radius: 22px; background: #1E271D; box-shadow: 0 14px 40px rgba(30,39,29,0.22); text-align: center; padding: 64px 24px; }
+.ff-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ff-card::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(30,39,29,0.68); }
+.ff-card-in { position: relative; z-index: 2; }
+.ff .ff-card h2 { color: #F3EFE6; }
+/* Small see-through pill: frosted glass with a cream outline. */
+.ff-pillbtn { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(243,239,230,.7); background: rgba(243,239,230,.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 14px; text-decoration: none; transition: background .16s ease; }
+.ff a.ff-pillbtn, .ff a.ff-pillbtn:hover { color: #F3EFE6; }
+.ff-pillbtn:hover { background: rgba(243,239,230,.26); }
+.ff-pillbtn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Package table: photo, name and one short line on the left; a check or "Add-on" in each column. */
+.ff-ct { max-width: 820px; margin-top: 28px; }
+.ff-ct-row { grid-template-columns: minmax(0, 1fr) 150px 150px; padding: 10px 0; }
+.ff-ct-row > span + span { text-align: center; }
+.ff-ct-what { display: flex; align-items: center; gap: 14px; min-width: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+.ff-ct-what img { flex: none; width: 60px; height: 60px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(181,154,92,.4); }
+.ff-ct-what > span { min-width: 0; }
+.ff-ck { display: inline-block; vertical-align: middle; width: 24px; height: 24px; fill: none; stroke: #B59A5C; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ff-ct .ff-ct-add { font-family: var(--font-body), Inter, sans-serif; font-weight: 400; font-size: 13px; color: rgba(243,239,230,.82); }
+.ff-ct-total { padding-top: 16px; }
+/* One button, centered under the table. */
+.ff-ct-row.ff-ct-cta { display: flex; justify-content: center; padding-top: 22px; }
+.ff-ct-cta .ff-btn { width: auto; padding: 18px 44px; }
+/* Every row name stays on one line. */
+.ff-ct-name { display: block; font-weight: 500; white-space: nowrap; }
+.ff-hero .ff-ct { margin-top: 30px; width: 100%; }
+.ff-hero .ff-stack-notes { width: 100%; text-align: center; }
+.ff-stack-notes { max-width: 820px; margin-top: 20px; }
+.ff .ff-stack-notes p { font-size: 14px; }
+/* Team: one card, photo beside the words on wide screens. */
+.ff-duo--one { grid-template-columns: 1fr; max-width: 860px; }
+@media (min-width: 861px) {
+  .ff-duo--one .ff-who { flex-direction: row; }
+  .ff-duo--one .ff-who-photo { flex: 0 0 44%; aspect-ratio: auto; min-height: 340px; }
+  .ff-duo--one .ff-who-body { justify-content: center; }
+  .ff-duo--one .ff-who .ff-who-link { margin-top: 0; }
+}
+/* Reviews, last on the page, spaced like the homepage. */
+.ff-revs { background: #fff; padding: 72px 24px; }
+.ff-revs-in { max-width: 1128px; margin: 0 auto; text-align: center; }
+/* The weekends page (/fish-and-feast/weekends). */
+.ff-wkpage { min-height: 70vh; padding-top: 40px; }
+.ff .ff-back { margin: 0 0 22px; font-size: 15px; }
+/* 2026-12-06: the back link as a small all-caps label with a chevron, no underline. */
+.ff p.ff-back a, .ff p.ff-back a:hover { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #707D6C; transition: color .16s ease; }
+.ff p.ff-back a:hover { color: #1E271D; }
+.ff p.ff-back svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ff h1.ff-wk-h1 { font-size: clamp(28px, 3.4vw, 42px); color: #1E271D; }
+@media (max-width: 760px) {
+  .ff .ff-sub { font-size: 11px; letter-spacing: 0.14em; }
+  .ff-explore { padding: 28px 12px; }
+  .ff-card { padding: 48px 20px; border-radius: 18px; }
+  .ff-ct-row { grid-template-columns: minmax(0, 1fr) 48px 58px; gap: 6px; padding: 9px 0; }
+  .ff-ct-what { gap: 8px; font-size: min(2.7vw, 13.5px); line-height: 1.25; align-items: flex-start; }
+  .ff-ct-what img { width: 40px; height: 40px; border-radius: 6px; }
+  .ff-ct small { font-size: 11.5px; line-height: 1.3; }
+  .ff-ct-head > span + span { font-size: 10px; line-height: 1.2; }
+  .ff-ck { width: 21px; height: 21px; }
+  /* The money rows need wider columns than the check marks do. */
+  .ff-ct-row.ff-ct-total, .ff-ct-row.ff-ct-price { grid-template-columns: minmax(0, 1fr) 86px 86px; gap: 6px; }
+  .ff-ct-total > span + span { font-size: 17px; }
+  .ff-ct-price b { font-size: 19px; }
+  .ff-ct-cta .ff-btn { width: 100%; padding: 17px 10px; }
+  .ff .ff-stack-notes p { font-size: 12.5px; }
+  .ff-ct .ff-ct-add { font-size: 11.5px; }
+  .ff-revs { padding: 48px 20px 96px; }
+  .ff-wkpage { padding-top: 26px; }
+}
+/* Reserve pop-up: the plates question, the itemized price and the All-Inclusive tip. */
+.ff-plates { background: #FBF6E9; border: 1px solid #B59A5C; border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+.ff-plates[hidden], .ff-plates label[hidden] { display: none; }
+.ff .ff-plates-q { margin: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; line-height: 1.4; color: #1E271D; }
+.ff-bill { background: #1E271D; color: #F3EFE6; border-radius: 8px; padding: 16px 18px; }
+.ff-bill-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; font-size: 14px; }
+.ff-bill-row.is-value { font-size: 15px; }
+.ff-bill-row.is-value s { text-decoration-color: rgba(181,154,92,.8); color: rgba(243,239,230,.8); }
+.ff-bill-row.is-inc span:last-child { color: #B59A5C; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ff-bill-row.is-offer { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(243,239,230,.2); font-size: 15px; }
+.ff-bill-row.is-offer span:last-child { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+.ff-bill-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(181,154,92,.7); font-size: 15px; }
+.ff-bill-total b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 28px; line-height: 1.1; }
+.ff .ff-bill-per { margin: 2px 0 0; text-align: right; font-size: 13px; color: rgba(243,239,230,.82); }
+.ff .ff-ai-tip { margin: 0 0 4px 28px; padding: 10px 12px; border-left: 2px solid #B59A5C; background: #FBF6E9; display: grid; gap: 10px; }
+.ff .ff-ai-tip p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3A2E24; }
+.ff .ff-ai-tip[hidden], .ff-addons label[hidden], .ff-pay[hidden], .ff-bill[hidden] { display: none; }
+.ff-pay-plans { display: grid; gap: 8px; }
+.ff-pay-plans:empty { display: none; }
+.ff-bill-row.is-due { margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(243,239,230,.2); font-size: 15px; }
+.ff-bill-row.is-due span:last-child { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+/* Very narrow phones: let a long row name wrap rather than run off the edge. */
+@media (max-width: 359px) { .ff-ct-name { white-space: normal; } }
+
+/* ── 2026-12-03, late round ──────────────────────────────────────────
+   Offer table: "Signature" and "All-Inclusive" columns, every line collapsed to
+   photo + name with a "Details" arrow (tap to open). The photo sits as far
+   in from the left edge as the last column's tick sits in from the right
+   (--inset). Only the two price figures are boxed. */
+.ff .ff-sub { color: #E2625A; font-size: 17px; letter-spacing: 0.12em; }
+.ff-ct { --a: 150px; --b: 150px; --ck: 24px; --img: 72px; --inset: calc((var(--b) - var(--ck)) / 2); }
+.ff-ct-row { grid-template-columns: minmax(0, 1fr) var(--a) var(--b); padding-left: var(--inset); align-items: start; }
+.ff-ct-row.ff-ct-head { align-items: end; }
+.ff-ct-head > span + span { white-space: nowrap; text-align: center; }
+.ff-ct .ff-ct-add { white-space: nowrap; }
+.ff-ct-line > span { height: var(--img); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; }
+.ff-ct-item { min-width: 0; }
+.ff-ct-item summary { display: flex; align-items: center; gap: 14px; min-height: var(--img); cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.ff-ct-item summary::-webkit-details-marker { display: none; }
+.ff-ct-item summary img { flex: none; width: var(--img); height: var(--img); border-radius: 8px; object-fit: cover; border: 1px solid rgba(181,154,92,.4); }
+.ff-ct-txt { min-width: 0; display: grid; gap: 3px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+.ff-ct-more { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-body), Inter, sans-serif; font-weight: 400; font-size: 12.5px; color: #B59A5C; }
+.ff-ct-more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.ff-ct-item[open] .ff-ct-more svg { transform: rotate(180deg); }
+.ff-ct .ff-ct-item > small { margin: 8px 0 4px; padding-left: calc(var(--img) + 14px); font-size: 14px; line-height: 1.45; }
+.ff-ct-row.ff-ct-cta { padding-left: 0; }
+.ff-ct-row.ff-ct-total { align-items: start; }
+.ff-ct-row.ff-ct-price { border: none; border-radius: 0; margin: 4px 0 0; padding: 6px 0 6px var(--inset); align-items: center; }
+.ff-ct-price > span + span { border: 1px solid #B59A5C; border-radius: 8px; padding: 10px 6px; }
+.ff-ct-price > span:last-child b { color: #B59A5C; }
+
+/* Homepage block (headline, badges, reviews) reused here; the headline is an h2 on this page. */
+.ff-proof { background: #fff; }
+.ff h2.se-bridge__headline { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.18; margin: 0 auto 28px; }
+@media (max-width: 640px) { .ff h2.se-bridge__headline { font-size: 1.75rem; } }
+
+/* Explore the lodge: the night photo carries the card, words sit at the bottom. */
+.ff-card--night { aspect-ratio: 1200 / 630; padding: 0 24px 40px; display: flex; align-items: flex-end; justify-content: center; }
+.ff-card--night::before { background: linear-gradient(180deg, rgba(30,39,29,0) 0%, rgba(30,39,29,.12) 45%, rgba(30,39,29,.86) 100%); }
+.ff .ff-card--night h2 { text-shadow: 0 2px 16px rgba(0,0,0,.55); }
+
+/* Not ready to book: the menu request card. */
+.ff-menu { padding: 84px 20px 88px; background: #fff; }
+.ff-menu-card { position: relative; max-width: 920px; margin: 0 auto; background: #1E271D; color: #F3EFE6; border-radius: 32px; padding: 46px 48px 42px 312px; box-shadow: 0 14px 40px rgba(30,39,29,.22); }
+.ff-menu-photo { position: absolute; left: 46px; top: 50%; width: 224px; height: 224px; margin-top: -112px; border-radius: 50%; overflow: hidden; border: 4px solid #B59A5C; box-shadow: 0 12px 30px rgba(0,0,0,.4); transform: rotate(-5deg); }
+.ff-menu .ff-capture { max-width: none; text-align: left; }
+.ff .ff-menu h2 { color: #F3EFE6; font-size: clamp(26px, 3vw, 36px); }
+.ff .ff-menu-sub { margin-top: 10px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #B59A5C; }
+.ff .ff-menu-lede { margin-top: 12px; font-size: 16px; color: rgba(243,239,230,.9); }
+.ff-menu .ff-capture form { justify-content: flex-start; margin-top: 22px; }
+.ff .ff-menu input[type=text], .ff .ff-menu input[type=email] { height: 50px; border-radius: 999px; border: 1px solid rgba(243,239,230,.45); background: rgba(243,239,230,.1); color: #F3EFE6; padding: 0 22px; }
+.ff .ff-menu input::placeholder { color: rgba(243,239,230,.72); }
+.ff .ff-menu input:focus { outline: none; border-color: #B59A5C; background: rgba(243,239,230,.16); }
+.ff-menu .ff-btn { border-radius: 999px; height: 50px; padding: 0 28px; }
+.ff-menu .ff-capture .ff-consent { justify-content: flex-start; }
+.ff-menu .ff-msg { margin-top: 10px; min-height: 0; }
+.ff-menu .ff-msg:empty { display: none; }
+@media (max-width: 860px) {
+  .ff-ct { --a: 110px; --b: 130px; --img: 64px; }
+}
+@media (max-width: 760px) {
+  .ff .ff-sub { font-size: 13px; letter-spacing: 0.1em; }
+  .ff-ct { --a: 36px; --b: 64px; --ck: 21px; --img: 46px; }
+  .ff-hero .ff-ct { width: calc(100% + 16px); margin-left: -8px; margin-right: -8px; }
+  .ff-ct-item summary { gap: 8px; }
+  .ff-ct-item summary img { border-radius: 6px; }
+  .ff-ct-txt { gap: 2px; font-size: min(2.8vw, 13.5px); line-height: 1.2; }
+  .ff-ct-more { font-size: 11px; }
+  .ff-ct-more svg { width: 12px; height: 12px; }
+  .ff-ct .ff-ct-item > small { padding-left: 0; margin-top: 6px; font-size: 12px; }
+  .ff-ct-line > span { font-size: 11.5px; }
+  .ff-ct .ff-ct-add { font-size: 11px; white-space: nowrap; }
+  .ff-ct-head > span + span { font-size: 10px; }
+  .ff-ct-row.ff-ct-total, .ff-ct-row.ff-ct-price { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+  .ff-ct-price > span + span { padding: 8px 2px; }
+  .ff-card--night { aspect-ratio: 4 / 3; padding: 0 16px 26px; }
+  .ff-menu { padding: 96px 12px 120px; }
+  .ff-menu-card { padding: 96px 22px 18px; border-radius: 26px; }
+  .ff-menu-photo { left: 50%; top: -70px; width: 150px; height: 150px; margin: 0 0 0 -75px; }
+  .ff-menu .ff-capture { text-align: center; }
+  .ff-menu .ff-capture form { justify-content: center; }
+  .ff .ff-menu input[type=text], .ff .ff-menu input[type=email], .ff-menu .ff-btn { flex: 1 1 100%; }
+  .ff-menu .ff-capture .ff-consent { justify-content: center; }
+}
+@media (max-width: 380px) {
+  .ff-ct { --a: 34px; --img: 42px; }
+  .ff-ct-txt { font-size: 2.7vw; }
+}
+
+/* ── 2026-12-03, last round ── Winter Getaway label back above the title (Adam's one pill here).
+   Column heads in caps, pulled in from the card's right edge. Signature price is the gold, boxed one. */
+.ff .ff-pill { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; padding: 7px 18px; border: 1px solid rgba(243,239,230,.3); border-radius: 999px; background: rgba(243,239,230,.07); font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #F3EFE6; line-height: 1.2; }
+.ff-pill svg { width: 13px; height: 13px; flex: none; }
+/* 2026-12-06: the season pill in gold and a touch bigger so it stands out. */
+.ff .ff-pill { padding: 9px 22px; border-color: #B59A5C; background: rgba(181,154,92,.12); color: #C9AE6E; font-weight: 600; font-size: 13px; }
+.ff-pill svg { width: 16px; height: 16px; }
+.ff-ct-head > span + span { text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.ff-ct-price > span:last-child { border-color: transparent; }
+.ff-ct-price > span:last-child b { color: #F3EFE6; }
+.ff-ct-price > span:nth-child(2) b { color: #B59A5C; }
+@media (max-width: 760px) {
+  .ff-ct { --a: 54px; --b: 62px; --img: 44px; --pad: 6px; --inset: calc(var(--pad) + (var(--b) - var(--ck)) / 2); }
+  .ff-hero .ff-ct { width: calc(100% + 8px); margin-left: -4px; margin-right: -4px; }
+  .ff-ct-row { gap: 5px; padding-right: var(--pad); }
+  .ff-ct-head > span + span { font-size: 8.5px; letter-spacing: 0.04em; display: flex; justify-content: center; }
+  .ff-ct-item summary { gap: 6px; }
+  .ff-ct-txt { font-size: min(2.75vw, 13.5px); }
+  .ff-ct-row.ff-ct-cta { padding-right: 0; }
+  .ff-ct-cta .ff-btn { width: calc(100% - 36px); }
+}
+@media (max-width: 380px) {
+  .ff-ct { --a: 52px; --img: 40px; }
+  .ff-ct-txt { font-size: 2.5vw; }
+}
+
+/* ── 2026-12-04 ── Offer details are bullet lists. Explore-the-lodge words sit dead centre. */
+.ff-ct .ff-ct-list { margin: 8px 0 6px; padding: 0 0 0 calc(var(--img) + 14px); display: grid; gap: 5px; font-family: var(--font-body), Inter, sans-serif; font-weight: 300; font-size: 14px; line-height: 1.45; color: rgba(243,239,230,.9); }
+.ff-ct .ff-ct-list li { position: relative; padding-left: 14px; }
+.ff-ct .ff-ct-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: #B59A5C; }
+.ff-card--night { align-items: center; padding: 24px; }
+.ff-card--night::before { background: rgba(30,39,29,.5); }
+.ff .ff-ct-soon { margin: 18px 0 4px; text-align: center; font-size: 15px; line-height: 1.5; color: rgba(243,239,230,.9); }
+.ff .ff-draft { margin: 0 0 16px; padding: 8px 12px; border: 1px dashed rgba(243,239,230,.5); border-radius: 6px; font-size: 13px; color: rgba(243,239,230,.9); }
+@media (max-width: 760px) {
+  .ff-ct .ff-ct-list { padding-left: 0; font-size: 12.5px; }
+  .ff-card--night { padding: 16px; }
+}
+
+/* ── 2026-12-04 ── Reserve form: package picker, bigger-group notice, dinner night, add-on cards. */
+.ff select { -webkit-appearance: none; appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E271D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px 16px; }
+.ff-pkg { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+.ff-pkg legend { padding: 0; margin-bottom: 8px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 16px; color: #1E271D; }
+.ff-pkg-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ff .ff-pkg-opt { position: relative; display: block; margin: 0; cursor: pointer; }
+.ff-pkg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.ff-pkg-opt > span { display: grid; gap: 4px; height: 100%; padding: 14px 14px 13px; border: 1.5px solid #CFC7B8; border-radius: 10px; background: #fff; transition: border-color .15s, background .15s, box-shadow .15s; }
+.ff-pkg-opt b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; line-height: 1.25; color: #1E271D; }
+.ff-pkg-opt em { font-style: normal; font-size: 14px; color: #3A2E24; }
+.ff-pkg-opt input:checked + span { border-color: #B59A5C; background: #FBF6E9; box-shadow: 0 0 0 1px #B59A5C; }
+.ff-pkg-opt input:focus-visible + span { outline: 2px solid #1E271D; outline-offset: 2px; }
+.ff .ff-pkg-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: #3A2E24; }
+.ff-pkg .ff-ai-tip { margin: 0; }
+.ff .ff-over { margin: 0; padding: 12px 14px; border: 1px solid #B59A5C; border-radius: 8px; background: #FBF6E9; font-size: 14px; line-height: 1.5; color: #1E271D; }
+.ff .ff-swap { margin: 0; padding: 14px 16px; border: 1px solid #B59A5C; border-radius: 8px; background: #FBF6E9; font-size: 14px; line-height: 1.5; color: #1E271D; }
+.ff .ff-swap p { margin: 0 0 6px; }
+.ff .ff-swap .ff-swap-ttl { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+.ff .ff-swap .ff-swap-btn { margin-top: 8px; padding: 11px 18px; font-size: 11px; }
+.ff .ff-help--top { margin-top: 12px; text-align: left; max-width: 680px; }
+.ff .ff-hint { display: block; margin-top: 6px; font-size: 13px; color: #5C6A58; }
+.ff-extras { gap: 10px; padding-top: 12px; }
+.ff .ff-extra { display: grid; grid-template-columns: 64px minmax(0, 1fr) 22px; gap: 12px; align-items: center; margin: 0; padding: 10px 12px 10px 10px; border: 1.5px solid #E4DDCF; border-radius: 10px; background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
+.ff-extra[hidden], .ff-extra-inc[hidden] { display: none; }
+.ff-extra:has(input:checked) { border-color: #B59A5C; background: #FBF6E9; }
+.ff-extra-pic { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: #F3EFE6; display: flex; align-items: center; justify-content: center; }
+.ff-extra-pic--icon svg { width: 28px; height: 28px; fill: none; stroke: #B59A5C; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ff-extra-txt { display: grid; gap: 2px; min-width: 0; }
+.ff-extra-txt b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; line-height: 1.3; color: #1E271D; }
+.ff-extra-txt small { font-size: 13px; line-height: 1.4; color: #3A2E24; }
+.ff-extra-txt i { font-style: normal; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 13px; color: #8A6F2E; }
+.ff-extra input { width: 20px; height: 20px; margin: 0; accent-color: #B59A5C; }
+.ff .ff-extra-inc { margin: 0; font-size: 13.5px; color: #3A2E24; }
+.ff-extras .ff-ai-tip { margin: 0; }
+.ff .ff-ai-tip p.ff-ai-min { font-weight: 400; color: #9B1B1E; }
+.ff-extra-pic--logo { background: #1E271D; }
+.ff .ff-extra-pic--logo img { width: 58%; height: 58%; object-fit: contain; }
+.ff-bill-wrap { display: grid; gap: 8px; }
+.ff-bill-wrap:has(.ff-bill[hidden]) { display: none; }
+.ff .ff-bill-title { margin: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 16px; color: #1E271D; }
+.ff .ff-utv-q { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; color: #1E271D; }
+/* Reserve pop-up, 2026-12-04 pass: one field per row, every section under the
+   same title style, and gold line icons through the reservation breakdown. */
+.ff-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ff-form[data-ff-form="reserve"] { grid-template-columns: 1fr; gap: 16px; margin-top: 10px; }
+.ff .ff-ttl { margin: 12px 0 0; padding: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #1E271D; }
+.ff legend.ff-ttl { margin: 12px 0 12px; }
+.ff .ff-pkg legend.ff-ttl { margin-top: 4px; }
+.ff-when { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ff-when-day { display: grid; gap: 2px; align-content: start; padding: 14px 14px 12px; background: #F3EFE6; border: 1px solid #E4DDCF; border-radius: 10px; }
+.ff-when-day span { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6A58; }
+.ff-when-day b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.25; color: #1E271D; }
+.ff-when-day small { font-size: 14px; color: #3A2E24; }
+.ff .ff-when-foot { grid-column: 1 / -1; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #3A2E24; }
+.ff-when-foot .ff-stay-change { grid-column: auto; grid-row: auto; }
+.ff-ico { width: 22px; height: 22px; flex: none; fill: none; stroke: #B59A5C; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ff .ff-pkginc-title { margin: 4px 0 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 16px; color: #1E271D; }
+.ff .ff-pkginc { list-style: none; margin: 0; padding: 16px 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; border-radius: 10px; background: #1E271D; }
+.ff .ff-pkginc li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; margin: 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; color: #ffffff; white-space: nowrap; }
+.ff .ff-pkginc li.is-plus { padding-top: 14px; border-top: 1px solid rgba(243,239,230,.18); }
+/* The pop-up is a little wider on desktop so both columns fit on one line each. Phones get one feature per row. */
+.ff-modal[data-ff-modal="reserve"] .ff-modal-box { max-width: 700px; }
+.ff-pkginc .ff-s { display: none; }
+@media (max-width: 700px) { .ff .ff-pkginc { grid-template-columns: 1fr; padding: 16px 16px; gap: 12px; } .ff .ff-pkginc li.is-plus + li.is-plus { padding-top: 0; border-top: 0; } .ff-pkginc .ff-l { display: none; } .ff-pkginc .ff-s { display: inline; } }
+.ff .ff-after { margin: 8px 0 0; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #1E271D; }
+.ff-extras, .ff-pay { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+.ff-pay[hidden] { display: none; }
+.ff .ff-consent[hidden] { display: none; }
+.ff .ff-ai-tip a { color: #1E271D; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ff-bill-row > span:last-child { white-space: nowrap; }
+.ff-bill-sub { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(243,239,230,.2); }
+.ff-bill-row.is-pkg > span:first-child { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; }
+.ff .ff-bill-sub h5 { margin: 0 0 2px; font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #B59A5C; }
+.ff-bill-row small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: rgba(243,239,230,.76); }
+.ff-bill-row.has-ico { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 9px 0; }
+.ff-bill-row.has-ico > small { grid-column: 2 / -1; }
+.ff-bill-row.has-ico > span:nth-of-type(2) { white-space: nowrap; text-align: right; }
+.ff-bill-row.has-ico.is-inc > span:nth-of-type(2) { color: #B59A5C; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-family: inherit; font-weight: inherit; padding-top: 3px; }
+.ff-bill-row.has-ico .ff-ico { margin-top: 1px; }
+.ff-bill-row.has-ico > span:nth-child(2) { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 15px; }
+.ff-bill-row.has-ico small { font-family: var(--font-body), Inter, sans-serif; font-weight: 300; }
+.ff-bill-row.is-save > span:last-child { color: #B59A5C; }
+.ff .ff-consent a { color: #1E271D; text-decoration: underline; text-underline-offset: 3px; }
+.ff-terms-more summary { cursor: pointer; font-size: 13.5px; color: #1E271D; text-decoration: underline; text-underline-offset: 3px; }
+.ff .ff-terms-more p { margin-top: 8px; }
+.ff-bill-night { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; font-size: 15px; }
+.ff-bill-night b { font-family: var(--font-heading), Poppins, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.1; color: #B59A5C; }
+.ff .ff-bill-night + .ff-bill-per { color: #B59A5C; }
+/* Light theme for the pop-up's two boxes (Adam, 2026-12-04): cream with
+   forest text. Icons, "Included" and the Add-ons heading are gold again at
+   Adam's request (later the same day); "Included" is bold so it stays readable. */
+.ff-ico { stroke: #B59A5C; }
+.ff-extra-pic--icon svg { stroke: #344432; }
+.ff .ff-pkginc { background: #F3EFE6; border: 1px solid #E4DDCF; }
+.ff .ff-pkginc li { color: #1E271D; }
+.ff .ff-pkginc li.is-plus { border-top-color: #D8D0C0; }
+.ff-bill { background: #F3EFE6; color: #1E271D; border: 1px solid #E4DDCF; }
+.ff-bill-row.is-value s { text-decoration-color: #A35D3C; color: #5C6A58; }
+.ff-bill-row.is-inc span:last-child, .ff-bill-row.has-ico.is-inc > span:nth-of-type(2) { color: #B59A5C; font-weight: 700; }
+.ff-bill-row.is-offer, .ff-bill-row.is-due, .ff-bill-sub { border-top-color: #D8D0C0; }
+.ff-bill-total { border-top-color: #B59A5C; }
+.ff-bill-total b { color: #1E271D; }
+.ff .ff-bill-per { color: #5C6A58; }
+.ff .ff-bill-sub h5 { color: #B59A5C; font-weight: 600; }
+.ff-bill-row small { color: #5C6A58; }
+.ff-bill-row.is-save > span:last-child { color: #344432; }
+.ff-bill-night b { color: #344432; }
+.ff .ff-bill-night + .ff-bill-per { color: #344432; }
+/* Phones: a little tighter so a row name like "Ice fishing experience" stays on one line. */
+@media (max-width: 480px) {
+  .ff-bill { padding: 16px 14px; }
+  .ff-bill-row.has-ico { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 9px; }
+  .ff-bill-row.has-ico .ff-ico { width: 20px; height: 20px; }
+  .ff-bill-row.has-ico > span:nth-child(2) { font-size: 14px; }
+  .ff-bill-row.has-ico.is-inc > span:nth-of-type(2) { font-size: 11px; letter-spacing: 0.05em; }
+}
+@media (max-width: 380px) { .ff-bill-row.has-ico > span:nth-child(2) { font-size: 13.5px; } }
+/* More riders than guests: a nudge to confirm, never a block. */
+.ff .ff-riders-flag { padding: 10px 12px; border: 1px solid #B3272B; border-radius: 8px; background: #FDF1F1; color: #8E1F22; }
+</style>
+
+<div class="ff">
+
+  <!-- PICK YOUR WEEKEND: this block and the reserve form are the whole of /fish-and-feast/weekends -->
+  <section class="ff-sec ff-sec--white ff-wkpage" id="weekends" aria-label="Pick your weekend">
+    <div class="ff-wrap">
+      <p class="ff-back"><a href="/fish-and-feast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Family Ice Fish &amp; Feast</a></p>
+      <div class="ff-wk-head">
+        <h1 class="ff-wk-h1">Pick your weekend</h1>
+        <p class="ff-wk-left" data-ff-left hidden><b data-ff-left-n></b> of 11 weekends left</p>
+      </div>
+      <p class="ff-lede">Book 3 nights and your 4th is free. Stay 4 and Signature costs less than the lodge alone on booking sites, private chef 5-course dinner and ice fishing included. Tap your days on the row, then hit Reserve.</p>
+      <div class="ff-wk-list">
+        <article class="ff-wk ff-wk--gold is-booked" data-wk="ny">
+              <div class="ff-wk-main">
+                <span class="ff-wk-label">New Year's weekend</span>
+            <span class="ff-wk-dates"><span class="ff-d-long">January 1st to January 5th</span><span class="ff-d-short">Jan 1st to Jan 5th</span></span>
+            <span class="ff-wk-events">New Year's Day, Fri Jan 1</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><span class="ff-day is-hot" data-d="2027-01-01"><i>Fri</i><b>1</b><em>In</em></span><span class="ff-day" data-d="2027-01-02"><i>Sat</i><b>2</b><em></em></span><span class="ff-day" data-d="2027-01-03"><i>Sun</i><b>3</b><em>Out</em></span><span class="ff-day" data-d="2027-01-04"><i>Mon</i><b>4</b><em>Out</em></span><span class="ff-day" data-d="2027-01-05" data-last><i>Tue</i><b>5</b><em>Out</em></span></div>
+                <span class="ff-wk-arrive">Sold out</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,374 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><span class="ff-wk-booked">Sold out</span></div>
+            </article>
+        <article class="ff-wk" data-wk="jan1">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">January 6th to January 11th</span><span class="ff-d-short">Jan 6th to Jan 11th</span></span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-01-06" data-role="in" aria-label="Check in Wed Jan 6"><i>Wed</i><b>6</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-07" data-role="in" aria-label="Check in Thu Jan 7"><i>Thu</i><b>7</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-08" data-role="in" aria-label="Check in Fri Jan 8"><i>Fri</i><b>8</b><em>In</em></button><span class="ff-day" data-d="2027-01-09"><i>Sat</i><b>9</b><em></em></span><button type="button" class="ff-day" data-d="2027-01-10" data-role="out" aria-label="Check out Sun Jan 10"><i>Sun</i><b>10</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-01-11" data-role="out" data-last aria-label="Check out Mon Jan 11"><i>Mon</i><b>11</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="jan1">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk ff-wk--mlk" data-wk="mlk">
+              <div class="ff-wk-main">
+                <span class="ff-wk-label">MLK weekend<svg class="ff-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#B3272B"><rect width="30" height="2.86"/><rect y="5.72" width="30" height="2.86"/><rect y="11.44" width="30" height="2.86"/><rect y="17.14" width="30" height="2.86"/></g><rect width="13" height="11.4" fill="#2B4A7A"/><g fill="#fff"><circle cx="3" cy="3" r=".9"/><circle cx="6.5" cy="3" r=".9"/><circle cx="10" cy="3" r=".9"/><circle cx="4.7" cy="5.7" r=".9"/><circle cx="8.2" cy="5.7" r=".9"/><circle cx="3" cy="8.4" r=".9"/><circle cx="6.5" cy="8.4" r=".9"/><circle cx="10" cy="8.4" r=".9"/></g></svg></span>
+            <span class="ff-wk-dates"><span class="ff-d-long">January 13th to January 18th</span><span class="ff-d-short">Jan 13th to Jan 18th</span></span>
+            <span class="ff-wk-events">MLK Day, Mon Jan 18</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-01-13" data-role="in" aria-label="Check in Wed Jan 13"><i>Wed</i><b>13</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-14" data-role="in" aria-label="Check in Thu Jan 14"><i>Thu</i><b>14</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-15" data-role="in" aria-label="Check in Fri Jan 15"><i>Fri</i><b>15</b><em>In</em></button><span class="ff-day" data-d="2027-01-16"><i>Sat</i><b>16</b><em></em></span><button type="button" class="ff-day" data-d="2027-01-17" data-role="out" aria-label="Check out Sun Jan 17"><i>Sun</i><b>17</b><em>Out</em></button><button type="button" class="ff-day is-hot" data-d="2027-01-18" data-role="out" data-last aria-label="Check out Mon Jan 18"><i>Mon</i><b>18</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,374 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="mlk">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk" data-wk="jan2">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">January 20th to January 25th</span><span class="ff-d-short">Jan 20th to Jan 25th</span></span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-01-20" data-role="in" aria-label="Check in Wed Jan 20"><i>Wed</i><b>20</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-21" data-role="in" aria-label="Check in Thu Jan 21"><i>Thu</i><b>21</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-22" data-role="in" aria-label="Check in Fri Jan 22"><i>Fri</i><b>22</b><em>In</em></button><span class="ff-day" data-d="2027-01-23"><i>Sat</i><b>23</b><em></em></span><button type="button" class="ff-day" data-d="2027-01-24" data-role="out" aria-label="Check out Sun Jan 24"><i>Sun</i><b>24</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-01-25" data-role="out" data-last aria-label="Check out Mon Jan 25"><i>Mon</i><b>25</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="jan2">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk" data-wk="jan3">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">January 27th to February 1st</span><span class="ff-d-short">Jan 27th to Feb 1st</span></span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-01-27" data-role="in" aria-label="Check in Wed Jan 27"><i>Wed</i><b>27</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-28" data-role="in" aria-label="Check in Thu Jan 28"><i>Thu</i><b>28</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-01-29" data-role="in" aria-label="Check in Fri Jan 29"><i>Fri</i><b>29</b><em>In</em></button><span class="ff-day" data-d="2027-01-30"><i>Sat</i><b>30</b><em></em></span><button type="button" class="ff-day" data-d="2027-01-31" data-role="out" aria-label="Check out Sun Jan 31"><i>Sun</i><b>31</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-02-01" data-role="out" data-last aria-label="Check out Mon Feb 1"><i>Mon</i><b>1</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="jan3">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk" data-wk="feb1">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">February 3rd to February 8th</span><span class="ff-d-short">Feb 3rd to Feb 8th</span></span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-02-03" data-role="in" aria-label="Check in Wed Feb 3"><i>Wed</i><b>3</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-04" data-role="in" aria-label="Check in Thu Feb 4"><i>Thu</i><b>4</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-05" data-role="in" aria-label="Check in Fri Feb 5"><i>Fri</i><b>5</b><em>In</em></button><span class="ff-day" data-d="2027-02-06"><i>Sat</i><b>6</b><em></em></span><button type="button" class="ff-day" data-d="2027-02-07" data-role="out" aria-label="Check out Sun Feb 7"><i>Sun</i><b>7</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-02-08" data-role="out" data-last aria-label="Check out Mon Feb 8"><i>Mon</i><b>8</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="feb1">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk ff-wk--game" data-wk="pres">
+              <span class="ff-wk-art" aria-hidden="true"><svg class="ff-art-ball" viewBox="0 0 220 120"><path d="M8 60C40 8 180 8 212 60 180 112 40 112 8 60z" fill="#7A4A2A"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M40 31c9 17 9 41 0 58M180 31c-9 17-9 41 0 58"/><path d="M78 60h64"/><path d="M86 50v20M102 50v20M118 50v20M134 50v20"/></g></svg></span>
+<svg class="ff-wk-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.6A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.500 2.800C20.500 15.800 12 21 12 21z"/></svg>          <div class="ff-wk-main">
+                <span class="ff-wk-label">Super Bowl &amp; Valentine's weekend</span>
+            <span class="ff-wk-dates"><span class="ff-d-long">February 10th to February 15th</span><span class="ff-d-short">Feb 10th to Feb 15th</span></span>
+            <span class="ff-wk-events">Super Bowl Sunday, Sun Feb 14<br>Valentine's Day, Sun Feb 14<br>Presidents' Day, Mon Feb 15</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-02-10" data-role="in" aria-label="Check in Wed Feb 10"><i>Wed</i><b>10</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-11" data-role="in" aria-label="Check in Thu Feb 11"><i>Thu</i><b>11</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-12" data-role="in" aria-label="Check in Fri Feb 12"><i>Fri</i><b>12</b><em>In</em></button><span class="ff-day" data-d="2027-02-13"><i>Sat</i><b>13</b><em></em></span><button type="button" class="ff-day is-hot" data-d="2027-02-14" data-role="out" aria-label="Check out Sun Feb 14"><i>Sun</i><b>14</b><em>Out</em></button><button type="button" class="ff-day is-hot" data-d="2027-02-15" data-role="out" data-last aria-label="Check out Mon Feb 15"><i>Mon</i><b>15</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,374 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="pres">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk ff-wk--snow" data-wk="wb">
+              <span class="ff-wk-art" aria-hidden="true"><svg class="ff-art-flake f1" viewBox="0 0 24 24"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg><svg class="ff-art-flake f2" viewBox="0 0 24 24"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg><svg class="ff-art-flake f3" viewBox="0 0 24 24"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg><svg class="ff-art-flake f4" viewBox="0 0 24 24"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg><svg class="ff-art-flake f5" viewBox="0 0 24 24"><path d="M12 2L12 22M20.7 7L3.3 17M20.7 17L3.3 7M12 5.7L10 3.5M12 5.7L14 3.5M17.5 8.8L18.4 6M17.5 8.8L20.4 9.5M17.5 15.1L20.4 14.5M17.5 15.1L18.4 18M12 18.3L14 20.5M12 18.3L10 20.5M6.5 15.2L5.6 18M6.5 15.2L3.6 14.5M6.5 8.8L3.6 9.5M6.5 8.8L5.6 6"/></svg></span>
+          <div class="ff-wk-main">
+                <span class="ff-wk-label">Winter break weekend</span>
+            <span class="ff-wk-dates"><span class="ff-d-long">February 17th to February 22nd</span><span class="ff-d-short">Feb 17th to Feb 22nd</span></span>
+            <span class="ff-wk-events">No school, just snow</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-02-17" data-role="in" aria-label="Check in Wed Feb 17"><i>Wed</i><b>17</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-18" data-role="in" aria-label="Check in Thu Feb 18"><i>Thu</i><b>18</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-19" data-role="in" aria-label="Check in Fri Feb 19"><i>Fri</i><b>19</b><em>In</em></button><span class="ff-day" data-d="2027-02-20"><i>Sat</i><b>20</b><em></em></span><button type="button" class="ff-day" data-d="2027-02-21" data-role="out" aria-label="Check out Sun Feb 21"><i>Sun</i><b>21</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-02-22" data-role="out" data-last aria-label="Check out Mon Feb 22"><i>Mon</i><b>22</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,374 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="wb">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk ff-wk--birk" data-wk="birk">
+              <span class="ff-wk-art" aria-hidden="true"><svg class="ff-art-skis" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="9" d="M46 190L142 40q10-17 26-14"/><path stroke-width="9" d="M154 190L58 40q-10-17-26-14"/><path stroke-width="13" stroke-linecap="butt" d="M83 132l10-16M117 132l-10-16"/><path stroke-width="3.5" d="M74 12L112 186M68 14l12-3M126 12L88 186M120 11l12 3"/><circle cx="109" cy="170" r="8" stroke-width="3.5"/><circle cx="91" cy="170" r="8" stroke-width="3.5"/></g></svg></span>
+          <div class="ff-wk-main">
+                <span class="ff-wk-label">Birkie weekend</span>
+            <span class="ff-wk-dates"><span class="ff-d-long">February 24th to March 1st</span><span class="ff-d-short">Feb 24th to Mar 1st</span></span>
+            <span class="ff-wk-events">American Birkebeiner, Sat Feb 27</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-02-24" data-role="in" aria-label="Check in Wed Feb 24"><i>Wed</i><b>24</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-25" data-role="in" aria-label="Check in Thu Feb 25"><i>Thu</i><b>25</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-02-26" data-role="in" aria-label="Check in Fri Feb 26"><i>Fri</i><b>26</b><em>In</em></button><span class="ff-day is-hot" data-d="2027-02-27"><i>Sat</i><b>27</b><em></em></span><button type="button" class="ff-day" data-d="2027-02-28" data-role="out" aria-label="Check out Sun Feb 28"><i>Sun</i><b>28</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-03-01" data-role="out" data-last aria-label="Check out Mon Mar 1"><i>Mon</i><b>1</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,374 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="birk">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk" data-wk="mar1">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">March 3rd to March 8th</span><span class="ff-d-short">Mar 3rd to Mar 8th</span></span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-03-03" data-role="in" aria-label="Check in Wed Mar 3"><i>Wed</i><b>3</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-03-04" data-role="in" aria-label="Check in Thu Mar 4"><i>Thu</i><b>4</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-03-05" data-role="in" aria-label="Check in Fri Mar 5"><i>Fri</i><b>5</b><em>In</em></button><span class="ff-day" data-d="2027-03-06"><i>Sat</i><b>6</b><em></em></span><button type="button" class="ff-day" data-d="2027-03-07" data-role="out" aria-label="Check out Sun Mar 7"><i>Sun</i><b>7</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-03-08" data-role="out" data-last aria-label="Check out Mon Mar 8"><i>Mon</i><b>8</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="mar1">Pick Dates</button></div>
+            </article>
+        <article class="ff-wk" data-wk="mar2">
+              <div class="ff-wk-main">
+                <span class="ff-wk-dates"><span class="ff-d-long">March 10th to March 15th</span><span class="ff-d-short">Mar 10th to Mar 15th</span></span>
+            <span class="ff-wk-events">Fat Bike Birkie, Sat Mar 13</span>
+              </div>
+              <div class="ff-wk-info">
+                <div class="ff-cal"><button type="button" class="ff-day" data-d="2027-03-10" data-role="in" aria-label="Check in Wed Mar 10"><i>Wed</i><b>10</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-03-11" data-role="in" aria-label="Check in Thu Mar 11"><i>Thu</i><b>11</b><em>In</em></button><button type="button" class="ff-day" data-d="2027-03-12" data-role="in" aria-label="Check in Fri Mar 12"><i>Fri</i><b>12</b><em>In</em></button><span class="ff-day is-hot" data-d="2027-03-13"><i>Sat</i><b>13</b><em></em></span><button type="button" class="ff-day" data-d="2027-03-14" data-role="out" aria-label="Check out Sun Mar 14"><i>Sun</i><b>14</b><em>Out</em></button><button type="button" class="ff-day" data-d="2027-03-15" data-role="out" data-last aria-label="Check out Mon Mar 15"><i>Mon</i><b>15</b><em>Out</em></button></div>
+                <span class="ff-wk-arrive">Tap your check-in day.</span>
+              </div>
+              <div class="ff-wk-money"><span class="ff-wk-price">$1,124 <small>a night</small></span><span class="ff-wk-per">for 4 nights</span></div>
+              <div class="ff-wk-act"><button class="ff-btn ff-btn--gold ff-wk-btn" type="button" data-choose="mar2">Pick Dates</button></div>
+            </article>
+      </div>
+      <p class="ff-help">Questions before you book? Call <a href="tel:+17156002447">(715) 600-2447</a> or email <a href="mailto:support@schliesmannestates.com">support@schliesmannestates.com</a>.</p>
+      <p class="ff-help ff-help--lodging">Just want the lodge? <a href="/book/winter">Book lodging only</a></p>
+    </div>
+  </section>
+
+  <!-- MODAL: reserve a weekend -->
+  <div class="ff-modal" data-ff-modal="reserve" role="dialog" aria-modal="true" aria-labelledby="ff-reserve-title">
+    <div class="ff-modal-box">
+      <button class="ff-modal-close" type="button" data-ff-close aria-label="Close">&times;</button>
+      <div data-ff-body>
+        <h3 id="ff-reserve-title" class="ff-sr">Reserve your stay</h3>
+        <form class="ff-form" data-ff-form="reserve" novalidate>
+          <div class="ff-full ff-when">
+            <div class="ff-when-day"><span>Check-in</span><b data-ff-in-day></b><small data-ff-in-time>3 PM</small></div>
+            <div class="ff-when-day"><span>Check-out</span><b data-ff-out-day></b><small data-ff-out-time>11 AM</small></div>
+            <p class="ff-when-foot"><span data-ff-stay-n></span><button type="button" class="ff-stay-change" data-ff-close>Change dates</button></p>
+            <input type="hidden" name="arrival" value="">
+          </div>
+          <fieldset class="ff-full ff-pkg">
+            <legend class="ff-ttl">Pick your package</legend>
+            <div class="ff-pkg-opts">
+              <label class="ff-pkg-opt"><input type="radio" name="pkg" value="core" checked><span><b>Ice Fish &amp; Feast Signature</b><em data-ff-pkg-core></em></span></label>
+              <label class="ff-pkg-opt"><input type="radio" name="pkg" value="ai"><span><b>Ice Fish &amp; Feast All-Inclusive</b><em data-ff-pkg-ai>From $3,821 a night</em></span></label>
+            </div>
+            <p class="ff-pkginc-title">What's included</p>
+            <ul class="ff-pkginc" data-ff-inc aria-live="polite"></ul>
+            <div class="ff-ai-tip" data-ff-ai-tip hidden>
+              <p class="ff-ai-min" data-ff-ai-min hidden>All-Inclusive is a 2-night minimum.</p>
+            </div>
+          </fieldset>
+          <div class="ff-full"><label for="ffr-adults">Adults (12 and up)</label><select id="ffr-adults" name="adults" data-ff-count></select></div>
+          <div class="ff-full"><label for="ffr-kids">Kids under 12</label><select id="ffr-kids" name="children" data-ff-count></select></div>
+          <p class="ff-full ff-over" data-ff-over hidden>Nick Lake Lodge comfortably sleeps up to 16. Bigger groups are welcome to send a request. We'll go over sleeping arrangements with you before we approve your stay, and nothing is charged until then.</p>
+          <div class="ff-full ff-plates" data-ff-plates hidden>
+            <p class="ff-plates-q">Your package includes 8 plates at the private chef 5-course dinner, gratuity included. Want to add more?</p>
+            <label class="ff-consent" hidden><input type="checkbox" name="addAdultPlates" value="yes"><span></span></label>
+            <label class="ff-consent" hidden><input type="checkbox" name="addKidPlates" value="yes"><span></span></label>
+          </div>
+          <div class="ff-full" data-ff-dinner-wrap><label for="ffr-dinner" data-ff-dinner-label>Which evening should your private chef arrive for your 5-course dinner?</label><select id="ffr-dinner" name="dinnerNight"></select><p class="ff-after" data-ff-dinner-note hidden>After you book, we'll ask for your protein selections.</p></div>
+          <div class="ff-full" data-ff-up-wrap hidden><label for="ffr-up">Your other dinners are family-style. How many would you like to upgrade to a 5-course dinner?</label><select id="ffr-up" name="aiUpgrades"></select></div>
+          <div class="ff-full"><label for="ffr-first">First name</label><input id="ffr-first" type="text" name="first" autocomplete="given-name" required></div>
+          <div class="ff-full"><label for="ffr-last">Last name</label><input id="ffr-last" type="text" name="last" autocomplete="family-name" required></div>
+          <div class="ff-full"><label for="ffr-email">Email</label><input id="ffr-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="ff-full"><label for="ffr-phone">Phone</label><input id="ffr-phone" type="tel" name="phone" autocomplete="tel" required></div>
+          <div class="ff-full"><label for="ffr-notes">Anything we should know? Kids' ages, allergies, and what are you celebrating?</label><textarea id="ffr-notes" name="notes"></textarea></div>
+          <input class="ff-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="ff-full ff-extras">
+            <legend class="ff-ttl">Add to your weekend</legend>
+            <label class="ff-extra"><span class="ff-extra-pic"><img src="/images/add-ons/utv.jpg" alt="" loading="lazy"></span><span class="ff-extra-txt"><b>UTV Rental &amp; Adventure</b><small>UTVs delivered to the lodge, fueled and ready to ride.</small><i data-ff-utv-from></i></span><input type="checkbox" name="addonUtv" value="yes"></label>
+            <div class="ff-ai-tip" data-ff-utv-tip hidden>
+              <div><label for="ffr-riders">Confirm how many riders</label><select id="ffr-riders" name="utvRiders"></select></div>
+              <label class="ff-consent ff-riders-flag" data-ff-riders-flag hidden><input type="checkbox" name="ridersOk" value="yes"><span data-ff-riders-text></span></label>
+              <p class="ff-utv-q">1 or 3 day rentals are available. Please select your option.</p>
+              <label class="ff-consent"><input type="radio" name="utvDays" value="3" checked><span data-ff-utv-3>3-day rental</span></label>
+              <label class="ff-consent"><input type="radio" name="utvDays" value="1"><span data-ff-utv-1>1-day rental</span></label>
+              <p class="ff-utv-q" data-ff-utv-rec></p>
+              <div class="ff-utv-pics" data-ff-utv-pics></div>
+              <p data-ff-utv-text></p>
+              <p><a href="/utv-adventure" target="_blank" rel="noopener">See the machines</a></p>
+              <label class="ff-consent" data-ff-utv-agree hidden><input type="checkbox" name="utvAgree" value="yes"><span data-ff-utv-agree-text></span></label>
+            </div>
+            <label class="ff-extra" data-ff-x="photo" hidden><span class="ff-extra-pic"><img src="/images/add-ons/photography.jpg" alt="" loading="lazy"></span><span class="ff-extra-txt"><b>Family Photography Session</b><small>A local photographer comes to the lodge for up to 60 minutes. Perfect for your next holiday card.</small><i data-ff-x-price></i></span><input type="checkbox" name="addonPhoto" value="yes"></label>
+            <div class="ff-ai-tip" data-ff-photo-tip hidden>
+              <div><label for="ffr-photo" data-ff-photo-label>Which day would you like your session?</label><select id="ffr-photo" name="photoDay"></select></div>
+              <p>We confirm the day and time with your photographer.</p>
+            </div>
+            <label class="ff-extra" data-ff-x="early" hidden><span class="ff-extra-pic ff-extra-pic--icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2.5 2.5"/></svg></span><span class="ff-extra-txt"><b>Early Check-In</b><small>Check in at 11 AM.</small><i data-ff-x-price></i></span><input type="checkbox" name="addonEarly" value="yes"></label>
+            <label class="ff-extra" data-ff-x="late" hidden><span class="ff-extra-pic ff-extra-pic--icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ff-extra-txt"><b>Late Check-Out</b><small>Check out at 3 PM.</small><i data-ff-x-price></i></span><input type="checkbox" name="addonLate" value="yes"></label>
+          </fieldset>
+          <div class="ff-full ff-bill-wrap">
+            <h4 class="ff-ttl">Reservation breakdown</h4>
+            <div class="ff-bill" data-ff-bill aria-live="polite"></div>
+          </div>
+          <fieldset class="ff-full ff-pay" data-ff-pay>
+            <legend class="ff-ttl">How would you like to pay?</legend>
+            <label class="ff-consent"><input type="radio" name="payPlan" value="" checked><span data-ff-full-label>Pay in full today</span></label>
+            <div class="ff-ai-tip" data-ff-perk hidden>
+              <p class="ff-utv-q">Pick your free perk for paying in full.</p>
+              <label class="ff-consent"><input type="radio" name="fullPerk" value="early" checked><span>Early check-in at 11 AM</span></label>
+              <label class="ff-consent"><input type="radio" name="fullPerk" value="late"><span>Late check-out at 3 PM</span></label>
+            </div>
+            <div class="ff-pay-plans" data-ff-plans></div>
+            <div class="ff-ai-tip" data-ff-terms hidden>
+              <p>The card you use today is charged automatically for your second payment on the date shown. If a payment can't be processed, you have 7 days to update your card before your dates may be released. Cancellation terms are in your rental agreement.</p>
+              <details class="ff-terms-more"><summary>Full payment plan terms</summary><p data-ff-terms-text></p></details>
+              <label class="ff-consent"><input type="checkbox" name="planAgree" value="yes"><span>I agree to the payment plan terms above and authorize the remaining payments to be charged to my card on the dates shown.</span></label>
+            </div>
+          </fieldset>
+          <label class="ff-full ff-consent" data-ff-ai-agree hidden><input type="checkbox" name="aiAgree" value="yes"><span data-ff-ai-agree-text></span></label>
+          <label class="ff-full ff-consent" data-ff-process><input type="checkbox" name="processAgree" value="yes"><span>I understand that after I pay, Schliesmann Estates will send me a link to verify my identity and sign the <a href="/docs/nick-lake-lodge-rental-agreement.pdf" target="_blank" rel="noopener">rental agreement</a>, and I agree to complete both before my stay.</span></label>
+          <p class="ff-full ff-fine" data-ff-reserve-fine>You pay securely with Stripe on the next page. Your weekend is confirmed as soon as your payment goes through.</p>
+          <label class="ff-full ff-consent"><input type="checkbox" name="consent" value="yes"><span>Sign me up for the Schliesmann Estates newsletter for seasonal offers and news.</span></label>
+          <p class="ff-full ff-err" data-ff-err role="alert"></p>
+          <div class="ff-full"><button class="ff-btn ff-btn--gold ff-btn--lg" type="submit" style="width:100%" data-ff-reserve-btn>Continue to Payment</button></div>
+        </form>
+      </div>
+      <div class="ff-done" data-ff-done hidden>
+        <h3>Thanks, <span data-ff-name></span>.</h3>
+        <p><span data-ff-done-lead>We have your request for</span> <b data-ff-done-wk></b>. <span data-ff-done-next>We'll be in touch within 24 hours.</span> Nothing has been charged.</p>
+        <p class="ff-fine">Questions in the meantime? support@schliesmannestates.com &middot; (715) 600-2447</p>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.ff');
+  if (!root) return;
+
+  /* Weekend table and prices. Generated by tools/fish-and-feast/gen.py with
+     the static rows above, so the two always match. */
+  var WEEKENDS = [{"key":"ny","label":"New Year's weekend","dates":"January 1 to 5","price":5495,"sold":true,"options":[{"in":"2027-01-01","out":"2027-01-05","text":"Fri Jan 1 to Tue Jan 5","nights":4},{"in":"2027-01-01","out":"2027-01-04","text":"Fri Jan 1 to Mon Jan 4","nights":3},{"in":"2027-01-01","out":"2027-01-03","text":"Fri Jan 1 to Sun Jan 3","nights":2}]},{"key":"jan1","label":"","dates":"January 6 to 11","price":4495,"sold":false,"options":[{"in":"2027-01-06","out":"2027-01-10","text":"Wed Jan 6 to Sun Jan 10","nights":4},{"in":"2027-01-07","out":"2027-01-11","text":"Thu Jan 7 to Mon Jan 11","nights":4},{"in":"2027-01-06","out":"2027-01-11","text":"Wed Jan 6 to Mon Jan 11","nights":5},{"in":"2027-01-07","out":"2027-01-10","text":"Thu Jan 7 to Sun Jan 10","nights":3},{"in":"2027-01-08","out":"2027-01-11","text":"Fri Jan 8 to Mon Jan 11","nights":3},{"in":"2027-01-08","out":"2027-01-10","text":"Fri Jan 8 to Sun Jan 10","nights":2}]},{"key":"mlk","label":"MLK weekend","dates":"January 13 to 18","price":5495,"sold":false,"options":[{"in":"2027-01-13","out":"2027-01-17","text":"Wed Jan 13 to Sun Jan 17","nights":4},{"in":"2027-01-14","out":"2027-01-18","text":"Thu Jan 14 to Mon Jan 18","nights":4},{"in":"2027-01-13","out":"2027-01-18","text":"Wed Jan 13 to Mon Jan 18","nights":5},{"in":"2027-01-14","out":"2027-01-17","text":"Thu Jan 14 to Sun Jan 17","nights":3},{"in":"2027-01-15","out":"2027-01-18","text":"Fri Jan 15 to Mon Jan 18","nights":3},{"in":"2027-01-15","out":"2027-01-17","text":"Fri Jan 15 to Sun Jan 17","nights":2}]},{"key":"jan2","label":"","dates":"January 20 to 25","price":4495,"sold":false,"options":[{"in":"2027-01-20","out":"2027-01-24","text":"Wed Jan 20 to Sun Jan 24","nights":4},{"in":"2027-01-21","out":"2027-01-25","text":"Thu Jan 21 to Mon Jan 25","nights":4},{"in":"2027-01-20","out":"2027-01-25","text":"Wed Jan 20 to Mon Jan 25","nights":5},{"in":"2027-01-21","out":"2027-01-24","text":"Thu Jan 21 to Sun Jan 24","nights":3},{"in":"2027-01-22","out":"2027-01-25","text":"Fri Jan 22 to Mon Jan 25","nights":3},{"in":"2027-01-22","out":"2027-01-24","text":"Fri Jan 22 to Sun Jan 24","nights":2}]},{"key":"jan3","label":"","dates":"January 27 to February 1","price":4495,"sold":false,"options":[{"in":"2027-01-27","out":"2027-01-31","text":"Wed Jan 27 to Sun Jan 31","nights":4},{"in":"2027-01-28","out":"2027-02-01","text":"Thu Jan 28 to Mon Feb 1","nights":4},{"in":"2027-01-27","out":"2027-02-01","text":"Wed Jan 27 to Mon Feb 1","nights":5},{"in":"2027-01-28","out":"2027-01-31","text":"Thu Jan 28 to Sun Jan 31","nights":3},{"in":"2027-01-29","out":"2027-02-01","text":"Fri Jan 29 to Mon Feb 1","nights":3},{"in":"2027-01-29","out":"2027-01-31","text":"Fri Jan 29 to Sun Jan 31","nights":2}]},{"key":"feb1","label":"","dates":"February 3 to 8","price":4495,"sold":false,"options":[{"in":"2027-02-03","out":"2027-02-07","text":"Wed Feb 3 to Sun Feb 7","nights":4},{"in":"2027-02-04","out":"2027-02-08","text":"Thu Feb 4 to Mon Feb 8","nights":4},{"in":"2027-02-03","out":"2027-02-08","text":"Wed Feb 3 to Mon Feb 8","nights":5},{"in":"2027-02-04","out":"2027-02-07","text":"Thu Feb 4 to Sun Feb 7","nights":3},{"in":"2027-02-05","out":"2027-02-08","text":"Fri Feb 5 to Mon Feb 8","nights":3},{"in":"2027-02-05","out":"2027-02-07","text":"Fri Feb 5 to Sun Feb 7","nights":2}]},{"key":"pres","label":"Super Bowl & Valentine's weekend","dates":"February 10 to 15","price":5495,"sold":false,"options":[{"in":"2027-02-10","out":"2027-02-14","text":"Wed Feb 10 to Sun Feb 14","nights":4},{"in":"2027-02-11","out":"2027-02-15","text":"Thu Feb 11 to Mon Feb 15","nights":4},{"in":"2027-02-10","out":"2027-02-15","text":"Wed Feb 10 to Mon Feb 15","nights":5},{"in":"2027-02-11","out":"2027-02-14","text":"Thu Feb 11 to Sun Feb 14","nights":3},{"in":"2027-02-12","out":"2027-02-15","text":"Fri Feb 12 to Mon Feb 15","nights":3},{"in":"2027-02-12","out":"2027-02-14","text":"Fri Feb 12 to Sun Feb 14","nights":2}]},{"key":"wb","label":"Winter break weekend","dates":"February 17 to 22","price":5495,"sold":false,"options":[{"in":"2027-02-17","out":"2027-02-21","text":"Wed Feb 17 to Sun Feb 21","nights":4},{"in":"2027-02-18","out":"2027-02-22","text":"Thu Feb 18 to Mon Feb 22","nights":4},{"in":"2027-02-17","out":"2027-02-22","text":"Wed Feb 17 to Mon Feb 22","nights":5},{"in":"2027-02-18","out":"2027-02-21","text":"Thu Feb 18 to Sun Feb 21","nights":3},{"in":"2027-02-19","out":"2027-02-22","text":"Fri Feb 19 to Mon Feb 22","nights":3},{"in":"2027-02-19","out":"2027-02-21","text":"Fri Feb 19 to Sun Feb 21","nights":2}]},{"key":"birk","label":"Birkie weekend","dates":"February 24 to March 1","price":5495,"sold":false,"options":[{"in":"2027-02-24","out":"2027-02-28","text":"Wed Feb 24 to Sun Feb 28","nights":4},{"in":"2027-02-25","out":"2027-03-01","text":"Thu Feb 25 to Mon Mar 1","nights":4},{"in":"2027-02-24","out":"2027-03-01","text":"Wed Feb 24 to Mon Mar 1","nights":5},{"in":"2027-02-25","out":"2027-02-28","text":"Thu Feb 25 to Sun Feb 28","nights":3},{"in":"2027-02-26","out":"2027-03-01","text":"Fri Feb 26 to Mon Mar 1","nights":3},{"in":"2027-02-26","out":"2027-02-28","text":"Fri Feb 26 to Sun Feb 28","nights":2}]},{"key":"mar1","label":"","dates":"March 3 to 8","price":4495,"sold":false,"options":[{"in":"2027-03-03","out":"2027-03-07","text":"Wed Mar 3 to Sun Mar 7","nights":4},{"in":"2027-03-04","out":"2027-03-08","text":"Thu Mar 4 to Mon Mar 8","nights":4},{"in":"2027-03-03","out":"2027-03-08","text":"Wed Mar 3 to Mon Mar 8","nights":5},{"in":"2027-03-04","out":"2027-03-07","text":"Thu Mar 4 to Sun Mar 7","nights":3},{"in":"2027-03-05","out":"2027-03-08","text":"Fri Mar 5 to Mon Mar 8","nights":3},{"in":"2027-03-05","out":"2027-03-07","text":"Fri Mar 5 to Sun Mar 7","nights":2}]},{"key":"mar2","label":"","dates":"March 10 to 15","price":4495,"sold":false,"options":[{"in":"2027-03-10","out":"2027-03-14","text":"Wed Mar 10 to Sun Mar 14","nights":4},{"in":"2027-03-11","out":"2027-03-15","text":"Thu Mar 11 to Mon Mar 15","nights":4},{"in":"2027-03-10","out":"2027-03-15","text":"Wed Mar 10 to Mon Mar 15","nights":5},{"in":"2027-03-11","out":"2027-03-14","text":"Thu Mar 11 to Sun Mar 14","nights":3},{"in":"2027-03-12","out":"2027-03-15","text":"Fri Mar 12 to Mon Mar 15","nights":3},{"in":"2027-03-12","out":"2027-03-14","text":"Fri Mar 12 to Sun Mar 14","nights":2}]}];
+  var CFG = {"regularPrice":4495,"platesIncluded":8,"adultPlate":175,"kidPlate":55,"aiBase":11463,"aiMinNights":2,"aiTwoNight":8995,"aiNight":2495,"aiHoliday":1000,"aiAdult":175,"aiKid":75,"aiUpgrade":600,"aiUpgradeAdult":60,"extraNight":750,"utv":[{"key":"four","label":"4-Seater","seats":4,"price":1590,"day":1190},{"key":"five","label":"5-Seater","seats":5,"price":1850,"day":1450},{"key":"six","label":"6-Seater","seats":6,"price":1850,"day":1450}],"fullValue":6048,"airbnbMarkup":1.14,"cleaning":395,"ffSold":["ny"]};
+  /* Which page this is. "ff" is Ice Fish & Feast. "winter" and "summer" are the
+     lodging pages (/book/winter, /book/summer): lodging is priced live from the
+     Hostaway calendar and the package and add-ons go on top. Set in gen.py. */
+  var OFFER = {"kind":"ff","start":"2027-01-01","end":"2027-03-16","title":"Family Ice Fish & Feast Winter Getaway","names":{"core":"Ice Fish & Feast Signature","ai":"Ice Fish & Feast All-Inclusive"}};
+  var STAY = OFFER.kind !== 'ff', SUMMER = OFFER.kind === 'summer';
+  var PRICES = null;                  /* night -> Hostaway rate, once the calendar has loaded */
+  /* Summer has two entrances. /book/summer sells the packages (Signature and
+     All-Inclusive). /book/summer?pkg=lodging, reached only from "Explore
+     Lodging Only" on the season picker, sells lodging only and nothing else.
+     Winter lodging (/book/winter) is always lodging only. */
+  var LODGE_ONLY = STAY && (!SUMMER || /[?&]pkg=lodging/.test(window.location.search || ''));
+  /* The 3-night stay is for All-Inclusive, so the lodging-only entrance never offers it. */
+  if (LODGE_ONLY) WEEKENDS.forEach(function (w) { w.options = w.options.filter(function (o) { return !o.ai; }); });
+  /* What the rows quote: lodging on the lodging-only entrance, the Signature price on the package one. */
+  function rowAdd() { return LODGE_ONLY ? 0 : (OFFER.sigAdd || 0); }
+  var TOTAL = WEEKENDS.length;
+  var SHOW_COUNT_FROM = 1;            /* show "X of 11 left" once this many are booked */
+  var API = '/api/fish-feast';
+  var CHECKOUT = '/api/booking/public/create-checkout-session';
+  var PLANS = '/api/booking/public/payment-plans?offer=' + (STAY ? 'direct_stay' : 'fish_feast') + '&check_in=';   /* the Ice Fish & Feast plan: balance 7 days before check-in */
+  var ADDONS = '/api/pricing/public/signature-add-ons';
+  var TAX_RATE = 0.055;               /* Wisconsin 5% + Washburn County 0.5%, same as every other booking */
+  var AVAIL = '/api/booking/public/availability?startDate=' + OFFER.start + '&endDate=' + OFFER.end;
+
+  function byKey(key) { for (var i = 0; i < WEEKENDS.length; i++) if (WEEKENDS[i].key === key) return WEEKENDS[i]; return null; }
+  function money(n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function track(event, params) { try { if (window.fbq) window.fbq('track', event, params || {}); } catch (e) {} }
+  function nightsOf(opt) {
+    var out = [], d = new Date(opt['in'] + 'T12:00:00Z'), end = new Date(opt.out + 'T12:00:00Z');
+    while (d < end) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+    return out;
+  }
+
+  /* ── Live availability ──
+     A weekend is booked only when every arrival option has a taken night.
+     If some options are still open, the form offers only those. Any failure
+     leaves every weekend open, and the team re-checks before confirming. */
+  WEEKENDS.forEach(function (w) { w.open = w.sold ? [] : w.options.slice(); });
+
+  function applyAvailability(blocked) {
+    var booked = 0;
+    WEEKENDS.forEach(function (w) {
+      w.open = w.sold ? [] : w.options.filter(function (opt) {
+        return nightsOf(opt).every(function (night) { return !blocked[night]; });
+      });
+      var card = root.querySelector('[data-wk="' + w.key + '"]');
+      if (!card) return;
+      /* Grey out taken nights on the row's calendar (a check-out day is not a night) */
+      card.querySelectorAll('.ff-day[data-d]').forEach(function (cell) {
+        if (blocked[cell.getAttribute('data-d')] && !cell.hasAttribute('data-last')) cell.classList.add('is-taken');
+      });
+      if (!w.open.length) {
+        booked++;
+        card.classList.add('is-booked');
+        var btn = card.querySelector('.ff-wk-btn');
+        if (btn) {
+          var tag = document.createElement('span');
+          tag.className = 'ff-wk-booked';
+          tag.textContent = 'Sold out';
+          btn.parentNode.replaceChild(tag, btn);
+        }
+      }
+      if (w.paint) w.paint();
+    });
+    if (booked >= SHOW_COUNT_FROM) {
+      root.querySelectorAll('[data-ff-left]').forEach(function (el) {
+        el.querySelector('[data-ff-left-n]').textContent = String(TOTAL - booked);
+        el.hidden = false;
+      });
+      root.querySelectorAll('[data-ff-only]').forEach(function (el) { el.hidden = true; });
+    }
+  }
+
+  /* ── Pick dates right on the row ──
+     The check-in and check-out days on each row's calendar are buttons.
+     Tap a check-in day and, when only one stay fits, the check-out fills in.
+     The pick carries into the reserve form when they press the button. */
+  var picks = {};
+  /* ── Lodging pages: live price ──
+     Summer and winter both follow the direct price rule: nights x markup +
+     cleaning fee, then a fixed amount off the with-tax total (the cleaning
+     fee is included, never itemized). A full Tuesday to Monday summer week
+     has its first night free. The booking service works
+     the same figure out again before it charges anything. */
+  function freeNight(opt) { return !!(OFFER.freeNight && opt && opt.nights === 6); }
+  function lodging(opt) {
+    if (!STAY || !PRICES || !opt) return null;
+    var sum = 0, ok = true;
+    nightsOf(opt).slice(freeNight(opt) ? 1 : 0).forEach(function (night) {
+      var p = Number(PRICES[night]);
+      if (!(p > 0)) ok = false; else sum += p;
+    });
+    if (!ok) return null;
+    var total = OFFER.rule === 'direct' ? sum * OFFER.markup + OFFER.cleaning - OFFER.under / (1 + TAX_RATE) : sum;
+    return Math.round(total * 100) / 100;
+  }
+  /* "from $X a night" on each row: the lowest per-night figure among the stays still open. */
+  function paintFrom() {
+    WEEKENDS.forEach(function (w) {
+      var card = root.querySelector('[data-wk="' + w.key + '"]');
+      var el = card && card.querySelector('[data-ff-from]'), note = card && card.querySelector('[data-ff-from-note]');
+      if (!el) return;
+      var low = null;
+      w.open.forEach(function (o) {
+        var l = o.ai ? null : lodging(o);
+        if (l != null && (low == null || (l + rowAdd()) / o.nights < low)) low = (l + rowAdd()) / o.nights;
+      });
+      if (!w.open.length) { el.innerHTML = '&nbsp;'; note.textContent = ''; return; }
+      if (low == null) { el.innerHTML = '&nbsp;'; note.textContent = 'Call for price'; return; }
+      el.innerHTML = '<small class="ff-fr">from</small>' + money(low) + ' <small>a night</small>';
+      note.textContent = 'before tax';
+    });
+  }
+  /* 2, 3 and 4 nights are the package price. A 5th night is extra. */
+  function extraNightsOf(opt) { return STAY ? 0 : Math.max(0, opt.nights - 4); }
+  function stayLine(opt) {
+    if (STAY) return opt.nights + ' nights' + (freeNight(opt) ? '. Your 6th night is free.' : '.');
+    if (opt.nights === 4) return '4 nights, your 4th is free.';
+    if (opt.nights > 4) return opt.nights + ' nights. Night ' + opt.nights + ' is +' + money(extraNightsOf(opt) * CFG.extraNight) + '.';
+    return opt.nights + ' nights.';
+  }
+  /* What the row says once both days are picked: the two days, then the nudge to Reserve. */
+  function pickedLine(opt) {
+    if (STAY) {
+      var l = lodging(opt), lead = 'Check-in: ' + dayShort(opt['in']) + '<br>Check-out: ' + dayShort(opt.out) + '<br>';
+      if (opt.ai) return lead + opt.nights + ' nights is for ' + OFFER.names.ai + ' only. Click Reserve to see your price.';
+      return lead + opt.nights + ' nights' + (l == null ? '' : ', ' + money(l + rowAdd()) + ' before tax' + (rowAdd() ? ' for ' + OFFER.names.core : '')) + '.' + (freeNight(opt) ? ' Your 6th night is free.' : '') + ' Click Reserve to complete your booking.';
+    }
+    var p = String(opt.text).split(' to ');
+    var extra = opt.nights > 4 ? ' Night ' + opt.nights + ' is +' + money(extraNightsOf(opt) * CFG.extraNight) + '.' : '';
+    return 'Check-in: ' + dayShort(opt['in']) + '<br>Check-out: ' + dayShort(opt.out) + '<br>' + (extra ? extra.replace(/^ /, '') + ' ' : '') + 'Click Reserve to complete your booking.';
+  }
+  function dayShort(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  root.querySelectorAll('.ff-wk').forEach(function (card) {
+    var w = byKey(card.getAttribute('data-wk'));
+    if (!w) return;
+    var note = card.querySelector('.ff-wk-arrive');
+    var base = note ? note.textContent : '';
+    var cells = card.querySelectorAll('.ff-day');
+    var st = { a: null, b: null };   /* a = check-in date, b = check-out date */
+    function fits() {
+      return w.open.filter(function (o) { return (!st.a || o['in'] === st.a) && (!st.b || o.out === st.b); });
+    }
+    w.paint = function () {
+      var m = fits();
+      var done = st.a && st.b && m.length === 1 ? m[0] : null;
+      if ((st.a || st.b) && !m.length) { st.a = st.b = null; done = null; }
+      picks[w.key] = done;
+      Array.prototype.forEach.call(cells, function (c) {
+        var d = c.getAttribute('data-d'), role = c.getAttribute('data-role');
+        c.classList.toggle('is-pick', d === st.a || d === st.b);
+        c.classList.toggle('is-stay', !!done && d > st.a && d < st.b);
+        if (role) {
+          var usable = w.open.some(function (o) { return (role === 'in' ? o['in'] : o.out) === d; });
+          c.classList.toggle('is-off', !usable);
+          c.disabled = !usable;
+        }
+      });
+      var btn = card.querySelector('.ff-wk-btn');
+      if (btn) btn.textContent = done ? 'Reserve' : 'Pick Dates';
+      if (note) note.classList.remove('is-nudge');
+      if (!note) return;
+      if (!w.open.length) { note.textContent = 'Sold out'; return; }
+      /* Dates only (built here, never from user text), so innerHTML is safe. */
+      if (done) note.innerHTML = pickedLine(done);
+      else if (st.a) note.innerHTML = 'Check-in: ' + dayShort(st.a) + '<br>Tap your check-out day.';
+      else if (st.b) note.innerHTML = 'Check-out: ' + dayShort(st.b) + '<br>Tap your check-in day.';
+      else note.textContent = w.open.length < w.options.length ? 'Still open: ' + w.open.map(function (o) { return o.text; }).join(', or ') : base;
+    };
+    w.pick = function (a, b) { st.a = a; st.b = b; w.paint(); };
+    card.querySelectorAll('button.ff-day').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.getAttribute('data-d'), role = b.getAttribute('data-role');
+        if (d === st.a || d === st.b) { st.a = st.b = null; w.paint(); return; }
+        if (role === 'in') { st.a = d; if (!fits().length) st.b = null; }
+        else { st.b = d; if (!fits().length) st.a = null; }
+        var m = fits();
+        if (m.length === 1) { st.a = m[0]['in']; st.b = m[0].out; }
+        w.paint();
+      });
+    });
+  });
+
+  /* ── "Less than booking the lodge alone on other booking sites" ──
+     (The guest-facing copy never names a booking site.)
+     Worked out from the live nightly rates, never hardcoded:
+       (the weekend's cheapest 4 nights x Airbnb markup) + cleaning fee.
+     A line only shows when that number is above the package price. If the
+     rates are missing or the claim would not be true, the line stays hidden. */
+  function applyCompare(prices) {
+    var regular = [], regularOk = true;
+    WEEKENDS.forEach(function (w) {
+      var four = null;
+      for (var i = 0; i < w.options.length; i++) if (w.options[i].nights === 4) { four = w.options[i]; break; }
+      var sum = 0, ok = !!four;
+      if (four) nightsOf(four).forEach(function (night) {
+        var p = Number(prices[night]);
+        if (!(p > 0)) ok = false; else sum += p;
+      });
+      var cmp = ok ? Math.round(sum * CFG.airbnbMarkup + CFG.cleaning) : 0;
+      var isRegular = w.price === CFG.regularPrice;
+      if (!(cmp > w.price)) { if (isRegular) regularOk = false; return; }
+      if (isRegular) regular.push(cmp);
+      var el = null;
+      if (el) { /* per-row line retired; kept for a future return */ }
+    });
+    if (regularOk && regular.length) {
+      var low = Math.min.apply(null, regular);
+      root.querySelectorAll('[data-ff-cmp]').forEach(function (el) {
+        el.querySelector('[data-ff-cmp-n]').textContent = money(low);
+        el.hidden = false;
+      });
+    }
+  }
+
+  fetch(AVAIL).then(function (r) { return r.json(); }).then(function (data) {
+    var res = data && data.ok && data.result ? data.result : {};
+    var blocked = {};
+    (res.blockedDates || []).forEach(function (d) { blocked[d] = true; });
+    if (STAY && res.priceByDate) PRICES = res.priceByDate;
+    applyAvailability(blocked);
+    if (STAY) paintFrom(); else { if (res.priceByDate) applyCompare(res.priceByDate); openFromUrl(); }
+  }).catch(function () { if (STAY) paintFrom(); else openFromUrl(); });
+  /* Arriving from "Switch to Ice Fish & Feast" on /book/winter: the link carries
+     the dates and group (?in=&out=&a=&k=). Pick them on the row and open the
+     pop-up, so the guest does not start over. Ignored if those dates are taken. */
+  var urlOpened = false;
+  function openFromUrl() {
+    if (STAY || urlOpened) return;
+    urlOpened = true;
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var a = q.get('in'), b = q.get('out');
+    if (!a || !b) return;
+    for (var i = 0; i < WEEKENDS.length; i++) {
+      var w = WEEKENDS[i];
+      if (!w.pick || !w.open.some(function (o) { return o['in'] === a && o.out === b; })) continue;
+      w.pick(a, b);
+      var ad = Number(q.get('a')), kd = Number(q.get('k'));
+      if (ad >= 1 && ad <= 16) RF.adults.value = String(ad);
+      if (kd >= 0 && kd <= 15) RF.children.value = String(kd);
+      var card = root.querySelector('[data-wk="' + w.key + '"]'), btn = card && card.querySelector('.ff-wk-btn');
+      if (card && card.scrollIntoView) card.scrollIntoView({ block: 'center' });
+      if (btn) btn.click();
+      return;
+    }
+  }
+
+  /* ── Modals ── */
+  var lastFocus = null;
+  function openModal(name) {
+    var m = root.querySelector('[data-ff-modal="' + name + '"]');
+    if (!m) return null;
+    lastFocus = document.activeElement;
+    m.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    var first = m.querySelector('input:not(.ff-hp):not([type=radio]), select, textarea');
+    if (first) setTimeout(function () { first.focus(); }, 30);
+    return m;
+  }
+  function closeModals() {
+    root.querySelectorAll('.ff-modal.is-open').forEach(function (m) { m.classList.remove('is-open'); });
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  root.querySelectorAll('[data-ff-close]').forEach(function (b) { b.addEventListener('click', closeModals); });
+  root.querySelectorAll('.ff-modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) closeModals(); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
+
+  /* Guest count dropdowns: adults 1 to 16, kids 0 to 15 */
+  function fillCount(sel, from, to, pick) {
+    var html = '';
+    for (var i = from; i <= to; i++) html += '<option' + (i === pick ? ' selected' : '') + '>' + i + '</option>';
+    sel.innerHTML = html;
+  }
+  root.querySelectorAll('select[data-ff-count]').forEach(function (sel) {
+    if (sel.name === 'children') fillCount(sel, 0, 15, 0); else fillCount(sel, 1, 16, 2);
+  });
+
+  /* ── Reserve a weekend ──
+     Dinner plates: 8 are included and go to the adults first. A bigger group
+     is asked, right in the form, whether to add the extra plates. Nothing is
+     added unless they tick the box. The price box is itemized: full value,
+     what is included, the offer price, any extras, the total and the price
+     per night. */
+  var current = null;
+  var currentStay = null;   /* the check-in / check-out picked on the row */
+  var reserveForm = root.querySelector('[data-ff-form="reserve"]');
+  var RF = reserveForm.elements;
+  var platesBox = reserveForm.querySelector('[data-ff-plates]');
+  var billBox = reserveForm.querySelector('[data-ff-bill]');
+  var aiTip = reserveForm.querySelector('[data-ff-ai-tip]');
+  var overBox = reserveForm.querySelector('[data-ff-over]');
+  var payBox = reserveForm.querySelector('[data-ff-pay]');
+  var plansBox = reserveForm.querySelector('[data-ff-plans]');
+  var termsBox = reserveForm.querySelector('[data-ff-terms]');
+  var reserveBtn = reserveForm.querySelector('[data-ff-reserve-btn]');
+  var reserveFine = reserveForm.querySelector('[data-ff-reserve-fine]');
+  var utvTip = reserveForm.querySelector('[data-ff-utv-tip]');
+  var planInfo = { plans: [], termsText: '', termsVersion: '', fullRate: 0 };
+  var MAX_GUESTS = 16;                 /* the lodge sleeps 16; a bigger group sends a request instead of paying */
+
+  /* Priced add-ons: the same ones, at the same live prices, the regular
+     booking flow sells. A card only shows once its price has loaded. */
+  var EXTRAS = { photo: { id: 'family_photography_session', field: 'addonPhoto', label: 'Family photography session' },
+                 early: { id: 'early_check_in', field: 'addonEarly', label: 'Early check-in', detail: 'Check in at 11 AM.', ico: 'key' },
+                 late:  { id: 'late_check_out', field: 'addonLate', label: 'Late check-out', detail: 'Check out at 3 PM.', ico: 'clock' } };
+  /* One set of gold line icons for the whole pop-up. */
+  var ICO = {
+    tub: '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M8 8c-1-1.2 1-2.3 0-3.5M12 8c-1-1.2 1-2.3 0-3.5M16 8c-1-1.2 1-2.3 0-3.5"/>',
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    fish: '<path d="M2 12c3-4.5 8-5.5 12-3.5 1.6.8 2.8 2 3.5 3.5-.7 1.5-1.9 2.7-3.5 3.5-4 2-9 1-12-3.5z"/><path d="M17.5 12l4-3.5v7z"/><path d="M7 11.5h.01"/>',
+    chef: '<path d="M7 14a4 4 0 1 1 1.5-7.7 4 4 0 0 1 7 0A4 4 0 1 1 17 14v6H7z"/><path d="M7 17h10"/>',
+    cloche: '<path d="M4 17a8 8 0 0 1 16 0"/><path d="M2 17h20"/><path d="M12 9V6.5"/><path d="M6 20.5h12"/>',
+    basket: '<path d="M3 9h18l-2 11H5z"/><path d="M8 9l4-6 4 6"/><path d="M9 13v3M15 13v3"/>',
+    clean: '<path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M13.5 9.5l2.5 2.5"/>',
+    utv: '<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6"/><path d="M4 15v-4h5l2-5h5l2 5h2v4"/><path d="M11 11h7"/>',
+    mail: '<path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/>',
+    boat: '<path d="M2 13h20l-3 6H5z"/><path d="M8 13l8-9M6.5 6.5l3 3"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    pontoon: '<path d="M2 18h20"/><path d="M4 18v-3h16v3"/><path d="M6 15V9h12v6"/><path d="M5 9h14"/>',
+    golf: '<path d="M9 21V3l9 4-9 4"/><path d="M5 21h8"/>'
+  };
+  function ico(name) { return '<svg class="ff-ico" viewBox="0 0 24 24" aria-hidden="true">' + ICO[name] + '</svg>'; }
+  function dayLabel(iso, weekday) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: weekday || 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
+  /* Paying in full comes with one free perk, the guest's pick of early check-in
+     or late check-out (Adam, 2026-12-04). It replaced the 2.5% saving. The
+     other one can still be added at its normal price. */
+  function freeKey() { return paying() && !selectedPlan() ? (RF.fullPerk.value === 'late' ? 'late' : 'early') : ''; }
+  function earlyIn() { return freeKey() === 'early' || extraOn('early'); }
+  function lateOut() { return freeKey() === 'late' || extraOn('late'); }
+  function inTime() { return earlyIn() ? '11 AM' : '3 PM'; }
+  function outTime() { return lateOut() ? '3 PM' : '11 AM'; }
+  /* What each package comes with, shown under the package picker for the one that is selected. */
+  var PKG_INC = [['home', 'Lodging at Nick Lake Lodge'], ['tub', 'Access to Coach House and hot tub', 'Coach House and hot tub'], ['fish', 'Heated ice fishing experience'], ['chef', 'Private chef 5-course dinner'], ['basket', 'Grocery stocking'], ['clean', 'Squeaky clean guarantee']];
+  /* All-Inclusive is the same six with a fourth row added, so the box only grows when the guest toggles. */
+  var PKG_PLUS = [['cloche', 'Daily private chef services'], ['camera', 'Family photography session']];
+  /* A third entry is a shorter label for narrow phones, so no line runs past two rows. */
+  function incItem(it, cls) { return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + ico(it[0]) + '<span>' + (it[2] ? '<span class="ff-l">' + it[1] + '</span><span class="ff-s">' + it[2] + '</span>' : it[1]) + '</span></li>'; }
+  function syncWhen() {
+    reserveForm.querySelector('[data-ff-inc]').innerHTML = pkgInc().map(function (it) { return incItem(it, ''); }).join('') + (isAI() ? pkgPlus().map(function (it) { return incItem(it, 'is-plus'); }).join('') : '');
+    reserveForm.querySelector('[data-ff-in-time]').textContent = inTime() + (earlyIn() ? ' (early)' : '');
+    reserveForm.querySelector('[data-ff-out-time]').textContent = outTime() + (lateOut() ? ' (late)' : '');
+    reserveForm.querySelector('[data-ff-dinner-note]').hidden = !RF.dinnerNight.value;
+  }
+  var photoPrev = false, perkPrev = { early: false, late: false };
+  function isAI() { return RF.pkg.value === 'ai'; }
+  function isLodge() { return RF.pkg.value === 'lodge'; }
+  /* Family photography comes with All-Inclusive, and with both summer packages (Adam, 2026-12-05). */
+  function photoInc() { return isAI() || (SUMMER && !isLodge()); }
+  /* What All-Inclusive adds on top. In summer the photos are already in Signature and the pontoon is the All-Inclusive extra. */
+  function pkgPlus() { return SUMMER ? [['cloche', 'Daily private chef services'], ['pontoon', 'Pontoon for your stay']] : PKG_PLUS; }
+  /* The lodging pages build the included list from the season and the package. */
+  function pkgInc() {
+    if (!STAY) return PKG_INC;
+    var list = [['home', 'Lodging at Nick Lake Lodge'], ['tub', 'Access to Coach House and hot tub', 'Coach House and hot tub']];
+    if (SUMMER) list.push(['boat', 'Fishing boats and kayaks']);
+    if (!isLodge()) list.push(['chef', 'Private chef 5-course dinner'], ['basket', 'Grocery stocking']);
+    if (photoInc()) list.push(['camera', 'Family photography session']);
+    list.push(['clean', 'Squeaky clean guarantee']);
+    return list;
+  }
+  /* Shortest stay for the package picked, and what to say when the dates are shorter. */
+  function minNights() { return STAY ? (isAI() ? OFFER.aiMin : OFFER.minNights) : 0; }
+  function minMsg() {
+    if (isAI()) return OFFER.names.ai + ' is a ' + OFFER.aiMin + '-night minimum. Change your dates to see your price.';
+    return SUMMER ? (LODGE_ONLY ? 'Summer lodging' : OFFER.names.core) + ' is a ' + OFFER.minNights + '-night minimum. Change your dates to see your price.' : 'Winter lodging is a ' + OFFER.minNights + '-night minimum. Change your dates to see your price.';
+  }
+  /* Lodging-page add-ons. The private chef 5-course dinner (per plate) and
+     grocery stocking are for lodging only: both are already in Signature.
+     Golf is summer, the heated ice fishing setup is winter. The booking
+     service prices every one of these again from the same numbers. */
+  var chefTouched = false, golfTouched = false;
+  function chefOn() { return STAY && isLodge() && !!RF.addonChefDinner && RF.addonChefDinner.checked; }
+  function stayExtras() {
+    var rows = [], body = { chef_plates: 0, chef_kid_plates: 0, grocery: false, golf_players: 0, ice_fishing: false };
+    if (!STAY) return { rows: rows, body: body };
+    if (chefOn()) {
+      var a = Number(RF.chefPlates.value) || OFFER.chefMin, k = Number(RF.chefKidPlates.value) || 0;
+      body.chef_plates = a; body.chef_kid_plates = k;
+      rows.push(['Private chef 5-course dinner', a * OFFER.chefPlate + k * OFFER.chefKidPlate, (RF.dinnerNight.value || 'Evening to be decided') + '. ' + a + ' plates' + (k ? ', ' + k + " kids' plate" + (k > 1 ? 's' : '') : '') + ', gratuity included.', 'chef']);
+    }
+    if (isLodge() && RF.addonGrocery && RF.addonGrocery.checked) { body.grocery = true; rows.push(['Grocery stocking', OFFER.grocery, 'Stocked the morning you arrive.', 'basket']); }
+    if (OFFER.golf && RF.addonGolf && RF.addonGolf.checked) {
+      var g = Number(RF.golfPlayers.value) || 1;
+      body.golf_players = g;
+      rows.push(['Local golf', g * OFFER.golf, g + (g === 1 ? ' golfer' : ' golfers') + ', 18 holes with carts. ' + (RF.golfCourse.value || 'Course to be decided') + ', ' + (RF.golfDay.value || 'day to be decided') + '.', 'golf']);
+    }
+    if (OFFER.iceFishing && RF.addonIce && RF.addonIce.checked) { body.ice_fishing = true; rows.push(['Ice fishing experience', OFFER.iceFishing, 'Turnkey heated ice fishing setup on Nick Lake.', 'fish']); }
+    return { rows: rows, body: body };
+  }
+  function syncStay() {
+    if (!STAY) return;
+    var lodge = isLodge(), q1 = function (sel) { return reserveForm.querySelector(sel); };
+    ['chef', 'grocery'].forEach(function (key) { var card = q1('[data-ff-sx="' + key + '"]'); if (card) card.hidden = !lodge; });
+    var chef = chefOn(), adults = Number(RF.adults.value) || 0;
+    q1('[data-ff-chef-tip]').hidden = !chef;
+    if (!chefTouched) { RF.chefPlates.value = String(Math.max(OFFER.chefMin, Math.min(OFFER.chefMax, adults))); RF.chefKidPlates.value = String(Math.min(10, Number(RF.children.value) || 0)); }
+    if (RF.addonGolf) {
+      q1('[data-ff-golf-tip]').hidden = !RF.addonGolf.checked;
+      if (!golfTouched) RF.golfPlayers.value = String(Math.max(1, Math.min(16, adults)));
+    }
+    q1('[data-ff-dinner-wrap]').hidden = lodge && !chef;
+  }
+  function groupSize() { return (Number(RF.adults.value) || 0) + (Number(RF.children.value) || 0); }
+  /* pay: straight to Stripe. ai: All-Inclusive inquiry. over: bigger than the lodge sleeps, sent as a request. */
+  /* pay: Signature, straight to Stripe. ai: All-Inclusive, which also goes to
+     Stripe: the guest pays the Signature price today (the stay is confirmed),
+     the card stays on file, and the All-Inclusive balance is charged once
+     Chef Joy confirms daily service. over: bigger than the lodge sleeps, sent
+     as a request with no payment. */
+  function mode() { return groupSize() > MAX_GUESTS ? 'over' : isAI() ? 'ai' : 'pay'; }
+  function paying() { return mode() !== 'over'; }
+  function extraOn(key) { var x = EXTRAS[key]; return !!(x.price && RF[x.field].checked && !(key === 'photo' && photoInc()) && key !== freeKey()); }
+  function showExtras() {
+    Object.keys(EXTRAS).forEach(function (key) {
+      var x = EXTRAS[key], card = reserveForm.querySelector('[data-ff-x="' + key + '"]');
+      card.hidden = !x.price;
+      if (x.price) card.querySelector('[data-ff-x-price]').textContent = key === 'photo' && photoInc() ? 'Included' : key === freeKey() ? 'Free when you pay in full' : '+' + money(x.price);
+    });
+    /* Pay in full: the card for the free perk is ticked and locked. Switching the perk, or picking a payment plan, hands the choice back. */
+    ['early', 'late'].forEach(function (key) {
+      var f = RF[EXTRAS[key].field], free = freeKey() === key;
+      if (free && !f.disabled) { perkPrev[key] = f.checked; f.checked = true; f.disabled = true; }
+      else if (!free && f.disabled) { f.disabled = false; f.checked = perkPrev[key]; }
+    });
+    reserveForm.querySelector('[data-ff-perk]').hidden = !freeKey();
+    /* All-Inclusive comes with photography: the same card, ticked and locked. Going back to Signature restores the guest's own choice. */
+    if (photoInc() && !RF.addonPhoto.disabled) { photoPrev = RF.addonPhoto.checked; RF.addonPhoto.checked = true; RF.addonPhoto.disabled = true; }
+    else if (!photoInc() && RF.addonPhoto.disabled) { RF.addonPhoto.disabled = false; RF.addonPhoto.checked = photoPrev; }
+    reserveForm.querySelector('[data-ff-photo-label]').textContent = photoInc() ? 'Family photography comes with your ' + (STAY ? '' : 'All-Inclusive ') + 'package. Which day would you like your session?' : 'Which day would you like your session?';
+    /* The session day is asked once photography is in the stay: picked as an add-on, or included with All-Inclusive. */
+    reserveForm.querySelector('[data-ff-photo-tip]').hidden = !photoOn();
+  }
+  function photoOn() { return photoInc() || extraOn('photo'); }
+  fetch(ADDONS).then(function (r) { return r.json(); }).then(function (d) {
+    var list = d && Array.isArray(d.addOns) ? d.addOns : [];
+    list.forEach(function (a) {
+      Object.keys(EXTRAS).forEach(function (key) {
+        var x = EXTRAS[key];
+        if (a.id !== x.id) return;
+        var price = Number(String(a.price || '').replace(/[^0-9.]/g, ''));
+        if (!(price > 0)) return;
+        x.price = price; x.title = a.title || ''; x.itineraryTitle = a.itineraryTitle || ''; x.pricingUnit = a.pricingUnit || '';
+      });
+    });
+    showExtras(); updateTotal();
+  }).catch(function () {});
+
+  /* UTV: the regular booking flow's machine recommendation. On a paid booking
+     the rental is charged with the booking (Adam, 2026-12-04): the page sends
+     the riders and the days, and the booking service prices it from the same
+     table. If a machine is not available we sort it out with the guest after,
+     or refund the rental. A request with no payment still shows an estimate. */
+  var UTV_IMG = { four: '/images/utv-adventure/utv-machine-2.jpg', five: '/images/utv-adventure/utv-machine-4.jpg', six: '/images/utv-adventure/utv-machine-3.jpg' };
+  var UTV = CFG.utv.map(function (m) { return { key: m.key, label: m.label, seats: m.seats, price: m.price, day: m.day, img: UTV_IMG[m.key] }; });   /* price = 3 days, day = 1 day. The table lives in CONFIG in gen.py, and the booking service charges from the same one. */
+  function utvPick(riders) {
+    var need = Math.max(1, riders), best = null;
+    for (var a = 0; a <= 4; a++) for (var b = 0; b <= 4; b++) for (var c = 0; c <= 4; c++) {
+      var seats = 4 * a + 5 * b + 6 * c, n = a + b + c;
+      if (!n || seats < need) continue;
+      var cand = { counts: [a, b, c], cost: a * UTV[0].price + b * UTV[1].price + c * UTV[2].price, waste: seats - need, n: n };
+      if (!best || cand.cost < best.cost || (cand.cost === best.cost && (cand.waste < best.waste || (cand.waste === best.waste && cand.n < best.n)))) best = cand;
+    }
+    if (!best) return null;
+    best.label = UTV.map(function (m, i) { return best.counts[i] ? '(' + best.counts[i] + ') ' + m.label : ''; }).filter(Boolean).join(' + ');
+    best.dayCost = best.counts.reduce(function (sum, n, i) { return sum + n * UTV[i].day; }, 0);
+    return best;
+  }
+  /* Riders default to the whole group and follow it until the guest changes the number themselves. */
+  var ridersTouched = false;
+  (function () { var h = ''; for (var n = 1; n <= 16; n++) h += '<option value="' + n + '">' + n + (n === 1 ? ' rider' : ' riders') + '</option>'; RF.utvRiders.innerHTML = h; }());
+  function riders() {
+    if (!ridersTouched) RF.utvRiders.value = String(Math.max(1, Math.min(16, groupSize())));
+    return Number(RF.utvRiders.value) || 1;
+  }
+  function utvChoice() {
+    if (!RF.addonUtv.checked) return null;
+    var pick = utvPick(riders());
+    if (!pick) return null;
+    var three = RF.utvDays.value !== '1';
+    return { pick: pick, riders: riders(), days: three ? '3-day rental' : '1-day rental', est: three ? pick.cost : pick.dayCost };
+  }
+  function utvLine() {
+    var u = utvChoice();
+    return u ? u.days + ', ' + u.riders + ' riders, ' + u.pick.label + ', ' + (paying() ? '' : 'estimated ') + money(u.est) : '';
+  }
+  function syncUtv() {
+    /* The card teaser is always the lowest 1-day price, whatever the group size. */
+    reserveForm.querySelector('[data-ff-utv-from]').textContent = 'From ' + money(Math.min.apply(null, UTV.map(function (m) { return m.day; })));
+    var u = utvChoice(), pay = paying();
+    utvTip.hidden = !u;
+    /* More riders than guests is allowed (friends in town), but the guest is asked to confirm it. */
+    var flag = reserveForm.querySelector('[data-ff-riders-flag]'), extra = !!u && u.riders > groupSize();
+    flag.hidden = !extra;
+    if (!extra) RF.ridersOk.checked = false;
+    else reserveForm.querySelector('[data-ff-riders-text]').textContent = 'You picked ' + u.riders + ' riders, but your group is ' + groupSize() + (groupSize() === 1 ? ' guest' : ' guests') + '. Tick here to confirm ' + u.riders + ' riders is right.';
+    var agree = reserveForm.querySelector('[data-ff-utv-agree]');
+    if (!u) { agree.hidden = true; return; }
+    reserveForm.querySelector('[data-ff-utv-3]').textContent = '3-day rental, ' + money(u.pick.cost) + ' (best value)';
+    reserveForm.querySelector('[data-ff-utv-1]').textContent = '1-day rental, ' + money(u.pick.dayCost);
+    reserveForm.querySelector('[data-ff-utv-rec]').textContent = 'Based on your group of ' + u.riders + (u.riders === 1 ? ' rider' : ' riders') + ', we recommend:';
+    reserveForm.querySelector('[data-ff-utv-pics]').innerHTML = UTV.map(function (m, i) { return u.pick.counts[i] ? '<figure><img src="' + m.img + '" alt="" loading="lazy"><figcaption>(' + u.pick.counts[i] + ') ' + m.label + '</figcaption></figure>' : ''; }).join('');
+    reserveForm.querySelector('[data-ff-utv-text]').textContent = pay ? "Your UTV rental is charged with your booking today. If a machine isn't available for your dates, we'll work out another option with you or refund the rental." : "We'll confirm availability with our local provider within 24 hours. Nothing is charged until you approve it.";
+    agree.hidden = true;   /* no acknowledgement now that the rental is charged up front */
+    reserveForm.querySelector('[data-ff-utv-agree-text]').textContent = 'I acknowledge that ' + money(u.est) + ' plus tax is an estimated price. Once all parties approve, the card on file from this booking will be charged.';
+  }
+
+  /* Plates the group could add: adults past 8, then kids past whatever is left of the 8. */
+  function plateRoom() {
+    var adults = Number(RF.adults.value) || 0, kids = Number(RF.children.value) || 0;
+    return { adult: Math.max(0, adults - CFG.platesIncluded), kid: Math.max(0, kids - Math.max(0, CFG.platesIncluded - adults)) };
+  }
+  function quote() {
+    var room = plateRoom();
+    /* All-Inclusive prices a bigger group per night instead of per plate. */
+    var extraAdult = !isAI() && !isLodge() && RF.addAdultPlates.checked ? room.adult : 0;
+    var extraKid = !isAI() && !isLodge() && RF.addKidPlates.checked ? room.kid : 0;
+    var extraNights = currentStay ? extraNightsOf(currentStay) : 0;
+    /* Lodging pages: the live lodging figure, plus the package on top unless it is lodging only. */
+    var L = STAY && currentStay ? lodging(currentStay) : null;
+    var base = STAY ? (L == null ? 0 : L + (isLodge() ? 0 : OFFER.sigAdd)) : (current ? current.price : CFG.regularPrice);
+    var lines = [], extras = [], addOns = [], apiAdd = 0;
+    if (extraAdult) lines.push([extraAdult + ' extra adult plate' + (extraAdult > 1 ? 's' : '') + ' at dinner', extraAdult * CFG.adultPlate]);
+    if (extraKid) lines.push([extraKid + " kids' plate" + (extraKid > 1 ? 's' : '') + ' at dinner', extraKid * CFG.kidPlate]);
+    if (extraNights) lines.push(['5th night', extraNights * CFG.extraNight]);
+    Object.keys(EXTRAS).forEach(function (key) {
+      if (!extraOn(key)) return;
+      var x = EXTRAS[key];
+      extras.push([x.label, x.price, key === 'photo' ? (RF.photoDay.value || 'Day to be decided') + '.' : x.detail, x.ico || 'camera']);
+      addOns.push({ id: x.id, title: x.title, itineraryTitle: x.itineraryTitle, pricingUnit: x.pricingUnit });
+      apiAdd += x.price;
+    });
+    var sx = stayExtras();
+    sx.rows.forEach(function (r) { extras.push(r); });
+    var u = paying() ? utvChoice() : null;
+    if (u) extras.push(['UTV rental', u.est, u.days + ' for ' + u.riders + (u.riders === 1 ? ' rider' : ' riders') + '. ' + u.pick.label + '.', 'utv']);
+    var total = base;
+    lines.concat(extras).forEach(function (l) { total += l[1]; });
+    /* The booking service can still set a pay-in-full rate (planInfo.fullRate). For Ice Fish & Feast it is 0: the perk is free early check-in. */
+    var save = paying() && !selectedPlan() && planInfo.fullRate > 0 ? Math.round(total * planInfo.fullRate * 100) / 100 : 0;
+    var tax = Math.round((total - save) * TAX_RATE * 100) / 100;
+    return { base: base, lines: lines, extras: extras, addOns: addOns, total: total, save: save, tax: tax, grand: total - save + tax, extraAdult: extraAdult, extraKid: extraKid, utv: u ? { riders: u.riders, days: RF.utvDays.value === '1' ? 1 : 3 } : null, nights: currentStay ? currentStay.nights : 4,
+      /* Lodging pages: the lodging figure, whether it loaded, the add-on choices, and the total the booking service prices itself (everything but photography, early and late). */
+      lodging: L, priceOk: !STAY || L != null, sx: sx.body, stayTotal: Math.round((total - apiAdd) * 100) / 100 };
+  }
+  /* All-Inclusive estimate. It is an inquiry, so nothing here is charged: the
+     team confirms the total with the chef. 3-night base, a flat holiday add,
+     each night past 3, each guest past 8 per night, and the optional second
+     5-course dinner. Photography is included; early and late still add. */
+  function aiQuote() {
+    var nights = currentStay ? currentStay.nights : CFG.aiMinNights, room = plateRoom();
+    var holiday = !!(current && current.price > CFG.regularPrice);
+    var base = CFG.aiBase + (holiday ? CFG.aiHoliday : 0);
+    /* aiBase is the 3-night price and each night past 3 adds aiNight. 2 nights has its own round price, aiTwoNight. */
+    var stay = (nights <= 2 && CFG.aiTwoNight ? CFG.aiTwoNight + (holiday ? CFG.aiHoliday : 0) : base + (nights - 3) * CFG.aiNight), lines = [];
+    var Ls = STAY && currentStay ? lodging(currentStay) : null;
+    if (STAY) { holiday = false; base = stay = (Ls || 0) + OFFER.aiAdd3 + Math.max(0, nights - 3) * OFFER.aiNight; }
+    if (room.adult) lines.push(['Private chef service for ' + room.adult + ' more adult' + (room.adult > 1 ? 's' : '') + ', ' + nights + ' nights (' + money(CFG.aiAdult) + ' each per night)', room.adult * CFG.aiAdult * nights]);
+    if (room.kid) lines.push(['Private chef service for ' + room.kid + ' more kid' + (room.kid > 1 ? 's' : '') + ', ' + nights + ' nights (' + money(CFG.aiKid) + ' each per night)', room.kid * CFG.aiKid * nights]);
+    var upgrade = CFG.aiUpgrade + room.adult * CFG.aiUpgradeAdult;
+    /* One 5-course dinner is included; every other night's dinner is family-style and can be upgraded. */
+    var ups = Math.max(0, Math.min(nights - 1, Number(RF.aiUpgrades.value) || 0));
+    if (ups) lines.push([ups + ' more dinner' + (ups > 1 ? 's' : '') + ' upgraded to 5-course', ups * upgrade]);
+    var extras = [];
+    ['early', 'late'].forEach(function (key) { if (extraOn(key)) extras.push([EXTRAS[key].label, EXTRAS[key].price, EXTRAS[key].detail, EXTRAS[key].ico]); });
+    stayExtras().rows.forEach(function (r) { extras.push(r); });
+    var u = paying() ? utvChoice() : null;
+    if (u) extras.push(['UTV rental', u.est, u.days + ' for ' + u.riders + (u.riders === 1 ? ' rider' : ' riders') + '. ' + u.pick.label + '.', 'utv']);
+    var total = stay;
+    lines.concat(extras).forEach(function (l) { total += l[1]; });
+    var tax = Math.round(total * TAX_RATE * 100) / 100;
+    return { base: base, holiday: holiday, stay: stay, lines: lines, extras: extras, total: total, tax: tax, grand: total + tax, nights: nights, upgrade: upgrade, upgrades: ups, ok: STAY ? (nights >= OFFER.aiMin && Ls != null) : nights >= CFG.aiMinNights };
+  }
+  function syncPlates() {
+    var room = plateRoom();
+    function set(name, n, text) {
+      var wrap = RF[name].closest('label');
+      wrap.hidden = !n;
+      if (!n) RF[name].checked = false;
+      wrap.querySelector('span').textContent = text;
+    }
+    set('addAdultPlates', room.adult, 'Add ' + room.adult + ' adult plate' + (room.adult > 1 ? 's' : '') + ' (+' + money(room.adult * CFG.adultPlate) + ')');
+    set('addKidPlates', room.kid, 'Add ' + room.kid + " kids' plate" + (room.kid > 1 ? 's' : '') + ' (+' + money(room.kid * CFG.kidPlate) + ')');
+    platesBox.hidden = !(room.adult || room.kid);
+  }
+  function money2(n) { var c = Math.round(n * 100); return '$' + String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (c % 100 ? '.' + ('0' + (c % 100)).slice(-2) : ''); }
+  function shortDate(iso) { try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' }); } catch (e) { return ''; } }
+  /* The nights of the stay, for "which night is dinner?" */
+  function fillDinner(stay) {
+    var h = '<option value="">Not sure yet</option>';
+    nightsOf(stay).forEach(function (iso) {
+      var label = new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+      h += '<option value="' + label + '">' + label + '</option>';
+    });
+    RF.dinnerNight.innerHTML = h;
+    /* Photography can be any day of the stay, check-out day included. */
+    var p = '<option value="">Not sure yet</option>';
+    nightsOf(stay).concat([stay.out]).forEach(function (iso) { var label = dayLabel(iso); p += '<option value="' + label + '">' + label + '</option>'; });
+    RF.photoDay.innerHTML = p;
+    if (RF.golfDay) RF.golfDay.innerHTML = p;
+  }
+  function selectedPlan() {
+    var id = RF.payPlan ? RF.payPlan.value : '';
+    for (var i = 0; i < planInfo.plans.length; i++) if (planInfo.plans[i].id === id) return planInfo.plans[i];
+    return null;
+  }
+  function pct(rate) { return String(Math.round(rate * 1000) / 10) + '%'; }
+  function setFullLabel() { reserveForm.querySelector('[data-ff-full-label]').textContent = planInfo.fullRate > 0 ? 'Pay in full today and save ' + pct(planInfo.fullRate) : 'Pay in full today and get free early check-in or late check-out'; }
+  /* Payment plans for this check-in date, by the same rules as every other booking. */
+  function loadPlans(checkIn) {
+    planInfo = { plans: [], termsText: '', termsVersion: '', fullRate: 0 };
+    plansBox.innerHTML = '';
+    setFullLabel();
+    termsBox.hidden = true;
+    RF.planAgree.checked = false;
+    var full = reserveForm.querySelector('input[name="payPlan"][value=""]');
+    if (full) full.checked = true;
+    fetch(PLANS + encodeURIComponent(checkIn)).then(function (r) { return r.json(); }).then(function (d) {
+      var res = d && d.result ? d.result : {};
+      if (!currentStay || currentStay['in'] !== checkIn) return;
+      planInfo = { plans: Array.isArray(res.plans) ? res.plans : [], termsText: String(res.termsText || ''), termsVersion: String(res.termsVersion || ''), fullRate: Math.max(0, Math.min(0.2, Number(res.payInFullDiscount && res.payInFullDiscount.rate) || 0)) };
+      setFullLabel();
+      var h = '';
+      planInfo.plans.forEach(function (p) {
+        h += '<label class="ff-consent"><input type="radio" name="payPlan" value="' + String(p.id).replace(/[^a-z0-9_]/gi, '') + '"><span>' + String(p.label || '').replace(/[<>&]/g, '') + ': ' + String(p.description || '').replace(/[<>&]/g, '') + '</span></label>';
+      });
+      plansBox.innerHTML = h;
+      reserveForm.querySelector('[data-ff-terms-text]').textContent = planInfo.termsText;
+      updateTotal();
+    }).catch(function () {});
+  }
+  /* The form has three endings. Signature, up to 16 guests: pay through Stripe.
+     All-Inclusive: an inquiry, because the chef has to confirm the dates.
+     More than 16 guests: a request the team approves first. Only the first
+     one takes a payment. */
+  /* All-Inclusive balance: the full estimate less what is paid today at the Signature price. */
+  function aiBalance() {
+    var a = aiQuote(), q = quote(), rem = Math.max(0, a.total - q.total), tax = Math.round(rem * TAX_RATE * 100) / 100;
+    return { rem: rem, tax: tax, due: rem + tax };
+  }
+  function syncMode() {
+    var m = mode();
+    overBox.hidden = groupSize() <= MAX_GUESTS;
+    payBox.hidden = m === 'over';
+    reserveForm.querySelector('[data-ff-process]').hidden = m === 'over';
+    billBox.hidden = false;
+    var aq = aiQuote();
+    /* Summer packages on a 3-night stay: All-Inclusive is the only one offered, and the note says why. */
+    var aiOnlyStay = SUMMER && !LODGE_ONLY && !!currentStay && currentStay.nights < OFFER.minNights && currentStay.nights >= OFFER.aiMin;
+    var coreOpt = reserveForm.querySelector('[data-ff-pk="core"]');
+    if (SUMMER && !LODGE_ONLY && coreOpt) {
+      coreOpt.hidden = aiOnlyStay;
+      if (aiOnlyStay && !isAI()) { RF.pkg.value = 'ai'; aq = aiQuote(); }
+    }
+    var tooShort = STAY ? (aiOnlyStay || !!(currentStay && currentStay.nights < minNights())) : (isAI() && !aq.ok);
+    var minEl = reserveForm.querySelector('[data-ff-ai-min]');
+    if (STAY) minEl.textContent = aiOnlyStay ? currentStay.nights + ' nights is available with ' + OFFER.names.ai + ' only. ' + OFFER.names.core + ' is a ' + OFFER.minNights + '-night minimum.' : minMsg();
+    minEl.hidden = !tooShort;
+    aiTip.hidden = !tooShort;   /* only the minimum-stay note lives here now */
+    /* Dinner questions. All-Inclusive: which evening is the included 5-course, then how many of the other dinners to upgrade. */
+    reserveForm.querySelector('[data-ff-dinner-label]').textContent = isAI() ? 'Your package includes one 5-course dinner. Which evening would you like it?' : 'Which evening should your private chef arrive for your 5-course dinner?';
+    var upWrap = reserveForm.querySelector('[data-ff-up-wrap]'), others = Math.max(0, aq.nights - 1);
+    upWrap.hidden = !isAI() || !aq.ok || !others;
+    if (RF.aiUpgrades.options.length !== others + 1 || RF.aiUpgrades.getAttribute('data-each') !== String(aq.upgrade)) {
+      var keep = Math.min(others, Number(RF.aiUpgrades.value) || 0), oh = '<option value="0">None, keep them family-style</option>';
+      for (var n = 1; n <= others; n++) oh += '<option value="' + n + '">' + n + ' dinner' + (n > 1 ? 's' : '') + ' (+' + money(n * aq.upgrade) + ')</option>';
+      RF.aiUpgrades.innerHTML = oh; RF.aiUpgrades.value = String(keep); RF.aiUpgrades.setAttribute('data-each', String(aq.upgrade));
+    }
+    /* "Your 4th is free" is a Signature line. All-Inclusive just states the nights. */
+    if (currentStay) reserveForm.querySelector('[data-ff-stay-n]').textContent = isAI() ? currentStay.nights + ' nights' : stayLine(currentStay);
+    var aiEl = reserveForm.querySelector('[data-ff-pkg-ai]');
+    if (aiEl) aiEl.textContent = aq.ok ? money(aq.stay / aq.nights) + ' a night' : STAY ? OFFER.aiMin + '-night minimum' : '2-night minimum';
+    platesBox.hidden = isAI() || isLodge() || !(plateRoom().adult || plateRoom().kid);   /* All-Inclusive prices bigger groups per night instead */
+    termsBox.hidden = m === 'over' || !selectedPlan();
+    reserveBtn.textContent = m === 'over' ? 'Send Request' : 'Continue to Payment';
+    reserveFine.textContent = m === 'over'
+      ? 'Nothing is charged. We review your group and get back to you within 24 hours.'
+      : m === 'ai'
+      ? 'You pay securely with Stripe on the next page, and your dates are confirmed as soon as your payment goes through. We confirm daily private chef service with Chef Joy within 24 hours, then charge the All-Inclusive balance to your card on file.'
+      : 'You pay securely with Stripe on the next page. ' + (STAY ? 'Your dates are' : 'Your weekend is') + ' confirmed as soon as your payment goes through.';
+    /* All-Inclusive: the guest authorizes the balance before paying today's part. */
+    var bal = aiBalance();
+    reserveForm.querySelector('[data-ff-ai-agree]').hidden = m !== 'ai';
+    reserveForm.querySelector('[data-ff-ai-agree-text]').textContent = 'I authorize Schliesmann Estates to charge the card I use today for my All-Inclusive balance, estimated ' + money2(bal.due) + ' with tax, once daily private chef service is confirmed. If it cannot be confirmed, my stay continues as ' + OFFER.names.core + ' at the price I pay today.';
+    showExtras();
+    syncStay();
+    syncUtv();
+    syncWhen();
+  }
+  function billRow(name, value, cls, detail, icon) { return '<div class="ff-bill-row' + (icon ? ' has-ico' : '') + (cls ? ' ' + cls : '') + '">' + (icon ? ico(icon) : '') + '<span>' + name + (detail && !icon ? '<small>' + detail + '</small>' : '') + '</span><span>' + value + '</span>' + (detail && icon ? '<small>' + detail + '</small>' : '') + '</div>'; }
+  /* Under the total: the price per night on its own row, then how many nights. */
+  function perNight(amount, nights, note) { return '<div class="ff-bill-night"><span>Per night, before tax</span><b>' + money(amount) + '</b></div><p class="ff-bill-per">' + nights + ' night' + (nights === 1 ? '' : 's') + (note ? '. ' + note : '') + '</p>'; }
+  function guestsText() {
+    var a = Number(RF.adults.value) || 0, k = Number(RF.children.value) || 0;
+    return a + ' adult' + (a === 1 ? '' : 's') + (k ? ', ' + k + ' kid' + (k === 1 ? '' : 's') : '');
+  }
+  /* What is in the stay: an icon, the item, and a short line on what happens next, built from what the guest chose. */
+  function includedRows(ai) {
+    var h = '';
+    var dinner = RF.dinnerNight.value || 'Evening to be decided';
+    var pack = !STAY || !isLodge();   /* a package: the chef dinner and the groceries come with it */
+    h += billRow('Lodging accommodations', 'Included', 'is-inc', currentStay ? 'Check-in: ' + dayLabel(currentStay['in']) + ' at ' + inTime() + '<br>Check-out: ' + dayLabel(currentStay.out) + ' at ' + outTime() : '', 'home');
+    /* The free night gets its own line so the guest sees it: the 6th night of a full summer week, the 4th night of a winter Signature weekend. */
+    if (STAY && freeNight(currentStay)) {
+      var fv = Number(PRICES && PRICES[nightsOf(currentStay)[0]]) * (OFFER.markup || 1);
+      h += billRow('6th night free', 'Free', 'is-inc', 'Stay the full week and one night is on us.' + (fv > 0 ? ' A ' + money(Math.round(fv)) + ' value.' : ''), 'moon');
+    }
+    if (!STAY && !ai && currentStay && currentStay.nights >= 4) h += billRow('4th night free', 'Free', 'is-inc', 'Book 3 nights and your 4th is on us.', 'moon');
+    if (!STAY) h += billRow('Ice fishing experience', 'Included', 'is-inc', 'Turnkey heated ice fishing setup on Nick Lake.', 'fish');
+    if (SUMMER) h += billRow('Fishing boats and kayaks', 'Included', 'is-inc', 'Two fishing boats and two kayaks at the dock.', 'boat');
+    if (ai) h += billRow('Daily private chef services', 'Included', 'is-inc', 'Brunch, snacks and dinner each day. Gratuity included.', 'cloche');
+    if (pack) h += billRow('Private chef 5-course dinner', 'Included', 'is-inc', dinner + '. ' + (ai ? 'Gratuity included.' : CFG.platesIncluded + ' plates, gratuity included.'), 'chef');
+    if (ai || photoInc()) h += billRow('Family photography session', 'Included', 'is-inc', (RF.photoDay.value || 'Day to be decided') + '.', 'camera');
+    if (pack) h += billRow('Grocery stocking', 'Included', 'is-inc', 'Groceries delivered the morning ' + (currentStay ? 'of ' + dayLabel(currentStay['in']) : 'you arrive') + '.', 'basket');
+    if (SUMMER && ai) h += billRow('Pontoon for your stay', 'Included', 'is-inc', 'At the dock, ready when you arrive.', 'pontoon');
+    h += billRow('Squeaky clean guarantee', 'Included', 'is-inc', 'Not clean on arrival? $350 back. Terms apply.', 'clean');
+    return h;
+  }
+  /* Add-ons get their own box. On a paid booking the UTV is one of the priced rows; on a request it is an estimate. */
+  function addOnBox(extras) {
+    var rows = '', u = utvChoice(), pay = paying();
+    if (freeKey()) rows += billRow(EXTRAS[freeKey()].label, 'Included', 'is-inc', EXTRAS[freeKey()].detail + ' Free when you pay in full.', EXTRAS[freeKey()].ico);
+    if (u && !pay) rows += billRow('UTV rental', 'Est. ' + money(u.est), '', u.days + '. Recommended: ' + u.pick.label + '. Not charged until you approve it.', 'utv');
+    extras.forEach(function (l) { rows += billRow(l[0], '+' + money(l[1]), '', l[2], l[3]); });
+    return rows ? '<div class="ff-bill-sub"><h5>Add-ons</h5>' + rows + '</div>' : '';
+  }
+  /* ── Winter lodging only: "Same dates, more included" ──
+     Prices the guest's own dates and group two ways, before tax:
+       booked separately = lodging (the direct rule) + private chef 5-course
+         dinner for the group (6-plate minimum) + ice fishing + grocery stocking
+       Ice Fish & Feast  = that weekend's package price + a 5th night if picked
+         + plates past the 8 included
+     Shows only when Ice Fish & Feast really comes out at least $100 cheaper,
+     so a small group on a short stay never sees a claim that isn't true. */
+  function paintSwap() {
+    var box = reserveForm.querySelector('[data-ff-swap]');
+    if (!box) return;
+    box.hidden = true;
+    if (!STAY || SUMMER || !current || !currentStay) return;
+    if ((CFG.ffSold || []).indexOf(current.key) !== -1 || !(current.price > 0)) return;
+    var L = lodging(currentStay);
+    var adults = Number(RF.adults.value) || 0, kids = Number(RF.children.value) || 0;
+    if (L == null || adults < 1 || adults + kids > MAX_GUESTS) return;
+    var a = Math.max(OFFER.chefMin, Math.min(OFFER.chefMax, adults)), k = Math.min(10, kids);
+    var sep = L + a * OFFER.chefPlate + k * OFFER.chefKidPlate + OFFER.iceFishing + OFFER.grocery;
+    var room = plateRoom();
+    var ff = current.price + Math.max(0, currentStay.nights - 4) * CFG.extraNight + room.adult * CFG.adultPlate + room.kid * CFG.kidPlate;
+    var save = sep - ff;
+    if (save < 100) return;
+    /* Numbers only (built here, never from user text), so innerHTML is safe. */
+    box.querySelector('[data-ff-swap-sep]').innerHTML = 'Lodging, a private chef 5-course dinner for your group, ice fishing and grocery stocking come to <b>' + money(sep) + '</b> before tax when booked separately.';
+    box.querySelector('[data-ff-swap-ff]').innerHTML = 'Family Ice Fish &amp; Feast includes all of it for <b>' + money(ff) + '</b>. You save ' + money(save) + '.';
+    box.querySelector('[data-ff-swap-go]').href = '/fish-and-feast/weekends?in=' + currentStay['in'] + '&out=' + currentStay.out + '&a=' + adults + '&k=' + kids;
+    box.hidden = false;
+  }
+  function updateTotal() {
+    paintSwap();
+    var q = quote(), h = '';
+    var core = reserveForm.querySelector('[data-ff-pkg-core]');
+    if (STAY) {
+      var lodgeEl = reserveForm.querySelector('[data-ff-pkg-lodge]');
+      if (lodgeEl) lodgeEl.textContent = q.lodging == null ? '' : money(q.lodging / q.nights) + ' a night';
+      if (core) core.textContent = q.lodging == null ? '' : money((q.lodging + OFFER.sigAdd) / q.nights) + ' a night';
+      if (!q.priceOk) { billBox.innerHTML = '<p class="ff-bill-per" style="text-align:left">We could not load the price for these dates. Please refresh the page, or call (715) 600-2447.</p>'; return; }
+      if (currentStay && currentStay.nights < minNights()) { billBox.innerHTML = '<p class="ff-bill-per" style="text-align:left">' + minMsg() + '</p>'; return; }
+    } else if (core) core.textContent = money(q.base / q.nights) + ' a night';
+    /* Lodging pages: say the cleaning fee is in the price, and name the free night. */
+    var stayNote = STAY ? [OFFER.rule === 'direct' ? 'Cleaning fee included.' : '', freeNight(currentStay) ? 'Your 6th night is free.' : ''].filter(Boolean).join(' ') : '';
+    if (isAI()) {
+      var a = aiQuote();
+      if (!a.ok) { billBox.innerHTML = '<p class="ff-bill-per" style="text-align:left">All-Inclusive is a 2-night minimum. Change your dates to see your estimate.</p>'; return; }
+      h += includedRows(true);
+      h += billRow((STAY ? OFFER.names.ai : 'Ice Fish &amp; Feast All-Inclusive') + ' total, ' + a.nights + ' nights' + (a.holiday ? ', holiday weekend' : ''), STAY ? money2(a.stay) : money(a.stay), 'is-offer is-pkg', stayNote);
+      a.lines.forEach(function (l) { h += billRow(l[0], '+' + money(l[1])); });
+      h += addOnBox(a.extras);
+      var pays = paying(), bal = aiBalance(), taxAll = pays ? q.tax + bal.tax : a.tax, saveNow = pays ? q.save : 0;
+      h += billRow('Subtotal', money2(a.total), 'is-offer');
+      if (saveNow) h += billRow('Pay in full savings (' + pct(planInfo.fullRate) + ') on today\'s payment', '-' + money2(saveNow), 'is-save');
+      h += billRow('Sales tax (WI 5.5%)', money2(taxAll));
+      h += '<div class="ff-bill-total"><span>' + (pays ? 'Your total' : 'Estimated total') + '</span><b>' + money2(a.total - saveNow + taxAll) + '</b></div>';
+      h += perNight((a.total - saveNow) / a.nights, a.nights, pays ? '' : 'Not charged today.');
+      if (pays) {
+        /* Today the guest pays the Signature price, which confirms the stay. The rest waits for the chef. */
+        var aplan = selectedPlan();
+        if (aplan) {
+          h += billRow('Due today', money2(Math.round(q.grand * aplan.depositShare * 100) / 100), 'is-due', 'Confirms your stay at the Signature price.');
+          (aplan.installments || []).forEach(function (it) { h += billRow('Due ' + shortDate(it.dueAt), money2(Math.round(q.grand * it.share * 100) / 100)); });
+        } else h += billRow('Due today', money2(q.grand), 'is-due', 'Confirms your stay at the Signature price.');
+        h += billRow('After Chef Joy confirms daily service', money2(bal.due), '', 'Charged to your card on file, usually within 24 hours.');
+      }
+      billBox.innerHTML = h;
+      return;
+    }
+    /* The full-value figure is worked out for a regular weekend of 4 nights, so it shows only there. */
+    if (!STAY && CFG.fullValue && q.base === CFG.regularPrice && q.nights >= 4) h += billRow('Full value', '<s>' + money(CFG.fullValue) + '</s>', 'is-value');
+    h += includedRows(false);
+    if (STAY) h += billRow((isLodge() ? 'Lodging' : OFFER.names.core) + ' total, ' + q.nights + ' nights', money2(q.base), 'is-offer is-pkg', stayNote);
+    else h += billRow('Ice Fish &amp; Feast Signature total' + (q.base > CFG.regularPrice ? ', holiday weekend' : ''), money(q.base), 'is-offer is-pkg');
+    q.lines.forEach(function (l) { h += billRow(l[0], '+' + money(l[1])); });
+    h += addOnBox(q.extras);
+    h += billRow('Subtotal', money2(q.total), 'is-offer');
+    if (q.save) h += billRow('Pay in full savings (' + pct(planInfo.fullRate) + ')', '-' + money2(q.save), 'is-save');
+    h += billRow('Sales tax (WI 5.5%)', money2(q.tax));
+    h += '<div class="ff-bill-total"><span>Your total</span><b>' + money2(q.grand) + '</b></div>';
+    h += perNight((q.total - q.save) / q.nights, q.nights, '');
+    var plan = selectedPlan();
+    if (plan && paying()) {
+      var dueNow = Math.round(q.grand * plan.depositShare * 100) / 100;
+      h += billRow('Due today', money2(dueNow), 'is-due');
+      (plan.installments || []).forEach(function (it) {
+        h += billRow('Due ' + shortDate(it.dueAt), money2(Math.round(q.grand * it.share * 100) / 100));
+      });
+    }
+    billBox.innerHTML = h;
+  }
+  /* Any change in the form can move the price, the header times or the breakdown, so everything is redrawn together. */
+  if (STAY) (function () {
+    var q1 = function (sel) { return reserveForm.querySelector(sel); }, h = '', n;
+    for (n = OFFER.chefMin; n <= OFFER.chefMax; n++) h += '<option value="' + n + '">' + n + ' plates</option>';
+    RF.chefPlates.innerHTML = h;
+    h = '';
+    for (n = 0; n <= 10; n++) h += '<option value="' + n + '">' + (n ? n + " kids' plate" + (n > 1 ? 's' : '') : 'None') + '</option>';
+    RF.chefKidPlates.innerHTML = h;
+    q1('[data-ff-chef-price]').textContent = money(OFFER.chefPlate) + ' a plate';
+    q1('[data-ff-chef-note]').textContent = OFFER.chefMin + '-plate minimum, up to ' + OFFER.chefMax + '. Kids under 12 are ' + money(OFFER.chefKidPlate) + ' a plate. Fewer than ' + OFFER.chefMin + ' or more than ' + OFFER.chefMax + "? Call or text (715) 600-2447 and we'll set it up.";
+    q1('[data-ff-grocery-price]').textContent = '+' + money(OFFER.grocery);
+    if (RF.addonGolf) {
+      h = '';
+      for (n = 1; n <= 16; n++) h += '<option value="' + n + '">' + n + (n === 1 ? ' golfer' : ' golfers') + '</option>';
+      RF.golfPlayers.innerHTML = h;
+      q1('[data-ff-golf-price]').textContent = money(OFFER.golf) + ' a golfer';
+    }
+    if (RF.addonIce) q1('[data-ff-ice-price]').textContent = '+' + money(OFFER.iceFishing);
+    /* /book/summer?pkg=lodging (the "Explore Lodging Only" button): lodging only, no package picker. */
+    if (SUMMER && LODGE_ONLY) {
+      RF.pkg.value = 'lodge';
+      var opts = q1('[data-ff-pkg-opts]'), ttl = opts && opts.parentNode.querySelector('legend');
+      if (opts) opts.hidden = true;
+      if (ttl) ttl.textContent = 'Your stay';
+      var back = root.querySelector('.ff-back a');
+      if (back) { back.setAttribute('href', '/select-season'); back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All seasons'; }
+      var h1 = root.querySelector('.ff-wk-h1');
+      if (h1) h1.textContent = 'Summer lodging, pick your week';
+    }
+  }());
+  reserveForm.addEventListener('change', function (e) {
+    if (e.target && (e.target.name === 'adults' || e.target.name === 'children')) syncPlates();
+    if (e.target && e.target.name === 'utvRiders') ridersTouched = true;
+    if (e.target && (e.target.name === 'chefPlates' || e.target.name === 'chefKidPlates')) chefTouched = true;
+    if (e.target && e.target.name === 'golfPlayers') golfTouched = true;
+    syncMode();
+    updateTotal();
+  });
+  syncPlates();
+  syncMode();
+  updateTotal();
+
+  root.querySelectorAll('[data-choose]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var w = byKey(btn.getAttribute('data-choose'));
+      if (!w || !w.open.length) return;
+      current = w;
+      var picked = picks[w.key] || null;
+      if (!picked) {
+        /* No dates yet: point at the row's calendar instead of opening the form */
+        var card = btn.closest('.ff-wk'), note = card && card.querySelector('.ff-wk-arrive');
+        if (note) { note.textContent = 'Tap your check-in and check-out days first.'; note.classList.add('is-nudge'); }
+        return;
+      }
+      currentStay = picked;
+      var m = openModal('reserve');
+      m.querySelector('[data-ff-body]').hidden = false;
+      m.querySelector('[data-ff-done]').hidden = true;
+      m.querySelector('[data-ff-in-day]').textContent = dayLabel(picked['in'], 'short');
+      m.querySelector('[data-ff-out-day]').textContent = dayLabel(picked.out, 'short');
+      m.querySelector('[data-ff-stay-n]').textContent = stayLine(picked);
+      RF.arrival.value = picked['in'] + '|' + picked.out;
+      fillDinner(picked);
+      loadPlans(picked['in']);
+      syncPlates();
+      syncMode();
+      updateTotal();
+      track('InitiateCheckout', { content_name: OFFER.title, content_category: w.label || w.dates, value: STAY ? (lodging(picked) || 0) : w.price, currency: 'USD' });
+    });
+  });
+
+
+  root.querySelectorAll('[data-ff-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = openModal(btn.getAttribute('data-ff-open'));
+      if (!m) return;
+      m.querySelector('[data-ff-body]').hidden = false;
+      m.querySelector('[data-ff-done]').hidden = true;
+    });
+  });
+
+  /* ── Form submits ── */
+  function fields(form) {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      out[el.name] = el.value;
+    });
+    return out;
+  }
+  function validEmail(v) { return /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(String(v || '').trim()); }
+  /* Common slips in the part after the @. Returns the corrected address, or '' when nothing looks off. */
+  var EMAIL_FIXES = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cmo': 'gmail.com', 'gmail.comm': 'gmail.com', 'gmaill.com': 'gmail.com',
+    'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yahoo.co': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmail.co': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outloo.com': 'outlook.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'icloud.co': 'icloud.com', 'aol.con': 'aol.com', 'comcast.con': 'comcast.net', 'me.con': 'me.com' };
+  function emailFix(v) {
+    var at = String(v || '').trim().split('@');
+    if (at.length !== 2) return '';
+    var d = at[1].toLowerCase(), fixed = EMAIL_FIXES[d] || (/\.(con|cmo|comm|vom|xom|c0m)$/.test(d) ? d.replace(/\.[a-z0-9]+$/, '.com') : '');
+    return fixed && fixed !== d ? at[0] + '@' + fixed : '';
+  }
+  function validPhone(v) { var d = String(v || '').replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }
+  /* Mark the fields that need fixing in red, and clear the mark as soon as the guest touches one. */
+  function flagBad(form, names) {
+    Array.prototype.forEach.call(form.querySelectorAll('.is-bad'), function (el) { el.classList.remove('is-bad'); });
+    var first = null;
+    names.forEach(function (name) {
+      var el = form.elements[name];
+      if (!el || !el.classList) return;
+      var target = el.type === 'checkbox' ? (el.closest('label') || el) : el;
+      target.classList.add('is-bad');
+      if (!first) first = target;
+    });
+    if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  root.addEventListener('input', function (e) { var t = e.target; if (!t || !t.classList) return; t.classList.remove('is-bad'); var l = t.closest && t.closest('label.is-bad'); if (l) l.classList.remove('is-bad'); });
+  root.addEventListener('change', function (e) { var t = e.target, l = t && t.closest && t.closest('label.is-bad'); if (l) l.classList.remove('is-bad'); });
+
+  /* Where the visitor is and how they got here, for the Guestbook sheet */
+  function tracking() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { q = null; }
+    var get = function (k) { return (q && q.get(k)) || ''; };
+    return { page: window.location.origin + window.location.pathname, utmSource: get('utm_source'), utmMedium: get('utm_medium'), utmCampaign: get('utm_campaign') };
+  }
+  /* One id per filled-in form, kept across retries so a retry cannot add a second row */
+  function newId() {
+    try { if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID(); } catch (e) {}
+    return 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function send(kind, payload) {
+    payload.kind = kind;
+    var t = tracking();
+    for (var k in t) payload[k] = t[k];
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; }); });
+  }
+
+  /* ── Stripe checkout ──
+     The booking service works the price out again from the dates, the group
+     and the plates (never from the numbers on this page), creates the Stripe
+     session and sends back its address. The lead is written to the Guestbook
+     first, so an abandoned checkout still leaves a name to follow up with.
+     No email is sent on this path. */
+  function startCheckout(form, data, q, plan, say) {
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Preparing secure checkout...';
+    var adults = Number(data.adults) || 0, kids = Number(data.children) || 0;
+    var body = {
+      season: 'winter', package_id: 'signature',
+      check_in: data.checkIn, check_out: data.checkOut,
+      adults: adults, children: kids, guests: adults + kids, pets: 0,
+      add_ons: q.addOns,
+      add_on_meta: {},
+      payment_option: 'pay_in_full',
+      customer: { firstName: data.first, lastName: data.last, email: data.email, phone: data.phone },
+      fish_feast: { weekend: data.weekend, extra_adult_plates: q.extraAdult, extra_kid_plates: q.extraKid, utv: q.utv, utv_card_on_file: data.aiRequested === 'yes', notes: [data.freePerk === 'early' ? 'EARLY CHECK-IN 11 AM INCLUDED (paid in full)' : data.freePerk === 'late' ? 'LATE CHECK-OUT 3 PM INCLUDED (paid in full)' : '', data.aiRequested === 'yes' ? 'ALL-INCLUSIVE REQUESTED: estimate ' + money(data.aiTotal) + ', balance ' + money(data.aiBalance) + ' plus tax to card on file after chef confirms' : '', data.dinnerNight ? 'Chef dinner night: ' + data.dinnerNight : 'Chef dinner night: not picked', data.photoDay ? 'Photo session day: ' + data.photoDay : '', data.notes || ''].filter(Boolean).join('. ') }
+    };
+    if (STAY) {
+      /* Lodging pages: the booking service prices lodging from the live calendar and adds what is listed here. */
+      body.season = SUMMER ? 'summer' : 'winter';
+      var chefNote = q.sx.chef_plates || data.pkg !== 'lodge' ? (data.dinnerNight ? 'Chef dinner night: ' + data.dinnerNight : 'Chef dinner night: not picked') : '';
+      body.direct_stay = {
+        offer: OFFER.kind, pkg: data.pkg === 'lodge' ? 'lodging' : 'signature',
+        all_inclusive: data.aiRequested === 'yes', card_on_file: data.aiRequested === 'yes',
+        extra_adult_plates: q.extraAdult, extra_kid_plates: q.extraKid,
+        chef_plates: q.sx.chef_plates, chef_kid_plates: q.sx.chef_kid_plates, grocery: q.sx.grocery, golf_players: q.sx.golf_players, ice_fishing: q.sx.ice_fishing,
+        utv: q.utv, expected_total: q.stayTotal,
+        notes: [data.freePerk === 'early' ? 'EARLY CHECK-IN 11 AM INCLUDED (paid in full)' : data.freePerk === 'late' ? 'LATE CHECK-OUT 3 PM INCLUDED (paid in full)' : '', data.aiRequested === 'yes' ? 'ALL-INCLUSIVE REQUESTED: estimate ' + money(data.aiTotal) + ', balance ' + money(data.aiBalance) + ' plus tax to card on file after chef confirms' : '', chefNote, q.sx.golf_players ? 'Golf: ' + (data.golfCourse || 'course not picked') + ', ' + (data.golfDay || 'day not picked') : '', data.askDailyChef === 'yes' ? 'ASKED FOR A DAILY PRIVATE CHEF QUOTE' : '', data.photoDay ? 'Photo session day: ' + data.photoDay : '', data.notes || ''].filter(Boolean).join('. ')
+      };
+      delete body.fish_feast;
+    }
+    if (plan) {
+      body.payment_plan = plan.id;
+      body.payment_plan_consent = { accepted: true, version: planInfo.termsVersion, text: 'I agree to the payment plan terms above and authorize the remaining payments to be charged to my card on the dates shown.' };
+    }
+    function fail(msg) { say(msg); btn.disabled = false; btn.textContent = label; }
+    send('reserve', data).catch(function () {}).then(function () {
+      return fetch(CHECKOUT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (res.ok && res.j && res.j.url) {
+        track('AddPaymentInfo', { content_name: OFFER.title, value: q.grand, currency: 'USD' });
+        window.location.href = res.j.url;
+        return;
+      }
+      var err = (res.j && res.j.error) || '', why = (res.j && res.j.reason) || '';
+      if (err === 'fish_feast_invalid' && why === 'dates_unavailable') return fail('Those dates were just booked. Please close this and pick another weekend.');
+      if (err === 'direct_stay_invalid' && why === 'dates_unavailable') return fail('Those dates were just booked. Please close this and pick other dates.');
+      if (err === 'direct_stay_invalid' && why === 'price_changed') return fail('The price for these dates just updated. Please refresh the page and pick your dates again.');
+      if (err === 'payment_plan_invalid') return fail('That payment plan is not available for these dates. Please choose pay in full.');
+      if (err === 'Invalid checkout request') return fail('Please check your email and phone number, then try again.');
+      fail('We could not start checkout. Please call or text (715) 600-2447 and we will book you by phone.');
+    }).catch(function () {
+      fail('We could not start checkout. Please call or text (715) 600-2447 and we will book you by phone.');
+    });
+  }
+
+  root.querySelectorAll('form[data-ff-form]').forEach(function (form) {
+    var kind = form.getAttribute('data-ff-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = fields(form);
+      var box = form.closest('.ff-modal-box');
+      var err = form.querySelector('[data-ff-err]') || (form.parentNode.querySelector('[data-ff-msg]'));
+      var say = function (t) { if (err) err.textContent = t; };
+      say('');
+
+      flagBad(form, []);
+      if (kind === 'reserve') {
+        /* Every contact field is checked together, so the guest sees all that needs fixing at once. */
+        var bad = [], fix = emailFix(data.email);
+        if (!data.first) bad.push('first');
+        if (!data.last) bad.push('last');
+        if (!validEmail(data.email) || fix) bad.push('email');
+        if (!validPhone(data.phone)) bad.push('phone');
+        if (bad.length) {
+          flagBad(form, bad);
+          return say(fix ? 'Please check your email. Did you mean ' + fix + '?' : bad.indexOf('email') >= 0 && bad.length === 1 ? 'Please enter a valid email address.' : bad.indexOf('phone') >= 0 && bad.length === 1 ? 'Please enter a valid phone number, with area code.' : 'Please fix the fields marked in red.');
+        }
+      } else if (kind !== 'interest') {
+        if (!data.first || !data.last || !data.phone) return say('Please fill in your name and phone.');
+      }
+      if (kind === 'interest' && !data.first) return say('Please add your first name.');
+      if (!validEmail(data.email)) return say('Please enter a valid email.');
+      if (kind === 'inquiry' && !data.checkIn) return say('Please pick a check-in date.');
+      if (kind === 'reserve') {
+        if (!current || !currentStay || !data.arrival) return say('Please close this and tap your dates on the row.');
+        var parts = data.arrival.split('|');
+        data.weekend = (current.label ? current.label + ', ' : '') + current.dates;
+        data.checkIn = parts[0];
+        data.checkOut = parts[1];
+        data.packagePrice = current.price;
+        data.extraNights = extraNightsOf(currentStay);
+        data.nightsInDates = 'yes';
+        var q = quote();
+        if (STAY) {
+          if (!q.priceOk) return say('We could not load the price for these dates. Please refresh the page, or call (715) 600-2447.');
+          if (currentStay.nights < minNights()) return say(minMsg());
+          data.offer = OFFER.kind;
+          data.pkgName = OFFER.names[RF.pkg.value] || '';
+          data.stayText = q.extras.map(function (l) { return l[0] + ' +' + money(l[1]) + (l[2] ? ' (' + l[2] + ')' : ''); }).join('; ');
+        }
+        data.total = q.total;
+        data.extraAdultPlates = q.extraAdult;
+        data.extraKidPlates = q.extraKid;
+        data.utvText = utvLine();
+        data.priced = q.lines.concat(q.extras).map(function (l) { return l[0] + ' +' + money(l[1]); }).join(', ');
+        if (!photoOn()) data.photoDay = '';
+        var how = mode(), uc = utvChoice();
+        if (uc && uc.riders > groupSize() && !RF.ridersOk.checked) { flagBad(form, ['ridersOk']); return say('Please confirm your rider count under the UTV rental. It is higher than your guest count.'); }
+        if (how === 'over') {
+          data.overCapacity = 'yes';
+          if (isAI()) {
+            var oq = aiQuote();
+            data.allInclusive = 'yes'; data.aiTotal = oq.total; data.aiNights = oq.nights;
+            if (oq.upgrades) data.aiUpgrade = 'yes';
+            data.priced = oq.lines.concat(oq.extras).map(function (l) { return l[0] + ' +' + money(l[1]); }).join(', ');
+          }
+        } else {
+          if (how === 'ai') {
+            var aq = aiQuote();
+            if (!aq.ok) return say('All-Inclusive is a 2-night minimum.');
+            if (!RF.aiAgree.checked) { flagBad(form, ['aiAgree']); return say('Please tick the box authorizing your All-Inclusive balance.'); }
+            data.aiRequested = 'yes';
+            data.aiTotal = aq.total;
+            data.aiBalance = Math.max(0, aq.total - q.total);
+            data.aiNights = aq.nights;
+            if (aq.upgrades) data.aiUpgrade = 'yes';
+            data.aiPriced = aq.lines.concat(aq.extras).map(function (l) { return l[0] + ' +' + money(l[1]); }).join(', ');
+          }
+          var plan = selectedPlan();
+          if (plan && !RF.planAgree.checked) { flagBad(form, ['planAgree']); return say('Please agree to the payment plan terms to use a payment plan.'); }
+          if (!RF.processAgree.checked) { flagBad(form, ['processAgree']); return say('Please tick the box about verifying your identity and signing the rental agreement.'); }
+          if (utvChoice()) data.utvCharged = 'yes';
+          if (freeKey()) { data.freePerk = freeKey(); data.priced = (data.priced ? data.priced + ', ' : '') + EXTRAS[freeKey()].label + ' included (paid in full)'; }
+          if (!form._ffId) form._ffId = newId();
+          data.submissionId = form._ffId;
+          data.checkout = 'yes';
+          data.payPlan = plan ? plan.id : 'pay in full';
+          return startCheckout(form, data, q, plan, say);
+        }
+      }
+
+      if (!form._ffId) form._ffId = newId();
+      data.submissionId = form._ffId;
+
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending...';
+
+      send(kind, data).then(function () {
+        form._ffId = null;
+        if (kind === 'interest') {
+          form.hidden = true;
+          say("Thanks. We'll send the Chef's Choice winter menu as soon as it's ready.");
+          track('Lead', { content_name: 'Ice Fish & Feast interest' });
+          return;
+        }
+        box.querySelector('[data-ff-body]').hidden = true;
+        var done = box.querySelector('[data-ff-done]');
+        done.querySelector('[data-ff-name]').textContent = data.first;
+        var wk = done.querySelector('[data-ff-done-wk]');
+        if (wk) wk.textContent = data.weekend;
+        var lead = done.querySelector('[data-ff-done-lead]'), next = done.querySelector('[data-ff-done-next]');
+        if (lead) lead.textContent = data.allInclusive ? 'We have your All-Inclusive inquiry for' : 'We have your request for';
+        if (next) next.textContent = data.allInclusive ? "We'll check with Chef Joy and send your total within 24 hours." : data.overCapacity ? "We'll go over your group with you and confirm within 24 hours." : "We'll be in touch within 24 hours.";
+        done.hidden = false;
+        track('Lead', { content_name: kind === 'reserve' ? 'Ice Fish & Feast reserve request' : 'All-Inclusive inquiry', value: data.total || 0, currency: 'USD' });
+        form.reset();
+        if (kind === 'reserve') { syncPlates(); syncMode(); updateTotal(); }
+      }).catch(function (error) {
+        say((error && error.message) || 'Something went wrong. Please call (715) 600-2447.');
+      }).then(function () {
+        btn.disabled = false; btn.textContent = label;
+      });
+    });
+  });
+}());
+</script>

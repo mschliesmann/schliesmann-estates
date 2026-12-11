@@ -1,0 +1,388 @@
+/* ============================================================
+   SCHLIESMANN ESTATES — Global stylesheet (Next.js)
+   Ported from Squarespace Design > Custom CSS (extracted
+   2026-06-09, squarespace-export/custom-css.css).
+   Squarespace-specific selectors (.sqs-*, #block-*,
+   #collection-*, .fluid-engine, newsletter-form-*) were
+   dropped; page-scoped sections move into their page's CSS
+   when each page is rebuilt.
+   Fonts load via next/font in app/layout.jsx — no @import.
+   ============================================================ */
+
+/* ============================================================
+   1. CSS VARIABLES
+   Single source of truth for all brand colors and spacing.
+   Reference these everywhere — never hardcode hex values.
+   ============================================================ */
+
+:root {
+  /* --- Primary Palette --- */
+  --se-deep-forest: #1E271D;   /* headers, footers, body text, strong contrast */
+  --se-olive:       #344432;   /* secondary headings, dark accents */
+  --se-sage:        #707D6C;   /* muted labels, dividers, supporting text */
+  --se-cream:       #F3EFE6;   /* default page background */
+  --se-cream-muted: rgba(243,239,230,0.75); /* used in booking steps */
+
+  /* --- Secondary Palette --- */
+  --se-taupe:       #9C8E7A;   /* subtle borders, secondary elements */
+  --se-earth:       #3A2E24;   /* deep warm accent, hover states */
+  --se-slate:       #6F8FA3;   /* informational accents, links */
+  --se-rust:        #A35D3C;   /* warm highlight, use sparingly */
+  --se-gold:        #B59A5C;   /* primary CTA background, key highlights */
+
+  /* --- Typography ---
+     --font-heading / --font-body are defined by next/font on
+     <html>. These fallbacks only apply if fonts fail to load. */
+
+  /* --- Booking Tokens --- */
+  --se-site-booking-heading-font: var(--font-heading);
+  --se-site-booking-body-font: var(--font-body);
+  --se-site-booking-step-title-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  --se-site-booking-step-body-size: 1rem;
+  --se-site-booking-subtext-size: 1rem;
+  --se-site-booking-label-size: 0.78rem;
+  --se-site-booking-button-size: 0.95rem;
+  --se-site-booking-heading-color: var(--se-cream);
+  --se-site-booking-body-color: var(--se-cream);
+  --se-site-booking-muted-color: var(--se-cream-muted);
+
+  /* --- Spacing Scale --- */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  32px;
+  --space-lg:  64px;
+  --space-xl:  96px;
+
+  /* --- Transitions --- */
+  --transition-base: 200ms ease;
+}
+
+
+/* ============================================================
+   2. GLOBAL RESET & BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--se-deep-forest);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ============================================================
+   3. TYPOGRAPHY
+   Poppins 500 for all heading levels.
+   Inter 300 for body, captions, and subheadings.
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--se-deep-forest);
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.875rem); }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-top: 0;
+  margin-bottom: 1.25em;
+  color: var(--se-deep-forest);
+}
+
+/* Subheadings / eyebrow labels — small uppercase Inter */
+.se-eyebrow,
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--se-sage);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Muted supporting text */
+.se-caption {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.875rem;
+  color: var(--se-sage);
+  line-height: 1.5;
+}
+
+/* Links — understated, no underline by default */
+a {
+  color: var(--se-deep-forest);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+a:hover {
+  color: var(--se-gold);
+}
+
+
+/* ============================================================
+   4. BUTTONS
+   Two variants: primary (gold fill) and secondary (outlined).
+   ============================================================ */
+
+.se-btn-primary,
+.se-btn-secondary {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 14px 32px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    opacity var(--transition-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* --- Primary CTA: Muted Gold fill, Deep Forest text --- */
+.se-btn-primary {
+  background-color: var(--se-gold);
+  color: var(--se-deep-forest);
+  border: 1.5px solid var(--se-gold);
+}
+
+.se-btn-primary:hover {
+  background-color: var(--se-earth);
+  border-color: var(--se-earth);
+  color: var(--se-cream);
+}
+
+/* --- Secondary CTA: Outlined, Deep Forest border and text --- */
+.se-btn-secondary {
+  background-color: transparent;
+  color: var(--se-deep-forest);
+  border: 1.5px solid var(--se-deep-forest);
+}
+
+.se-btn-secondary:hover {
+  background-color: var(--se-deep-forest);
+  color: var(--se-cream);
+}
+
+/* On dark backgrounds wrap the button in a .se-section--dark parent */
+.se-section--dark .se-btn-secondary {
+  border-color: var(--se-cream);
+  color: var(--se-cream);
+}
+
+.se-section--dark .se-btn-secondary:hover {
+  background-color: var(--se-cream);
+  color: var(--se-deep-forest);
+}
+
+
+/* ============================================================
+   5. SECTION BACKGROUNDS
+   ============================================================ */
+
+.se-section--cream {
+  background-color: var(--se-cream);
+}
+
+.se-section--dark {
+  background-color: var(--se-deep-forest);
+  color: var(--se-cream);
+}
+
+.se-section--dark h1,
+.se-section--dark h2,
+.se-section--dark h3,
+.se-section--dark h4,
+.se-section--dark h5,
+.se-section--dark h6,
+.se-section--dark p {
+  color: var(--se-cream);
+}
+
+.se-section--olive {
+  background-color: var(--se-olive);
+  color: var(--se-cream);
+}
+
+.se-section--olive h1,
+.se-section--olive h2,
+.se-section--olive h3,
+.se-section--olive p {
+  color: var(--se-cream);
+}
+
+.se-section--white {
+  background-color: #ffffff;
+}
+
+
+/* ============================================================
+   6. DIVIDERS
+   ============================================================ */
+
+hr,
+.se-divider {
+  border: none;
+  border-top: 1px solid var(--se-taupe);
+  margin: var(--space-md) 0;
+  opacity: 0.4;
+}
+
+
+/* ============================================================
+   7. THANK-YOU PAGE (/contact-us-thank-you)
+   Generic class-scoped styles ported as-is.
+   ============================================================ */
+
+.se-thanks {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 24px 48px;
+}
+.se-thanks-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 24px;
+  border: 1px solid var(--se-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--se-gold);
+  font-size: 1.5rem;
+}
+.se-thanks-heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  color: var(--se-deep-forest);
+  margin-bottom: 16px;
+}
+.se-thanks-lead {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--se-earth);
+  max-width: 480px;
+  margin: 0 auto 48px;
+}
+.se-next-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 620px;
+  margin: 0 auto 64px;
+  text-align: left;
+}
+.se-step-card {
+  padding: 28px 28px 24px;
+  border: 1px solid rgba(181, 154, 92, 0.5);
+  background: transparent;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+.se-step-card:hover {
+  border-color: var(--se-gold);
+  transform: translateY(-2px);
+}
+.se-step-tag {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--se-gold);
+  margin-bottom: 8px;
+}
+.se-step-card h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--se-deep-forest);
+  margin-bottom: 8px;
+}
+.se-step-card p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--se-earth);
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+.se-step-card a {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--se-deep-forest);
+  text-decoration: none;
+  border-bottom: 1px solid var(--se-gold);
+  padding-bottom: 2px;
+  transition: color var(--transition-base);
+}
+.se-step-card a:hover { color: var(--se-gold-dark, #a08846); }
+
+@media (max-width: 640px) {
+  .se-thanks { padding: 72px 20px 32px; }
+  .se-thanks-heading { font-size: 2rem; }
+  .se-next-steps { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* Gold subtitle lines, one look site-wide (set 2026-12-03): Poppins 500,
+   small gold caps, same as the homepage. This rule outranks each page's own
+   kicker/sub styles so they cannot drift apart again. A new page's gold
+   subtitle class gets added to this list. */
+body :is(.gro-kicker, .fp-kicker, .utv-eyebrow, .chef-eyebrow, .se-nl-hero__sub, .se-nl-issues__sub, .se-about__block-label) {
+  font-family: var(--font-heading), Poppins, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #B59A5C;
+}
+@media (max-width: 640px) {
+  body :is(.gro-kicker, .fp-kicker, .utv-eyebrow, .chef-eyebrow, .se-nl-hero__sub, .se-nl-issues__sub, .se-about__block-label) {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+}

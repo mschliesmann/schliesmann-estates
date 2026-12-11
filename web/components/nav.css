@@ -1,0 +1,336 @@
+/* ============================================================
+   SE NAV — ported from Squarespace header code injection
+   (squarespace-export/injection-header.html, extracted
+   2026-06-09). Markup lives in components/Nav.jsx.
+   Native-header hide rule dropped; everything else verbatim.
+   ============================================================ */
+
+  /* ── TOKENS (duplicated here so snippet is self-contained) ── */
+  .se-nav {
+    --deep-forest: #1E271D;
+    --olive:       #344432;
+    --sage:        #707D6C;
+    --cream:       #F3EFE6;
+    --gold:        #B59A5C;
+    --gold-hover:  #c9ad6a;
+    --ease:        220ms ease;
+    --pad:         clamp(28px, 4vw, 120px);
+  }
+
+  /* ── WRAPPER ── */
+  .se-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: var(--deep-forest);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .se-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--pad);
+    height: 72px;
+    position: relative;
+    z-index: 960;
+  }
+
+  /* ── LOGO ── */
+  .se-nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .se-nav__logo-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .se-nav__logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1;
+  }
+  .se-nav__logo-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .se-nav__logo-sub {
+    font-size: 0.64rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── DESKTOP CENTER LINKS ── */
+  .se-nav__links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .se-nav__links li {
+    position: relative;
+  }
+  .se-nav__links a,
+  .se-nav__links .se-nav__dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.86rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    padding: 0 14px;
+    height: 72px;
+    text-decoration: none;
+    transition: color var(--ease);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+  }
+  .se-nav__links a:hover,
+  .se-nav__links .se-nav__dropdown-trigger:hover {
+    color: #ffffff;
+  }
+
+  /* Chevron icon */
+  .se-nav__chevron {
+    width: 10px;
+    height: 10px;
+    transition: transform var(--ease);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+  .se-nav__links li:hover .se-nav__chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  /* ── DROPDOWN ── */
+  .se-nav__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--olive);
+    min-width: 220px;
+    border-top: 2px solid var(--gold);
+    border-radius: 0 0 3px 3px;
+    padding: 6px 0;
+    list-style: none;
+    margin: 0;
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-6px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+  }
+  .se-nav__links li:hover .se-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .se-nav__dropdown a {
+    display: block;
+    height: auto;
+    padding: 11px 20px;
+    font-size: 0.86rem;
+    color: rgba(243,239,230,0.75);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    transition: color var(--ease), background var(--ease);
+    white-space: nowrap;
+  }
+  .se-nav__dropdown a:hover {
+    color: var(--cream);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ── BOOK BUTTON ── */
+  .se-nav__book {
+    flex-shrink: 0;
+  }
+  .se-nav__book a {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep-forest);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.79rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background var(--ease);
+    white-space: nowrap;
+  }
+  .se-nav__book a:hover { background: var(--gold-hover); }
+
+  /* ── HAMBURGER ── */
+  .se-nav__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 970;
+  }
+  .se-nav__hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--cream);
+    transition: transform var(--ease), opacity var(--ease);
+  }
+  .se-nav__hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .se-nav__hamburger.open span:nth-child(2) { opacity: 0; }
+  .se-nav__hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── MOBILE FULL-SCREEN DRAWER ── */
+  .se-nav__mobile {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    background: var(--deep-forest);
+    padding: 32px var(--pad);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    z-index: 950;
+    -webkit-overflow-scrolling: touch;
+  }
+  .se-nav__mobile.open { display: flex; }
+
+  /* Lock body scroll while drawer is open */
+  body.se-nav-open {
+    overflow: hidden;
+  }
+
+  .se-nav__mobile a,
+  .se-nav__mobile .se-nav__mob-trigger {
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(243,239,230,0.12);
+    text-decoration: none;
+    transition: color var(--ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 380px;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+  }
+  .se-nav__mobile a:hover,
+  .se-nav__mobile .se-nav__mob-trigger:hover { color: var(--gold); }
+
+  /* Mobile dropdown submenu */
+  .se-nav__mob-sub {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+  }
+  .se-nav__mob-sub.open { display: flex; }
+  .se-nav__mob-sub a {
+    font-size: 0.82rem;
+    color: rgba(243,239,230,0.65);
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(243,239,230,0.06);
+    letter-spacing: 0.12em;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .se-nav__mob-sub a:last-child { border-bottom: 1px solid rgba(243,239,230,0.12); }
+
+  /* Chevron on mobile trigger */
+  .se-nav__mob-trigger .se-nav__chevron {
+    transition: transform var(--ease);
+    width: 11px;
+    height: 11px;
+    opacity: 0.7;
+  }
+  .se-nav__mob-trigger.open .se-nav__chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .se-nav__mob-book {
+    margin-top: 32px;
+    background: var(--gold) !important;
+    color: var(--deep-forest) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 500 !important;
+    border-bottom: none !important;
+    text-align: center;
+    border-radius: 2px;
+    justify-content: center !important;
+    padding: 16px 0 !important;
+    max-width: 380px !important;
+    width: 100% !important;
+    letter-spacing: 0.1em !important;
+  }
+  .se-nav__mob-book:hover {
+    background: var(--gold-hover) !important;
+    color: var(--deep-forest) !important;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .se-nav__links { display: none; }
+    .se-nav__book  { display: none; }
+    .se-nav__hamburger { display: flex; }
+
+    /* Fixed header on mobile so it stays put while scrolling.
+       !important because the booking app's loader/layout styles otherwise
+       knock the nav back to sticky on the booking steps. Clearance goes on
+       <main> (not body) because ported section styles reset html,body. */
+    .se-nav { position: fixed !important; left: 0; right: 0; z-index: 1000; }
+    main { padding-top: 72px !important; }
+  }

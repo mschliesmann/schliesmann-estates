@@ -1,0 +1,155 @@
+<!-- Homepage "Check out our experiences" section (2026-12-03).
+     This used to be a sliding carousel, which is where the file name comes
+     from. It is now a plain grid with every experience on screen at once:
+     2 across on phones, 3 across on desktop. No script. The whole box is the
+     link, so there are no buttons. To add, remove or rename one, edit its
+     <a class="se-exp__card"> below. -->
+<style>
+  .se-exp { --deep:#1E271D; --forest:#344432; --cream:#F3EFE6; --cream-dark:#e8e2d8; --gold:#B59A5C; }
+  .se-exp, .se-exp * { box-sizing:border-box; }
+  /* /#experiences links land here (About Us page); clears the sticky header */
+  #experiences{ scroll-margin-top:110px; }
+  .se-exp{
+    padding:72px 40px;
+    max-width:1200px;
+    margin:0 auto;
+    background:transparent;
+    color:var(--deep);
+  }
+  .se-exp__header{ text-align:center; margin:0 auto 36px; max-width:820px; }
+  .se-exp .se-exp__title{
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:clamp(2rem, 3.2vw, 3rem);
+    line-height:1.18;
+    letter-spacing:-0.01em;
+    color:var(--deep);
+    margin:0 0 14px;
+  }
+  /* Subtitle: set as a heading line, not body copy */
+  .se-exp .se-exp__sub{
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:14px;
+    line-height:1.5;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0;
+  }
+  .se-exp__grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .se-exp__card{
+    background:#fff;
+    border:1px solid var(--cream-dark);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    text-decoration:none;
+    transition:box-shadow .25s, transform .25s;
+  }
+  a.se-exp__card, a.se-exp__card:hover{ color:var(--deep); }
+  .se-exp__card:hover{ box-shadow:0 14px 44px rgba(30,39,29,0.11); transform:translateY(-2px); }
+  .se-exp__img{
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    background:var(--cream-dark);
+    overflow:hidden;
+  }
+  .se-exp__img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+    display:block;
+  }
+  .se-exp__img img.is-top{ object-position:center top; }
+  .se-exp__img img.is-hosts{ object-position:center 12%; }
+  .se-exp__img img.is-photo{ object-position:center 30%; }
+  .se-exp__rule{ display:block; height:2px; background:linear-gradient(to right,var(--gold),transparent); opacity:.5; }
+  .se-exp__body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:18px 18px 20px;
+    text-align:center;
+  }
+  .se-exp .se-exp__name{
+    display:block;
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:min(19px, 1.45vw); /* shrinks on tablets so it never wraps */
+    line-height:1.3;
+    color:var(--deep);
+    margin:0;
+    white-space:nowrap; /* every name stays on one line */
+  }
+  /* Phones: two across, compact, so all six sit on about one screen */
+  @media (max-width:720px){
+    .se-exp{ padding:40px 12px 52px; }
+    .se-exp__header{ margin-bottom:22px; }
+    .se-exp .se-exp__title{ margin-bottom:8px; }
+    .se-exp .se-exp__sub{ font-size:11px; letter-spacing:0.14em; }
+    .se-exp__grid{ grid-template-columns:repeat(2, 1fr); gap:10px; }
+    .se-exp__card{ border-radius:12px; }
+    .se-exp__img{ aspect-ratio:5 / 3; }
+    .se-exp__body{ padding:10px 3px 11px; }
+    /* Sized to the screen so the longest name fits one line in a half-width box. */
+    .se-exp .se-exp__name{ font-size:min(2.85vw, 13.5px); line-height:1.3; letter-spacing:-0.01em; }
+  }
+  @media (max-width:640px){ .se-exp .se-exp__title{ font-size:1.75rem; } }
+</style>
+
+<section class="se-exp" id="experiences" aria-label="Our experiences">
+  <div class="se-exp__header">
+    <h2 class="se-exp__title">Check out our experiences</h2>
+    <p class="se-exp__sub">Designed for the whole family to enjoy</p>
+  </div>
+
+  <div class="se-exp__grid">
+
+    <a class="se-exp__card" href="/fish-and-feast">
+      <span class="se-exp__img"><img src="/images/fish-and-feast/ice-tent-wide.jpg" alt="Inside the heated ice fishing tent on Nick Lake" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">Heated Ice Fishing Experience</span></span>
+    </a>
+
+    <a class="se-exp__card" href="/private-chef-experience">
+      <span class="se-exp__img"><img src="/images/fish-and-feast/chef-dinner.jpg" alt="Braised short rib plated by the private chef" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">Private Chef 5-Course Dinner</span></span>
+    </a>
+
+    <a class="se-exp__card" href="/utv-adventure">
+      <span class="se-exp__img"><img src="/images/lodge/thumb/utv-trail.jpg" alt="UTVs on the trail near Nick Lake Lodge" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">UTV Experience</span></span>
+    </a>
+
+    <a class="se-exp__card" href="/grocery-stock">
+      <span class="se-exp__img"><img class="is-top" src="/images/featured-experiences/premium-clay-icons-for-schliesmann-estates-36.jpg" alt="Groceries stocked in the lodge kitchen before arrival" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">Grocery Stocking</span></span>
+    </a>
+
+    <a class="se-exp__card" href="/family-photography">
+      <span class="se-exp__img"><img class="is-photo" src="/images/featured-experiences/photospremium-clay-icons-for-schliesmann-estates-34.jpg" alt="Family photo session at Nick Lake Lodge" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">Family Photography Session</span></span>
+    </a>
+
+    <a class="se-exp__card" href="/contact-us">
+      <span class="se-exp__img"><img class="is-hosts" src="/images/fish-and-feast/hosts-adam-steph.jpg" alt="Your hosts, Adam and Steph" loading="lazy"></span>
+      <span class="se-exp__rule"></span>
+      <span class="se-exp__body"><span class="se-exp__name">Personal Concierge</span></span>
+    </a>
+
+  </div>
+</section>

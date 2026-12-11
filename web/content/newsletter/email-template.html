@@ -1,0 +1,139 @@
+<!--
+  Schliesmann Estates newsletter email template ("Inside the Estates").
+
+  HOW TO USE
+  1. Duplicate this file per issue (or let Claude fill it from the issue
+     markdown), replacing the ALL-CAPS placeholders:
+       ISSUE_TITLE      - e.g. "Summer at Nick Lake Lodge"
+       ISSUE_DATE       - e.g. "July 1, 2026"
+       PREHEADER_TEXT   - 60-90 chars, shows next to the subject in inboxes
+       BODY SECTIONS    - copy the "section" table row for each heading+text block
+       WEB_VERSION_URL  - e.g. https://schliesmannestates.com/newsletter/2026-07-summer-at-nick-lake-lodge
+  2. In Resend: Broadcasts > New broadcast > paste this HTML as the content,
+     select the "Schliesmann Estates Newsletter" segment, send.
+  3. {{{RESEND_UNSUBSCRIBE_URL}}} is a Resend merge tag - leave it exactly
+     as-is; Resend replaces it per recipient at send time.
+
+  DESIGN NOTES
+  - Table layout + inline styles only: Gmail/Outlook strip <style> support
+    unevenly, so nothing critical lives in the <head>.
+  - Fonts: Poppins/Inter with Georgia/Arial fallbacks. Most clients fall
+    back; that's expected and on-brand enough.
+  - Brand: Deep Forest #1E271D, Olive #344432, Sage #707D6C, Cream #F3EFE6,
+    Gold #B59A5C.
+  - Images: use absolute https://schliesmannestates.com/... URLs. Keep hero
+    around 1200x630 and under ~300KB.
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>ISSUE_TITLE</title>
+</head>
+<body style="margin:0; padding:0; background-color:#F3EFE6;">
+
+  <!-- Preheader (hidden in body, visible in inbox preview) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    PREHEADER_TEXT
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F3EFE6;">
+    <tr>
+      <td align="center" style="padding:28px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:100%;">
+
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background-color:#1E271D; border-radius:12px 12px 0 0; padding:34px 40px 30px;">
+              <p style="margin:0 0 8px; font-family:'Inter', Arial, sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#B59A5C;">
+                Inside the Estates
+              </p>
+              <p style="margin:0; font-family:'Poppins', Georgia, serif; font-weight:500; font-size:24px; line-height:1.3; color:#F3EFE6;">
+                Schliesmann Estates
+              </p>
+            </td>
+          </tr>
+
+          <!-- Issue title block -->
+          <tr>
+            <td align="center" style="background-color:#ffffff; padding:38px 40px 6px;">
+              <h1 style="margin:0 0 8px; font-family:'Poppins', Georgia, serif; font-weight:500; font-size:26px; line-height:1.25; color:#1E271D;">
+                ISSUE_TITLE
+              </h1>
+              <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:13px; letter-spacing:1px; color:#707D6C;">
+                ISSUE_DATE
+              </p>
+            </td>
+          </tr>
+
+          <!-- Optional hero image: uncomment and set src/alt.
+          <tr>
+            <td style="background-color:#ffffff; padding:26px 40px 0;">
+              <img src="https://schliesmannestates.com/images/newsletter/HERO.jpg" alt="HERO_ALT"
+                   width="520" style="width:100%; height:auto; border-radius:10px; display:block;" />
+            </td>
+          </tr>
+          -->
+
+          <!-- ===== BODY SECTION (copy this <tr> per section) ===== -->
+          <tr>
+            <td style="background-color:#ffffff; padding:28px 40px 0;">
+              <h2 style="margin:0 0 10px; font-family:'Poppins', Georgia, serif; font-weight:500; font-size:18px; color:#344432;">
+                SECTION_HEADING
+              </h2>
+              <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-weight:300; font-size:15px; line-height:1.7; color:#3d453c;">
+                SECTION_BODY_TEXT. Links look like
+                <a href="https://schliesmannestates.com" style="color:#B59A5C; text-decoration:underline;">this</a>.
+              </p>
+            </td>
+          </tr>
+          <!-- ===== /BODY SECTION ===== -->
+
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="background-color:#ffffff; padding:36px 40px 40px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" style="background-color:#B59A5C; border-radius:6px;">
+                    <a href="https://schliesmannestates.com/select-season"
+                       style="display:inline-block; padding:14px 30px; font-family:'Poppins', Georgia, serif; font-weight:500; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#ffffff; text-decoration:none;">
+                      Book Your Stay
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:18px 0 0; font-family:'Inter', Arial, sans-serif; font-size:13px; color:#707D6C;">
+                <a href="WEB_VERSION_URL" style="color:#707D6C; text-decoration:underline;">Read this issue on our website</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="background-color:#1E271D; border-radius:0 0 12px 12px; padding:28px 40px;">
+              <p style="margin:0 0 6px; font-family:'Poppins', Georgia, serif; font-weight:500; font-size:14px; color:#F3EFE6;">
+                Schliesmann Estates
+              </p>
+              <p style="margin:0 0 14px; font-family:'Inter', Arial, sans-serif; font-weight:300; font-size:12px; line-height:1.6; color:#9aa596;">
+                Nick Lake Lodge &middot; Birchwood, Wisconsin<br />
+                Luxury family vacations, reimagined.
+              </p>
+              <p style="margin:0; font-family:'Inter', Arial, sans-serif; font-size:11px; color:#707D6C;">
+                You're receiving this because you joined our list at
+                <a href="https://schliesmannestates.com/newsletter" style="color:#707D6C; text-decoration:underline;">schliesmannestates.com</a>.
+                <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#707D6C; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
